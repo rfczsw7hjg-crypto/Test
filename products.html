@@ -4,181 +4,177 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GLOWTHE | المنتجات</title>
-  <link rel="stylesheet" href="products-style.css">
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      background: #fceef1;
+      color: #4a3538;
+      margin: 0;
+      padding: 25px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #b86b77;
+      margin-bottom: 25px;
+    }
+
+    .grid {
+      max-width: 950px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff9fa;
+      border: 1px solid #f2ced6;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .slider-box {
+      position: relative;
+    }
+
+    .slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .slider::-webkit-scrollbar { display: none; }
+
+    .slider img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      color: #b86b77;
+      border: 1px solid #f2ced6;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .arrow:hover {
+      background: #d48b96;
+      color: #fff;
+    }
+
+    .right { right: 10px; }
+    .left { left: 10px; }
+
+    .info {
+      padding: 15px 18px 20px;
+    }
+
+    .info h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .info p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: #7a5c61;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    select {
+      border: 1px solid #e5b8c1;
+      background: #fff;
+      color: #4a3538;
+    }
+
+    button {
+      border: none;
+      background: #d48b96;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    button:hover { background: #c27581; }
+  </style>
 </head>
 <body>
 
-  <header class="top-header">
-    <img src="glowthe-logo.jpeg" alt="glowthe" class="logo-img" onerror="fixImg(this)">
-  </header>
-
-  <div class="cart-bar">
-    السلة: <span id="cartCount">0</span>
-  </div>
+  <h1>GLOWTHE</h1>
 
   <div class="grid">
-
-    <!-- 1. باليت ظلال العيون -->
+    <!-- المسكرة -->
     <div class="card">
       <div class="slider-box">
-        <button type="button" class="arrow right" onclick="move('s1', -1)">&#10094;</button>
-        <button type="button" class="arrow left" onclick="move('s1', 1)">&#10095;</button>
-        <div class="slider" id="s1">
-          <img src="اي شادو 1.jpg" alt="آي شادو 1" onerror="fixImg(this)">
-          <img src="اي شادو 2.jpg" alt="آي شادو 2" onerror="fixImg(this)">
-          <img src="اي شادو.jpeg" alt="مجموعة آي شادو" onerror="fixImg(this)">
+        <button class="arrow right" onclick="move('mSlider', -1)">&#10094;</button>
+        <button class="arrow left" onclick="move('mSlider', 1)">&#10095;</button>
+        <div class="slider" id="mSlider">
+          <img src="مسكره.jpg" alt="مجموعة المسكرة">
+          <img src="مسكره 1.jpeg" alt="مسكرة أسود">
+          <img src="مسكره 2.jpeg" alt="مسكرة بني غامق">
         </div>
       </div>
       <div class="info">
-        <div class="title-price">
-          <h2>باليت ظلال العيون</h2>
-          <span class="price">95 ر.س</span>
-        </div>
-        <p>ألوان ناعمة وسهلة الدمج بتركيبة لطيفة تجمع بين المطفي واللامع.</p>
-        <label for="shade1">اختاري الدرجة:</label>
-        <select id="shade1" onchange="goTo('s1', this.value)">
-          <option value="0">درجة 1</option>
-          <option value="1">درجة 2</option>
-          <option value="2">المجموعة كاملة</option>
-        </select>
-        <div class="bottom-row">
-          <div class="qty-box">
-            <button type="button" class="qty-btn" onclick="changeQty('q1', -1)">-</button>
-            <span class="qty-val" id="q1">1</span>
-            <button type="button" class="qty-btn" onclick="changeQty('q1', 1)">+</button>
-          </div>
-          <button type="button" class="add-btn" onclick="addToCart('باليت ظلال العيون', 'shade1', 'q1', 95)">أضيفي للسلة</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. مسكرة الكثافة والطول -->
-    <div class="card">
-      <div class="slider-box">
-        <button type="button" class="arrow right" onclick="move('s2', -1)">&#10094;</button>
-        <button type="button" class="arrow left" onclick="move('s2', 1)">&#10095;</button>
-        <div class="slider" id="s2">
-          <img src="مسكره 1.jpeg" alt="مسكرة 1" onerror="fixImg(this)">
-          <img src="مسكره 2.jpeg" alt="مسكرة 2" onerror="fixImg(this)">
-          <img src="مسكره.jpg" alt="مجموعة مسكرة" onerror="fixImg(this)">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-price">
-          <h2>مسكرة الكثافة والطول</h2>
-          <span class="price">75 ر.س</span>
-        </div>
+        <h2>مسكرة الكثافة والطول</h2>
         <p>تركيبة صحية تغذي الرموش وتمنحها كثافة وطولاً طبيعياً بدون تكتل.</p>
-        <label for="shade2">اختاري الدرجة:</label>
-        <select id="shade2" onchange="goTo('s2', this.value)">
-          <option value="0">أسود - Black</option>
-          <option value="1">بني غامق - Dark Brown</option>
-          <option value="2">المجموعة كاملة</option>
+        <label>اختاري الدرجة:</label>
+        <select onchange="goTo('mSlider', this.value)">
+          <option value="1">أسود - Black</option>
+          <option value="2">بني غامق - Dark Brown</option>
         </select>
-        <div class="bottom-row">
-          <div class="qty-box">
-            <button type="button" class="qty-btn" onclick="changeQty('q2', -1)">-</button>
-            <span class="qty-val" id="q2">1</span>
-            <button type="button" class="qty-btn" onclick="changeQty('q2', 1)">+</button>
-          </div>
-          <button type="button" class="add-btn" onclick="addToCart('مسكرة الكثافة والطول', 'shade2', 'q2', 75)">أضيفي للسلة</button>
-        </div>
+        <button onclick="alert('تمت الإضافة للسلة')">أضيفي للسلة</button>
       </div>
     </div>
 
-    <!-- 3. أحمر الشفاه السائل -->
+    <!-- الآيشادو -->
     <div class="card">
       <div class="slider-box">
-        <button type="button" class="arrow right" onclick="move('s3', -1)">&#10094;</button>
-        <button type="button" class="arrow left" onclick="move('s3', 1)">&#10095;</button>
-        <div class="slider" id="s3">
-          <img src="قلوس كبير 1.jpeg" alt="درجة 1" onerror="fixImg(this)">
-          <img src="قلوس كبير 2.jpeg" alt="درجة 2" onerror="fixImg(this)">
-          <img src="قلوس كبير 3.jpeg" alt="درجة 3" onerror="fixImg(this)">
-          <img src="قلوس كبير 4.jpeg" alt="درجة 4" onerror="fixImg(this)">
-          <img src="قلوس الكبير.jpg" alt="مجموعة قلوس كبير" onerror="fixImg(this)">
+        <button class="arrow right" onclick="move('sSlider', -1)">&#10094;</button>
+        <button class="arrow left" onclick="move('sSlider', 1)">&#10095;</button>
+        <div class="slider" id="sSlider">
+          <img src="اي شادو.jpeg" alt="مجموعة الآيشادو">
+          <img src="اي شادو 1.jpg" alt="باليت ملون">
+          <img src="اي شادو 2.jpg" alt="باليت ترابي">
         </div>
       </div>
       <div class="info">
-        <div class="title-price">
-          <h2>أحمر الشفاه السائل</h2>
-          <span class="price">85 ر.س</span>
-        </div>
-        <p>لمعة ناعمة ومريحة على الشفاه تمنحك لوناً جذاباً يدوم طويلاً.</p>
-        <label for="shade3">اختاري الدرجة:</label>
-        <select id="shade3" onchange="goTo('s3', this.value)">
-          <option value="0">درجة 1</option>
-          <option value="1">درجة 2</option>
-          <option value="2">درجة 3</option>
-          <option value="3">درجة 4</option>
-          <option value="4">المجموعة كاملة</option>
+        <h2>باليت ظلال العيون</h2>
+        <p>ألوان ناعمة وسهلة الدمج بتركيبة لطيفة تجمع بين المطفي واللامع.</p>
+        <label>اختاري الدرجة:</label>
+        <select onchange="goTo('sSlider', this.value)">
+          <option value="1">ألوان جريئة وملونة</option>
+          <option value="2">درجات ترابية دافئة</option>
         </select>
-        <div class="bottom-row">
-          <div class="qty-box">
-            <button type="button" class="qty-btn" onclick="changeQty('q3', -1)">-</button>
-            <span class="qty-val" id="q3">1</span>
-            <button type="button" class="qty-btn" onclick="changeQty('q3', 1)">+</button>
-          </div>
-          <button type="button" class="add-btn" onclick="addToCart('أحمر الشفاه السائل', 'shade3', 'q3', 85)">أضيفي للسلة</button>
-        </div>
+        <button onclick="alert('تمت الإضافة للسلة')">أضيفي للسلة</button>
       </div>
     </div>
-
-    <!-- 4. كريم الأساس المخملي -->
-    <div class="card">
-      <div class="slider-box">
-        <button type="button" class="arrow right" onclick="move('s4', -1)">&#10094;</button>
-        <button type="button" class="arrow left" onclick="move('s4', 1)">&#10095;</button>
-        <div class="slider" id="s4">
-          <img src="فاونديشن مات 1.png" alt="درجة 1" onerror="fixImg(this)">
-          <img src="فاوندين مات 2.webp" alt="درجة 2" onerror="fixImg(this)">
-          <img src="فاونديشن مات 3.webp" alt="درجة 3" onerror="fixImg(this)">
-          <img src="فاونديشن المات.webp" alt="مجموعة فاونديشن مات" onerror="fixImg(this)">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-price">
-          <h2>كريم الأساس المخملي</h2>
-          <span class="price">120 ر.س</span>
-        </div>
-        <p>تغطية متجانسة تمنح البشرة مظهراً مخملياً ناعماً وثابتاً طوال اليوم.</p>
-        <label for="shade4">اختاري الدرجة:</label>
-        <select id="shade4" onchange="goTo('s4', this.value)">
-          <option value="0">درجة 1 - فاتح</option>
-          <option value="1">درجة 2 - متوسط</option>
-          <option value="2">درجة 3 - دافئ</option>
-          <option value="3">المجموعة كاملة</option>
-        </select>
-        <div class="bottom-row">
-          <div class="qty-box">
-            <button type="button" class="qty-btn" onclick="changeQty('q4', -1)">-</button>
-            <span class="qty-val" id="q4">1</span>
-            <button type="button" class="qty-btn" onclick="changeQty('q4', 1)">+</button>
-          </div>
-          <button type="button" class="add-btn" onclick="addToCart('كريم الأساس المخملي', 'shade4', 'q4', 120)">أضيفي للسلة</button>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <script>
-    let totalCart = 0;
-    const exts = ['jpg', 'jpeg', 'png', 'webp', 'jfif'];
-
-    function fixImg(img) {
-      const idx = Number(img.dataset.extIdx || 0);
-      if (!img.dataset.base) {
-        const raw = img.getAttribute('src');
-        const dot = raw.lastIndexOf('.');
-        img.dataset.base = dot > -1 ? raw.slice(0, dot) : raw;
-      }
-      if (idx < exts.length) {
-        img.dataset.extIdx = idx + 1;
-        img.src = img.dataset.base + '.' + exts[idx];
-      }
-    }
-
     function move(id, dir) {
       const box = document.getElementById(id);
       box.scrollBy({ left: -dir * box.clientWidth, behavior: 'smooth' });
@@ -186,23 +182,7 @@
 
     function goTo(id, index) {
       const box = document.getElementById(id);
-      box.scrollTo({ left: -Number(index) * box.clientWidth, behavior: 'smooth' });
-    }
-
-    function changeQty(id, delta) {
-      const el = document.getElementById(id);
-      const next = Number(el.textContent) + delta;
-      if (next >= 1) {
-        el.textContent = next;
-      }
-    }
-
-    function addToCart(name, shadeId, qtyId, price) {
-      const shadeText = document.getElementById(shadeId).selectedOptions[0].text;
-      const qty = Number(document.getElementById(qtyId).textContent);
-      totalCart += qty;
-      document.getElementById('cartCount').textContent = totalCart;
-      alert('تمت إضافة ' + qty + ' من ' + name + ' (' + shadeText + ') - ' + (price * qty) + ' ر.س إلى السلة');
+      box.scrollTo({ left: -index * box.clientWidth, behavior: 'smooth' });
     }
   </script>
 
