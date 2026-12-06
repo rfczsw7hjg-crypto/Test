@@ -1,0 +1,83 @@
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9dfe6;
+  color: #3a232b;
+}
+
+.top-header {
+  background-color: #f9dfe6;
+  padding: 16px 24px;
+  text-align: center;
+  border-bottom: 1px solid #ecc6d1;
+}
+
+.logo-img {
+  width: 150px;
+  height: auto;
+}
+
+.cart-bar {
+  text-align: left;
+  padding: 10px 28px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.page-title {
+  text-align: center;
+  margin: 10px 0 24px 0;
+  font-size: 26px;
+  color: #5c2b3c;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  padding: 0 28px 40px 28px;
+}
+
+.product-card {
+  background-color: #fff5f8;
+  border: 1px solid #e6b8c5;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 0;
+  text-align: center;
+}
+
+.product-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-name {
+  font-size: 17px;
+  margin: 12px 0 6px 0;
+  color: #3a232b;
+}
+
+.product-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #9e3b5b;
+  margin: 6px 0 12px 0;
+}
+
+.add-btn {
+  background-color: #c95b7d;
+  color: #ffffff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background-color: #ab4464;
+}
