@@ -13,29 +13,90 @@
       padding: 0 20px 40px;
     }
 
+    /* الهيدر وقائمة التنقل العلوية */
     .top-header {
-      background: #f6e3ea;
-      padding: 14px 20px;
-      text-align: center;
+      background: #fff9fa;
+      padding: 12px 30px;
       border-bottom: 1px solid #f2ced6;
-      margin: 0 -20px 16px;
+      margin: 0 -20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(184, 107, 119, 0.06);
     }
 
-    .top-header img {
-      height: 42px;
-      width: auto;
-      object-fit: contain;
+    .brand-area {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    .cart-bar {
-      max-width: 950px;
-      margin: 0 auto 16px;
-      text-align: left;
+    .brand-logo-text {
+      font-family: Georgia, serif;
+      font-size: 26px;
       font-weight: bold;
       color: #b86b77;
-      font-size: 15px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      line-height: 1;
     }
 
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      color: #9e6b74;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a3538;
+      font-size: 14px;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #b86b77;
+    }
+
+    .cart-pill {
+      background: #fceef1;
+      border: 1px solid #e5b8c1;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      color: #b86b77;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .top-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 15px;
+      }
+      .brand-area {
+        align-items: center;
+      }
+      .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* شبكة المنتجات */
     .grid {
       max-width: 950px;
       margin: auto;
@@ -213,29 +274,25 @@
 <body>
 
   <header class="top-header">
-    <img src="glowthe-logo.jpeg" alt="GLOWTHE" onerror="this.onerror=null; this.src='e6c12fa1-6c4f-4c32-81dc-fb2eff41069a.jpeg';">
+    <div class="brand-area">
+      <a href="#" class="brand-logo-text">glowthe</a>
+      <span class="brand-sub">GLOW &amp; HEALTH</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#">الرئيسية</a>
+      <a href="#" class="active">المنتجات</a>
+      <a href="#">GLOW &amp; HEALTH</a>
+      <a href="#">إعادة التدوير</a>
+    </nav>
+    <div class="cart-pill">
+      السلة: <span id="cartCount">0</span>
+    </div>
   </header>
-
-  <div class="cart-bar">
-    السلة: <span id="cartCount">0</span>
-  </div>
 
   <div class="grid" id="productGrid"></div>
 
   <script>
     const products = [
-      {
-        id: "fMatte",
-        name: "فاونديشن مات",
-        desc: "تغطية متجانسة بلمسة مطفية ناعمة تتحكم باللمعان طوال اليوم.",
-        options: [
-          { name: "درجة 1 - فاتح", price: 110 },
-          { name: "درجة 2 - متوسط", price: 110 },
-          { name: "درجة 3 - دافئ", price: 110 },
-          { name: "جميع الدرجات", price: 110 }
-        ],
-        images: ["فاونديشن المات.webp", "فاونديشن مات 1.png", "فاوندين مات 2.webp", "فاونديشن مات 3.webp"]
-      },
       {
         id: "fGlow",
         name: "فاونديشن قلوي",
@@ -244,9 +301,21 @@
           { name: "درجة 1 - فاتح", price: 115 },
           { name: "درجة 2 - متوسط", price: 115 },
           { name: "درجة 3 - دافئ", price: 115 },
-          { name: "جميع الدرجات", price: 115 }
+          { name: "جميع الدرجات (المجموعة كاملة)", price: 310 }
         ],
         images: ["فاونديشن قلوي.jpg", "فاونديشن قلو 1.jfif", "فاونديشن قلو 2.jfif", "فاونديشن قلو 3.jpeg"]
+      },
+      {
+        id: "fMatte",
+        name: "فاونديشن مات",
+        desc: "تغطية متجانسة بلمسة مطفية ناعمة تتحكم باللمعان طوال اليوم.",
+        options: [
+          { name: "درجة 1 - فاتح", price: 110 },
+          { name: "درجة 2 - متوسط", price: 110 },
+          { name: "درجة 3 - دافئ", price: 110 },
+          { name: "جميع الدرجات (المجموعة كاملة)", price: 300 }
+        ],
+        images: ["فاونديشن المات.webp", "فاونديشن مات 1.png", "فاوندين مات 2.webp", "فاونديشن مات 3.webp"]
       },
       {
         id: "concealer",
@@ -256,18 +325,20 @@
           { name: "درجة 1", price: 88 },
           { name: "درجة 2", price: 88 },
           { name: "درجة 3", price: 88 },
-          { name: "جميع الدرجات", price: 88 }
+          { name: "جميع الدرجات (المجموعة كاملة)", price: 240 }
         ],
         images: ["كونسيلر.jpg", "كونسيلر 1.png", "كونسيلر 2.jpg", "كونسيلر 3.webp"]
       },
       {
-        id: "pressedPowder",
-        name: "باودر مضغوط",
-        desc: "تثبيت ناعم ومظهر مخملي متوازن للبشرة طوال اليوم.",
+        id: "tint",
+        name: "تنت قلو ميلك",
+        desc: "لمسة لون وإشراقة ناعمة للشفاه والخدود بتركيبة مريحة.",
         options: [
-          { name: "طبيعي موحد", price: 90 }
+          { name: "حجم صغير", price: 70 },
+          { name: "حجم كبير", price: 95 },
+          { name: "المجموعة كاملة (صغير + كبير)", price: 150 }
         ],
-        images: ["باودر مضغوط.jpeg"]
+        images: ["تنت قلو ميلك.jpg", "تنت قلو ميلك صغير.webp", "تنت قلو ميلك كبير.jpg"]
       },
       {
         id: "loosePowder",
@@ -279,35 +350,24 @@
         images: ["لوس باودر.jfif"]
       },
       {
-        id: "bronzer",
-        name: "برونزر",
-        desc: "دفء طبيعي وتحديد ناعم للوجه بتركيبة سهلة الدمج.",
+        id: "pressedPowder",
+        name: "باودر مضغوط",
+        desc: "تثبيت ناعم ومظهر مخملي متوازن للبشرة طوال اليوم.",
         options: [
-          { name: "برونزي دافئ", price: 95 }
+          { name: "طبيعي موحد", price: 90 }
         ],
-        images: ["برونزر.jpeg"]
+        images: ["باودر مضغوط.jpeg"]
       },
       {
-        id: "highlighter",
-        name: "هايلايتر",
-        desc: "إضاءة ناعمة تبرز أعلى الخدود وجسر الأنف بلمعة جذابة.",
+        id: "eyeshadow",
+        name: "باليت الآيشادو",
+        desc: "ألوان ناعمة وسهلة الدمج بتركيبة لطيفة تجمع بين المطفي واللامع.",
         options: [
-          { name: "هايلايتر باودر", price: 80 },
-          { name: "هايلايتر ستيك", price: 80 }
+          { name: "ألوان جريئة وملونة", price: 95 },
+          { name: "درجات ترابية دافئة", price: 95 },
+          { name: "المجموعة كاملة (باليتين)", price: 175 }
         ],
-        images: ["هايلايتر.jpeg", "هايلايتر ستيك.jpeg"]
-      },
-      {
-        id: "blushPowder",
-        name: "بلشر باودر",
-        desc: "توريد ناعم للخدود بلمسة مخملية تدوم لساعات بدون تكتل.",
-        options: [
-          { name: "درجة 1", price: 75 },
-          { name: "درجة 2", price: 75 },
-          { name: "درجة 3", price: 75 },
-          { name: "المجموعة كاملة", price: 75 }
-        ],
-        images: ["باودر بلشر.png", "بلشر باودر 1.jpg", "بلشر باودر 2.jpg", "بلشر باودر 3.jpg"]
+        images: ["اي شادو.jpeg", "اي شادو 1.jpg", "اي شادو 2.jpg"]
       },
       {
         id: "liqBlush",
@@ -319,24 +379,34 @@
         images: ["بلاشر سايل 1.jpeg"]
       },
       {
-        id: "eyeshadow",
-        name: "باليت ظلال العيون",
-        desc: "ألوان ناعمة وسهلة الدمج بتركيبة لطيفة تجمع بين المطفي واللامع.",
+        id: "bronzer",
+        name: "برونزر",
+        desc: "دفء طبيعي وتحديد ناعم للوجه بتركيبة سهلة الدمج.",
         options: [
-          { name: "ألوان جريئة وملونة", price: 95 },
-          { name: "درجات ترابية دافئة", price: 95 },
-          { name: "المجموعة كاملة", price: 95 }
+          { name: "برونزي دافئ", price: 95 }
         ],
-        images: ["اي شادو.jpeg", "اي شادو 1.jpg", "اي شادو 2.jpg"]
+        images: ["برونزر.jpeg"]
+      },
+      {
+        id: "blushPowder",
+        name: "بلاشر باودر",
+        desc: "توريد ناعم للخدود بلمسة مخملية تدوم لساعات بدون تكتل.",
+        options: [
+          { name: "درجة 1", price: 75 },
+          { name: "درجة 2", price: 75 },
+          { name: "درجة 3", price: 75 },
+          { name: "المجموعة كاملة (3 درجات)", price: 205 }
+        ],
+        images: ["باودر بلشر.png", "بلشر باودر 1.jpg", "بلشر باودر 2.jpg", "بلشر باودر 3.jpg"]
       },
       {
         id: "mascara",
-        name: "مسكرة الكثافة والطول",
+        name: "مسكرة",
         desc: "تركيبة صحية تغذي الرموش وتمنحها كثافة وطولاً طبيعياً بدون تكتل.",
         options: [
           { name: "أسود - Black", price: 75 },
           { name: "بني غامق - Dark Brown", price: 75 },
-          { name: "المجموعة كاملة", price: 75 }
+          { name: "المجموعة كاملة (أسود + بني)", price: 135 }
         ],
         images: ["مسكره.jpg", "مسكره 1.jpeg", "مسكره 2.jpeg"]
       },
@@ -350,6 +420,37 @@
         images: ["ايلاينر.jfif"]
       },
       {
+        id: "highlighterStick",
+        name: "هايلايتر ستيك",
+        desc: "قلم إضاءة كريمي سهل الدمج يمنح البشرة توهجاً ندياً فورياً.",
+        options: [
+          { name: "درجة لؤلؤية ناعمة", price: 80 }
+        ],
+        images: ["هايلايتر ستيك.jpeg"]
+      },
+      {
+        id: "highlighterPowder",
+        name: "هايلايتر باودر",
+        desc: "إضاءة بودرة ناعمة تبرز أعلى الخدود وجسر الأنف بلمعة جذابة.",
+        options: [
+          { name: "باليت إضاءة رباعي", price: 85 }
+        ],
+        images: ["هايلايتر.jpeg"]
+      },
+      {
+        id: "glossLarge",
+        name: "قلوس كبير",
+        desc: "لمعة زجاجية ناعمة للشفاه بتركيبة مريحة غير لزجة.",
+        options: [
+          { name: "درجة 1", price: 70 },
+          { name: "درجة 2", price: 70 },
+          { name: "درجة 3", price: 70 },
+          { name: "درجة 4", price: 70 },
+          { name: "المجموعة كاملة (4 درجات)", price: 250 }
+        ],
+        images: ["قلوس الكبير.jpg", "قلوس كبير 1.jpeg", "قلوس كبير 2.jpeg", "قلوس كبير 3.jpeg", "قلوس كبير 4.jpeg"]
+      },
+      {
         id: "lipLiner",
         name: "محدد شفاه",
         desc: "تحديد واضح للشفاه يمنع سيلان الروج ويبرز شكل الشفة.",
@@ -361,22 +462,9 @@
           { name: "درجة 5", price: 45 },
           { name: "درجة 6", price: 45 },
           { name: "درجة 7", price: 45 },
-          { name: "المجموعة كاملة", price: 45 }
+          { name: "المجموعة كاملة (7 درجات)", price: 280 }
         ],
-        images: ["محدد.jpg", "محدد 1.webp", "محدد 2.webp", "محدد 3.webp", "محدد 4.webp", "محدد 5.jfif", "mudar 6", "محدد 6.jfif", "محدد 7.jfif"]
-      },
-      {
-        id: "glossLarge",
-        name: "قلوس كبير",
-        desc: "لمعة زجاجية ناعمة للشفاه بتركيبة مريحة غير لزجة.",
-        options: [
-          { name: "درجة 1", price: 70 },
-          { name: "درجة 2", price: 70 },
-          { name: "درجة 3", price: 70 },
-          { name: "درجة 4", price: 70 },
-          { name: "المجموعة كاملة", price: 70 }
-        ],
-        images: ["قلوس الكبير.jpg", "قلوس كبير 1.jpeg", "قلوس كبير 2.jpeg", "قلوس كبير 3.jpeg", "قلوس كبير 4.jpeg"]
+        images: ["محدد.jpg", "محدد 1.webp", "محدد 2.webp", "محدد 3.webp", "محدد 4.webp", "محدد 5.jfif", "محدد 6.jfif", "محدد 7.jfif"]
       },
       {
         id: "glossMini",
@@ -387,29 +475,27 @@
           { name: "درجة 2", price: 45 },
           { name: "درجة 3", price: 45 },
           { name: "درجة 4", price: 45 },
-          { name: "المجموعة كاملة", price: 45 }
+          { name: "المجموعة كاملة (4 درجات)", price: 160 }
         ],
         images: ["قلوسات ميني.png", "قلوس ميني 1.webp", "قلوس ميني 2.png", "قلوس ميني 3.png", "قلوس ميني 4.jpeg"]
       },
       {
-        id: "tint",
-        name: "تنت قلو ميلك",
-        desc: "لمسة لون وإشراقة ناعمة للشفاه والخدود بتركيبة مريحة.",
+        id: "mask",
+        name: "ماسك عيون",
+        desc: "عناية منعشة لمنطقة تحت العين لتقليل مظهر الإرهاق والجفاف.",
         options: [
-          { name: "حجم صغير", price: 70 },
-          { name: "حجم كبير", price: 70 },
-          { name: "المجموعة كاملة", price: 70 }
+          { name: "عبوة واحدة", price: 50 }
         ],
-        images: ["تنت قلو ميلك.jpg", "تنت قلو ميلك صغير.webp", "تنت قلو ميلك كبير.jpg"]
+        images: ["ماسك عيون.jpeg"]
       },
       {
-        id: "brushes",
-        name: "مجموعة فرش",
-        desc: "فرش ناعمة لتوزيع ودمج منتجات الوجه والعيون بدقة وسهولة.",
+        id: "case",
+        name: "كفر جوال + قلوس",
+        desc: "طقم مميز يجمع بين كفر جوال أنيق وقلوس للشفاه.",
         options: [
-          { name: "الطقم الكامل", price: 145 }
+          { name: "طقم كفر + قلوس", price: 125 }
         ],
-        images: ["مجموعه فرش 1.jpeg"]
+        images: ["كفر جوال + قلوس.jpeg"]
       },
       {
         id: "bag",
@@ -421,33 +507,40 @@
         images: ["شنطه شفافه.jpg"]
       },
       {
-        id: "mask",
-        name: "ماسك عيون",
-        desc: "عناية منعشة لمنطقة تحت العين لتقليل مظهر الإرهاق والجفاف.",
+        id: "giftBox1",
+        name: "بوكس 1",
+        desc: "تشكيلة مميزة من أساسيات الإشراقة اليومية بتغليف أنيق للإهداء.",
         options: [
-          { name: "ماسك عيون", price: 50 }
+          { name: "بوكس 1 المتكامل", price: 220 }
         ],
-        images: ["ماسك عيون.jpeg"]
+        images: ["بوكس 1.jpeg"]
       },
       {
-        id: "case",
-        name: "کفر جوال + قلوس",
-        desc: "طقم مميز يجمع بين كفر جوال أنيق وقلوس للشفاه.",
+        id: "giftBox2",
+        name: "بوكس 2",
+        desc: "مجموعة مختارة لمحبات الإطلالة الوردية الناعمة واللمسة المخملية.",
         options: [
-          { name: "طقم كفر + قلوس", price: 125 }
+          { name: "بوكس 2 المتكامل", price: 240 }
         ],
-        images: ["كفر جوال + قلوس.jpeg"]
+        images: ["بوكس 2.jpg"]
       },
       {
-        id: "giftBox",
-        name: "بوكسات الهدايا",
-        desc: "تشكيلات مميزة جاهزة للإهداء أو لاقتناء منتجاتك المفضلة.",
+        id: "giftBox3",
+        name: "بوكس 3",
+        desc: "البوكس الفاخر الشامل لأبرز منتجات GLOWTHE في علبة هدايا مميزة.",
         options: [
-          { name: "بوكس 1", price: 220 },
-          { name: "بوكس 2", price: 220 },
-          { name: "بوكس 3", price: 220 }
+          { name: "بوكس 3 الفاخر", price: 260 }
         ],
-        images: ["بوكس 1.jpeg", "بوكس 2.jpg", "بوكس 3.jpg"]
+        images: ["بوكس 3.jpg"]
+      },
+      {
+        id: "brushes",
+        name: "مجموعة فرش",
+        desc: "فرش ناعمة لتوزيع ودمج منتجات الوجه والعيون بدقة وسهولة.",
+        options: [
+          { name: "الطقم الكامل", price: 145 }
+        ],
+        images: ["مجموعه فرش 1.jpeg"]
       }
     ];
 
@@ -456,7 +549,7 @@
     function initStore() {
       const grid = document.getElementById('productGrid');
       
-      products.forEach((p, idx) => {
+      products.forEach((p) => {
         let optionsHtml = '';
         p.options.forEach((opt, optIdx) => {
           optionsHtml += `<option value="${optIdx}">${opt.name}</option>`;
@@ -508,14 +601,17 @@
 
     function updatePriceAndSlide(productId) {
       const selectEl = document.getElementById(`select-${productId}`);
-      const selectedIndex = selectEl.value;
+      const selectedIndex = parseInt(selectEl.value);
       const product = products.find(p => p.id === productId);
       const selectedOption = product.options[selectedIndex];
       
       document.getElementById(`price-${productId}`).textContent = selectedOption.price + " ر.س";
       
       const slider = document.getElementById(`slider-${productId}`);
-      slider.scrollTo({ left: selectedIndex * slider.clientWidth, behavior: 'smooth' });
+      if (product.images.length > 1) {
+        const targetSlide = Math.min(selectedIndex, product.images.length - 1);
+        slider.scrollTo({ left: -targetSlide * slider.clientWidth, behavior: 'smooth' });
+      }
     }
 
     function adjustQty(productId, delta) {
