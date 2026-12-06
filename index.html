@@ -96,14 +96,18 @@
     }
 
     .grid {
-      max-width: 950px;
+      max-width: 1200px;
       margin: auto;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
       .grid { grid-template-columns: 1fr; }
     }
 
@@ -119,8 +123,11 @@
     .slider-box {
       position: relative;
       width: 100%;
-      height: 270px;
+      height: 220px;
       background: #f7e4ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .slider {
@@ -129,6 +136,7 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       scrollbar-width: none;
+      width: 100%;
       height: 100%;
     }
 
@@ -137,8 +145,9 @@
     .slider img {
       width: 100%;
       min-width: 100%;
-      height: 270px;
-      object-fit: cover;
+      height: 100%;
+      object-fit: contain;
+      background-color: #fffafb;
       flex-shrink: 0;
       scroll-snap-align: start;
     }
@@ -147,15 +156,23 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: #fff;
+      background: rgba(255, 255, 255, 0.8);
       color: #b86b77;
       border: 1px solid #f2ced6;
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 16px;
+      font-size: 14px;
       z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .arrow.hidden {
+      display: none;
     }
 
     .arrow:hover {
@@ -163,11 +180,11 @@
       color: #fff;
     }
 
-    .right { right: 10px; }
-    .left { left: 10px; }
+    .right { right: 8px; }
+    .left { left: 8px; }
 
     .info {
-      padding: 14px 16px 18px;
+      padding: 12px 14px 16px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -177,35 +194,50 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .info h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       color: #4a3538;
     }
 
     .price {
       font-weight: bold;
       color: #b86b77;
-      font-size: 17px;
+      font-size: 16px;
     }
 
-    .info p {
-      margin: 0 0 12px;
-      font-size: 13px;
+    .info p.desc {
+      margin: 0 0 8px;
+      font-size: 12px;
       color: #7a5c61;
-      line-height: 1.45;
+      line-height: 1.4;
+    }
+
+    .ingredients-box {
+      background: #fdf0f3;
+      border-right: 3px solid #d48b96;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: #5c4649;
+    }
+
+    .ingredients-box strong {
+      color: #8f4f5a;
+      display: block;
+      margin-bottom: 2px;
     }
 
     .selection-group {
       margin-top: auto;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     label {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
       display: block;
       margin-bottom: 4px;
@@ -214,19 +246,20 @@
 
     select {
       width: 100%;
-      padding: 9px;
+      padding: 8px;
       border-radius: 8px;
       border: 1px solid #e5b8c1;
       background: #fff;
       color: #4a3538;
-      font-size: 14px;
+      font-size: 13px;
       box-sizing: border-box;
     }
 
     .controls-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
+      margin-top: auto;
     }
 
     .qty-group {
@@ -238,36 +271,39 @@
     }
 
     .qty-btn {
-      width: 36px;
-      height: 38px;
+      width: 32px;
+      height: 34px;
       border: none;
       background: #fdf0f3;
       color: #4a3538;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .qty-btn:hover { background: #f2ced6; }
 
     .qty-val {
-      width: 40px;
+      width: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 13px;
       color: #4a3538;
     }
 
     .add-btn {
       flex-grow: 1;
-      height: 38px;
+      height: 34px;
       border: none;
       border-radius: 8px;
       background: #d48b96;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -300,7 +336,8 @@
       {
         id: "fGlow",
         name: "فاونديشن قلوي",
-        desc: "تغطية مرنة بلمعة صحية. غني بحمض الهيالورونيك وفيتامين C لترطيب وتفتيح البشرة مع كل تطبيق.",
+        desc: "تغطية مرنة بلمعة صحية لترطيب وتفتيح البشرة.",
+        ingredients: "حمض الهيالورونيك، فيتامين C، مستخلصات مرطبة.",
         hasOptions: true,
         options: [
           { name: "جميع الدرجات (المجموعة كاملة)", price: 310, slideIndex: 0 },
@@ -313,7 +350,8 @@
       {
         id: "fMatte",
         name: "فاونديشن مات",
-        desc: "تغطية مخملية متجانسة تتحكم باللمعان. يحتوي على نياسيناميد لتنقية المسام وموازنة دهون البشرة.",
+        desc: "تغطية مخملية متجانسة تتحكم باللمعان وتنقي المسام.",
+        ingredients: "نياسيناميد، مواد ممتصة للدهون، مرطبات خفيفة.",
         hasOptions: true,
         options: [
           { name: "جميع الدرجات (المجموعة كاملة)", price: 300, slideIndex: 0 },
@@ -326,7 +364,8 @@
       {
         id: "concealer",
         name: "كونسيلر",
-        desc: "إخفاء فوري للهالات والعيوب بتركيبة معالجة غنية بخلاصة السنتيلا المهدئة لحماية منطقة تحت العين.",
+        desc: "إخفاء فوري للهالات والعيوب وحماية منطقة تحت العين.",
+        ingredients: "خلاصة السنتيلا المهدئة، ببتيدات، أصباغ دقيقة.",
         hasOptions: true,
         options: [
           { name: "جميع الدرجات (المجموعة كاملة)", price: 240, slideIndex: 0 },
@@ -339,7 +378,8 @@
       {
         id: "tint",
         name: "تنت قلو ميلك",
-        desc: "لمسة توريد طبيعية منعشة للشفاه والخدود. معزز بماء الورد والجلسرين لترطيب يدوم طويلاً.",
+        desc: "لمسة توريد طبيعية منعشة للشفاه والخدود.",
+        ingredients: "ماء الورد، جلسرين، ملونات طبيعية ثابتة.",
         hasOptions: true,
         options: [
           { name: "المجموعة كاملة (صغير + كبير)", price: 150, slideIndex: 0 },
@@ -351,7 +391,8 @@
       {
         id: "loosePowder",
         name: "لوس باودر",
-        desc: "بودرة حرة فائقة النعومة لتثبيت المكياج دون جفاف، غنية بفيتامين E لحماية البشرة ونعومتها.",
+        desc: "بودرة حرة فائقة النعومة لتثبيت المكياج دون جفاف.",
+        ingredients: "فيتامين E، سيليكا ناعمة، مسحوق اللؤلؤ.",
         hasOptions: false,
         price: 85,
         images: ["لوس باودر.jfif"]
@@ -359,7 +400,8 @@
       {
         id: "pressedPowder",
         name: "باودر مضغوط",
-        desc: "لمسة نهائية مخملية وموحدة. تركيبة خفيفة تسمح للبشرة بالتنفس مع امتصاص الزائد من الدهون.",
+        desc: "لمسة نهائية مخملية تمتص الزائد من الدهون وتسمح للبشرة بالتنفس.",
+        ingredients: "معادن طبيعية، مستخلص الشاي الأخضر.",
         hasOptions: false,
         price: 90,
         images: ["باودر مضغوط.jpeg"]
@@ -367,7 +409,8 @@
       {
         id: "eyeshadow",
         name: "باليت الآيشادو",
-        desc: "ألوان غنية سهلة الدمج بتركيبة لطيفة غنية بمضادات الأكسدة للعناية بجفون العين الرقيقة.",
+        desc: "ألوان غنية سهلة الدمج للعناية بجفون العين الرقيقة.",
+        ingredients: "مضادات أكسدة، زبدة الشيا، أصباغ معدنية.",
         hasOptions: true,
         options: [
           { name: "المجموعة كاملة (باليتين)", price: 175, slideIndex: 0 },
@@ -379,7 +422,8 @@
       {
         id: "blushPowder",
         name: "بلاشر باودر",
-        desc: "توريد حريري للخدود يدوم طويلاً. تركيبته البودرية الناعمة غنية بزيت الجوجوبا لراحة البشرة.",
+        desc: "توريد حريري للخدود يدوم طويلاً بتركيبة ناعمة ومريحة.",
+        ingredients: "زيت الجوجوبا، بودرة التلك المعالجة، فيتامين E.",
         hasOptions: true,
         options: [
           { name: "جميع الدرجات (3 درجات)", price: 205, slideIndex: 0 },
@@ -392,7 +436,8 @@
       {
         id: "liqBlush",
         name: "بلاشر سائل",
-        desc: "إشراقة وردية تذوب على البشرة. يحتوي على مستخلصات نباتية لترطيب وتغذية الوجنتين.",
+        desc: "إشراقة وردية تذوب على البشرة لترطيب وتغذية الوجنتين.",
+        ingredients: "مستخلصات نباتية، هيالورونيك، صبغة توريد.",
         hasOptions: false,
         price: 78,
         images: ["بلاشر سايل 1.jpeg"]
@@ -400,7 +445,8 @@
       {
         id: "bronzer",
         name: "برونزر",
-        desc: "لمسة دفء طبيعية كأنكِ عائدة للتو من الشمس. تركيبة حريرية لا تسد المسام.",
+        desc: "لمسة دفء طبيعية بتركيبة حريرية لا تسد المسام.",
+        ingredients: "زبدة الكاكاو، جزيئات عاكسة للضوء.",
         hasOptions: false,
         price: 95,
         images: ["برونزر.jpeg"]
@@ -408,7 +454,8 @@
       {
         id: "mascara",
         name: "مسكرة",
-        desc: "تكثيف وتطويل فوري. غنية بالكيراتين وزيت الخروع لتغذية الرموش وحمايتها من التكسر والتساقط.",
+        desc: "تكثيف وتطويل فوري لحماية الرموش من التكسر.",
+        ingredients: "كيراتين، زيت الخروع، شمع النحل.",
         hasOptions: true,
         options: [
           { name: "المجموعة كاملة (أسود + بني)", price: 135, slideIndex: 0 },
@@ -420,7 +467,8 @@
       {
         id: "eyeliner",
         name: "آيلاينر",
-        desc: "رسمة دقيقة وسواد فائق الثبات. تركيبة لطيفة على العيون الحساسة وغنية بفيتامين B5.",
+        desc: "رسمة دقيقة وسواد فائق الثبات لطيف على العيون الحساسة.",
+        ingredients: "فيتامين B5، بوليمرات التثبيت، ماء منقى.",
         hasOptions: false,
         price: 65,
         images: ["ايلاينر.jfif"]
@@ -428,7 +476,8 @@
       {
         id: "highlighterStick",
         name: "هايلايتر ستيك",
-        desc: "إضاءة كريمية سهلة الدمج. معزز بزبدة الشيا ليعطي توهجاً ندياً وصحياً للبشرة.",
+        desc: "إضاءة كريمية سهلة الدمج ليعطي توهجاً ندياً وصحياً.",
+        ingredients: "زبدة الشيا، زيت جوز الهند، لؤلؤ دقيق.",
         hasOptions: true,
         options: [
           { name: "جميع الدرجات (3 درجات)", price: 215, slideIndex: 0 },
@@ -441,7 +490,8 @@
       {
         id: "highlighterPowder",
         name: "هايلايتر باودر",
-        desc: "لمعة جذابة ومشرقة. جزيئات لؤلؤية دقيقة تعكس الضوء وتبرز ملامح الوجه بأناقة.",
+        desc: "لمعة جذابة ومشرقة تبرز ملامح الوجه بأناقة.",
+        ingredients: "جزيئات لؤلؤية، معادن عاكسة.",
         hasOptions: false,
         price: 85,
         images: ["هايلايتر.jpeg"]
@@ -449,7 +499,8 @@
       {
         id: "glossLarge",
         name: "قلوس كبير",
-        desc: "لمعة زجاجية ممتلئة. مرطب فائق للشفاه بحمض الهيالورونيك وزيت النعناع المنعش.",
+        desc: "لمعة زجاجية ممتلئة ومرطب فائق للشفاه.",
+        ingredients: "حمض الهيالورونيك، زيت النعناع، فيتامين E.",
         hasOptions: true,
         options: [
           { name: "جميع الدرجات (4 درجات)", price: 250, slideIndex: 0 },
@@ -463,7 +514,8 @@
       {
         id: "lipLiner",
         name: "محدد شفاه",
-        desc: "تحديد دقيق يمنع سيلان أحمر الشفاه. تركيبة كريمية غنية بفيتامين E وزبدة الكاكاو.",
+        desc: "تحديد دقيق يمنع سيلان أحمر الشفاه بتركيبة كريمية.",
+        ingredients: "فيتامين E، زبدة الكاكاو، شمع طبيعي.",
         hasOptions: true,
         options: [
           { name: "جميع الدرجات (7 درجات)", price: 280, slideIndex: 0 },
@@ -480,7 +532,8 @@
       {
         id: "glossMini",
         name: "قلوس ميني",
-        desc: "حجم عملي لحقيبتك. يمنح الشفاه لمعاناً فورياً وعناية فائقة بفضل الزيوت الطبيعية.",
+        desc: "حجم عملي لحقيبتك يمنح الشفاه لمعاناً فورياً.",
+        ingredients: "زيوت طبيعية مرطبة، ملمع نباتي.",
         hasOptions: true,
         options: [
           { name: "جميع الدرجات (4 درجات)", price: 160, slideIndex: 0 },
@@ -494,7 +547,8 @@
       {
         id: "mask",
         name: "ماسك عيون",
-        desc: "عناية منعشة ومزيلة للانتفاخ تحت العين. غنية بالكولاجين والكافيين لإنعاش النظرة.",
+        desc: "عناية منعشة ومزيلة للانتفاخ تحت العين.",
+        ingredients: "كولاجين، كافيين، خلاصة الخيار.",
         hasOptions: false,
         price: 50,
         images: ["ماسك عيون.jpeg"]
@@ -502,7 +556,8 @@
       {
         id: "case",
         name: "كفر جوال + قلوس",
-        desc: "ابتكار عصري يجمع بين الحماية والجمال. كفر أنيق يحتوي على ملمع شفاه مرطب مدمج.",
+        desc: "ابتكار عصري يجمع بين الحماية وملمع شفاه مرطب مدمج.",
+        ingredients: "سيليكون آمن، تركيبة ملمع مرطب.",
         hasOptions: false,
         price: 125,
         images: ["كفر جوال + قلوس.jpeg"]
@@ -510,7 +565,8 @@
       {
         id: "bag",
         name: "شنطة شفاه",
-        desc: "حقيبة أنيقة وعملية لحفظ وتنظيم منتجات العناية والشفاه الخاصة بكِ في كل مكان.",
+        desc: "حقيبة أنيقة وعملية لحفظ وتنظيم منتجات العناية والشفاه.",
+        ingredients: "قماش متين عالي الجودة.",
         hasOptions: false,
         price: 60,
         images: ["شنطه شفاه.jpg"]
@@ -518,7 +574,8 @@
       {
         id: "giftBox1",
         name: "بوكس 1",
-        desc: "تشكيلة مختارة بعناية من أساسيات الإشراقة اليومية، مغلفة بطريقة فاخرة لتناسب إطلالتك.",
+        desc: "تشكيلة مختارة بعناية من أساسيات الإشراقة اليومية.",
+        ingredients: "مجموعة منتجات متنوعة.",
         hasOptions: false,
         price: 220,
         images: ["بوكس 1.jpeg"]
@@ -526,7 +583,8 @@
       {
         id: "giftBox2",
         name: "بوكس 2",
-        desc: "مجموعة متكاملة لمحبات اللوك المخملي والوردي الناعم. متكاملة للعناية والتجميل.",
+        desc: "مجموعة متكاملة لمحبات اللوك المخملي والوردي الناعم.",
+        ingredients: "مجموعة مكياج متكاملة.",
         hasOptions: false,
         price: 240,
         images: ["بوكس 2.jpg"]
@@ -534,7 +592,8 @@
       {
         id: "giftBox3",
         name: "بوكس 3",
-        desc: "البوكس الملكي الفاخر. يحتوي على أفخم منتجاتنا ليمنحك تجربة العناية والمكياج الكاملة.",
+        desc: "البوكس الملكي الفاخر لتجربة العناية والمكياج الكاملة.",
+        ingredients: "مجموعة فاخرة متكاملة.",
         hasOptions: false,
         price: 260,
         images: ["بوكس 3.jpg"]
@@ -542,7 +601,8 @@
       {
         id: "brushes",
         name: "مجموعة فرش",
-        desc: "ألياف ناعمة فائقة الجودة لتوزيع ودمج المكياج باحترافية دون تهيج البشرة.",
+        desc: "ألياف ناعمة فائقة الجودة لتوزيع ودمج المكياج باحترافية.",
+        ingredients: "ألياف صناعية ناعمة، مقابض خشبية.",
         hasOptions: false,
         price: 145,
         images: ["مجموعه فرش 1.jpeg"]
@@ -575,6 +635,7 @@
           `;
         }
 
+        const isSingleImage = p.images.length <= 1;
         let imagesHtml = '';
         p.images.forEach((img) => {
           imagesHtml += `<img src="${img}" alt="${p.name}">`;
@@ -584,20 +645,23 @@
         card.className = 'card';
         card.innerHTML = `
           <div class="slider-box">
-            <button type="button" class="arrow right" onclick="moveSlide('${p.id}', -1)">&#10094;</button>
-            <button type="button" class="arrow left" onclick="moveSlide('${p.id}', 1)">&#10095;</button>
+            <button type="button" class="arrow right ${isSingleImage ? 'hidden' : ''}" onclick="moveSlide('${p.id}', -1)">&#10094;</button>
             <div class="slider" id="slider-${p.id}">
               ${imagesHtml}
             </div>
+            <button type="button" class="arrow left ${isSingleImage ? 'hidden' : ''}" onclick="moveSlide('${p.id}', 1)">&#10095;</button>
           </div>
           <div class="info">
             <div class="title-row">
               <h2>${p.name}</h2>
               <span class="price" id="price-${p.id}">${initialPrice} ر.س</span>
             </div>
-            <p>${p.desc}</p>
+            <p class="desc">${p.desc}</p>
+            <div class="ingredients-box">
+              <strong>المكونات الأساسية:</strong> ${p.ingredients}
+            </div>
             ${selectionHtml}
-            <div class="controls-row" style="${!p.hasOptions ? 'margin-top: auto;' : ''}">
+            <div class="controls-row">
               <div class="qty-group">
                 <button type="button" class="qty-btn" onclick="adjustQty('${p.id}', -1)">-</button>
                 <div class="qty-val" id="qty-${p.id}">1</div>
@@ -635,7 +699,7 @@
       if (slider && product.images.length > 0) {
         const rawSlideIndex = selectedOption.slideIndex !== undefined ? selectedOption.slideIndex : selectedIndex;
         const safeSlideIndex = Math.max(0, Math.min(rawSlideIndex, product.images.length - 1));
-        slider.scrollTo({ left: -safeSlideIndex * slider.clientWidth, behavior: 'smooth' });
+        slider.scrollTo({ left: safeSlideIndex * slider.clientWidth, behavior: 'smooth' });
       }
     }
 
