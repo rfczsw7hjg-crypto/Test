@@ -129,7 +129,7 @@
     .price {
       font-weight: bold;
       color: #b86b77;
-      font-size: 15px;
+      font-size: 16px;
     }
 
     .info p {
@@ -142,31 +142,69 @@
     label {
       font-size: 13px;
       font-weight: bold;
-    }
-
-    select, .add-btn {
-      width: 100%;
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 14px;
-      margin-top: 6px;
-      box-sizing: border-box;
+      display: block;
+      margin-bottom: 4px;
     }
 
     select {
+      width: 100%;
+      padding: 9px;
+      border-radius: 8px;
       border: 1px solid #e5b8c1;
       background: #fff;
       color: #4a3538;
+      font-size: 14px;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .qty-group {
+      display: flex;
+      border: 1px solid #e5b8c1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 38px;
+      border: none;
+      background: #fdf0f3;
+      color: #4a3538;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover { background: #f2ced6; }
+
+    .qty-val {
+      width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
     }
 
     .add-btn {
+      flex-grow: 1;
+      height: 38px;
       border: none;
+      border-radius: 8px;
       background: #d48b96;
       color: #fff;
+      font-size: 14px;
+      font-weight: bold;
       cursor: pointer;
-      margin-top: auto;
-      padding-top: 10px;
-      padding-bottom: 10px;
     }
 
     .add-btn:hover { background: #c27581; }
@@ -174,577 +212,333 @@
 </head>
 <body>
 
-  <!-- اللوقو من فوق -->
   <header class="top-header">
     <img src="glowthe-logo.jpeg" alt="GLOWTHE" onerror="this.onerror=null; this.src='e6c12fa1-6c4f-4c32-81dc-fb2eff41069a.jpeg';">
   </header>
 
-  <!-- عداد السلة -->
   <div class="cart-bar">
     السلة: <span id="cartCount">0</span>
   </div>
 
-  <div class="grid">
-
-    <!-- 1. باليت ظلال العيون -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s1', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s1', 1)">&#10095;</button>
-        <div class="slider" id="s1">
-          <img src="اي شادو.jpeg" alt="مجموعة الآيشادو">
-          <img src="اي شادو 1.jpg" alt="باليت 1">
-          <img src="اي شادو 2.jpg" alt="باليت 2">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>باليت ظلال العيون</h2>
-          <span class="price">95 ر.س</span>
-        </div>
-        <p>ألوان ناعمة وسهلة الدمج بتركيبة لطيفة تجمع بين المطفي واللامع.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel1" onchange="goTo('s1', this.value)">
-          <option value="0">المجموعة كاملة</option>
-          <option value="1">ألوان جريئة وملونة</option>
-          <option value="2">درجات ترابية دافئة</option>
-        </select>
-        <button class="add-btn" onclick="addCart('باليت ظلال العيون', 'sel1', 95)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 2. مسكرة الكثافة والطول -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s2', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s2', 1)">&#10095;</button>
-        <div class="slider" id="s2">
-          <img src="مسكره.jpg" alt="مجموعة المسكرة">
-          <img src="مسكره 1.jpeg" alt="مسكرة أسود">
-          <img src="مسكره 2.jpeg" alt="مسكرة بني غامق">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>مسكرة الكثافة والطول</h2>
-          <span class="price">75 ر.س</span>
-        </div>
-        <p>تركيبة صحية تغذي الرموش وتمنحها كثافة وطولاً طبيعياً بدون تكتل.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel2" onchange="goTo('s2', this.value)">
-          <option value="0">المجموعة كاملة</option>
-          <option value="1">أسود - Black</option>
-          <option value="2">بني غامق - Dark Brown</option>
-        </select>
-        <button class="add-btn" onclick="addCart('مسكرة الكثافة والطول', 'sel2', 75)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 3. آيلاينر -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s3">
-          <img src="ايلاينر.jfif" alt="آيلاينر">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>آيلاينر</h2>
-          <span class="price">65 ر.س</span>
-        </div>
-        <p>رسمة دقيقة وثابتة بلون غني وسهل التحكم من أول تمريرة.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel3">
-          <option value="0">أسود كلاسيكي</option>
-        </select>
-        <button class="add-btn" onclick="addCart('آيلاينر', 'sel3', 65)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 4. فاونديشن مات -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s4', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s4', 1)">&#10095;</button>
-        <div class="slider" id="s4">
-          <img src="فاونديشن المات.webp" alt="مجموعة فاونديشن مات">
-          <img src="فاونديشن مات 1.png" alt="فاونديشن مات 1">
-          <img src="فاوندين مات 2.webp" alt="فاونديشن مات 2">
-          <img src="فاونديشن مات 3.webp" alt="فاونديشن مات 3">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>فاونديشن مات</h2>
-          <span class="price">110 ر.س</span>
-        </div>
-        <p>تغطية متجانسة بلمسة مطفية ناعمة تتحكم باللمعان طوال اليوم.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel4" onchange="goTo('s4', this.value)">
-          <option value="0">جميع الدرجات</option>
-          <option value="1">درجة 1 - فاتح</option>
-          <option value="2">درجة 2 - متوسط</option>
-          <option value="3">درجة 3 - دافئ</option>
-        </select>
-        <button class="add-btn" onclick="addCart('فاونديشن مات', 'sel4', 110)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 5. فاونديشن قلوي -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s5', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s5', 1)">&#10095;</button>
-        <div class="slider" id="s5">
-          <img src="فاونديشن قلوي.jpg" alt="مجموعة فاونديشن قلوي">
-          <img src="فاونديشن قلو 1.jfif" alt="فاونديشن قلو 1">
-          <img src="فاونديشن قلو 2.jfif" alt="فاونديشن قلو 2">
-          <img src="فاونديشن قلو 3.jpeg" alt="فاونديشن قلو 3">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>فاونديشن قلوي</h2>
-          <span class="price">115 ر.س</span>
-        </div>
-        <p>تغطية مرنة بلمعة صحية ناعمة تمنح البشرة حيوية وإشراقة طبيعية.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel5" onchange="goTo('s5', this.value)">
-          <option value="0">جميع الدرجات</option>
-          <option value="1">درجة 1 - فاتح</option>
-          <option value="2">درجة 2 - متوسط</option>
-          <option value="3">درجة 3 - دافئ</option>
-        </select>
-        <button class="add-btn" onclick="addCart('فاونديشن قلوي', 'sel5', 115)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 6. كونسيلر -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s6', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s6', 1)">&#10095;</button>
-        <div class="slider" id="s6">
-          <img src="كونسيلر.jpg" alt="مجموعة كونسيلر">
-          <img src="كونسيلر 1.png" alt="كونسيلر 1">
-          <img src="كونسيلر 2.jpg" alt="كونسيلر 2">
-          <img src="كونسيلر 3.webp" alt="كونسيلر 3">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>كونسيلر</h2>
-          <span class="price">88 ر.س</span>
-        </div>
-        <p>تغطية سلسة لإخفاء الهالات والعيوب مع الحفاظ على مظهر طبيعي.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel6" onchange="goTo('s6', this.value)">
-          <option value="0">جميع الدرجات</option>
-          <option value="1">درجة 1</option>
-          <option value="2">درجة 2</option>
-          <option value="3">درجة 3</option>
-        </select>
-        <button class="add-btn" onclick="addCart('كونسيلر', 'sel6', 88)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 7. بلشر باودر -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s7', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s7', 1)">&#10095;</button>
-        <div class="slider" id="s7">
-          <img src="باودر بلشر.png" alt="مجموعة بلشر باودر">
-          <img src="بلشر باودر 1.jpg" alt="بلشر باودر 1">
-          <img src="بلشر باودر 2.jpg" alt="بلشر باودر 2">
-          <img src="بلشر باودر 3.jpg" alt="بلشر باودر 3">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>بلشر باودر</h2>
-          <span class="price">75 ر.س</span>
-        </div>
-        <p>توريد ناعم للخدود بلمسة مخملية تدوم لساعات بدون تكتل.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel7" onchange="goTo('s7', this.value)">
-          <option value="0">المجموعة كاملة</option>
-          <option value="1">درجة 1</option>
-          <option value="2">درجة 2</option>
-          <option value="3">درجة 3</option>
-        </select>
-        <button class="add-btn" onclick="addCart('بلشر باودر', 'sel7', 75)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 8. بلاشر سائل -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s8">
-          <img src="بلاشر سايل 1.jpeg" alt="بلاشر سائل">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>بلاشر سائل</h2>
-          <span class="price">78 ر.س</span>
-        </div>
-        <p>تركيبة سائلة خفيفة تندمج بسلاسة لتمنحك إشراقة وردية طبيعية.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel8">
-          <option value="0">وردي ناعم</option>
-        </select>
-        <button class="add-btn" onclick="addCart('بلاشر سائل', 'sel8', 78)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 9. باودر مضغوط -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s9">
-          <img src="باودر مضغوط.jpeg" alt="باودر مضغوط">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>باودر مضغوط</h2>
-          <span class="price">90 ر.س</span>
-        </div>
-        <p>تثبيت ناعم ومظهر مخملي متوازن للبشرة طوال اليوم.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel9">
-          <option value="0">طبيعي موحد</option>
-        </select>
-        <button class="add-btn" onclick="addCart('باودر مضغوط', 'sel9', 90)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 10. لوس باودر -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s10">
-          <img src="لوس باودر.jfif" alt="لوس باودر">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>لوس باودر</h2>
-          <span class="price">85 ر.س</span>
-        </div>
-        <p>بودرة حرة خفيفة لتثبيت الكونسيلر ومنح مظهر ناعم متجانس.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel10">
-          <option value="0">شفاف ناعم</option>
-        </select>
-        <button class="add-btn" onclick="addCart('لوس باودر', 'sel10', 85)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 11. برونزر -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s11">
-          <img src="برونزر.jpeg" alt="برونزر">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>برونزر</h2>
-          <span class="price">95 ر.س</span>
-        </div>
-        <p>دفء طبيعي وتحديد ناعم للوجه بتركيبة سهلة الدمج.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel11">
-          <option value="0">برونزي دافئ</option>
-        </select>
-        <button class="add-btn" onclick="addCart('برونزر', 'sel11', 95)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 12. هايلايتر -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s12', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s12', 1)">&#10095;</button>
-        <div class="slider" id="s12">
-          <img src="هايلايتر.jpeg" alt="مجموعة هايلايتر">
-          <img src="هايلايتر ستيك.jpeg" alt="هايلايتر ستيك">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>هايلايتر</h2>
-          <span class="price">80 ر.س</span>
-        </div>
-        <p>إضاءة ناعمة تبرز أعلى الخدود وجسر الأنف بلمعة جذابة.</p>
-        <label>اختاري الشكل:</label>
-        <select id="sel12" onchange="goTo('s12', this.value)">
-          <option value="0">هايلايتر باودر</option>
-          <option value="1">هايلايتر ستيك</option>
-        </select>
-        <button class="add-btn" onclick="addCart('هايلايتر', 'sel12', 80)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 13. قلوس كبير -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s13', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s13', 1)">&#10095;</button>
-        <div class="slider" id="s13">
-          <img src="قلوس الكبير.jpg" alt="مجموعة قلوس كبير">
-          <img src="قلوس كبير 1.jpeg" alt="قلوس كبير 1">
-          <img src="قلوس كبير 2.jpeg" alt="قلوس كبير 2">
-          <img src="قلوس كبير 3.jpeg" alt="قلوس كبير 3">
-          <img src="قلوس كبير 4.jpeg" alt="قلوس كبير 4">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>قلوس كبير</h2>
-          <span class="price">70 ر.س</span>
-        </div>
-        <p>لمعة زجاجية ناعمة للشفاه بتركيبة مريحة غير لزجة.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel13" onchange="goTo('s13', this.value)">
-          <option value="0">المجموعة كاملة</option>
-          <option value="1">درجة 1</option>
-          <option value="2">درجة 2</option>
-          <option value="3">درجة 3</option>
-          <option value="4">درجة 4</option>
-        </select>
-        <button class="add-btn" onclick="addCart('قلوس كبير', 'sel13', 70)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 14. قلوس ميني -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s14', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s14', 1)">&#10095;</button>
-        <div class="slider" id="s14">
-          <img src="قلوسات ميني.png" alt="مجموعة قلوس ميني">
-          <img src="قلوس ميني 1.webp" alt="قلوس ميني 1">
-          <img src="قلوس ميني 2.png" alt="قلوس ميني 2">
-          <img src="قلوس ميني 3.png" alt="قلوس ميني 3">
-          <img src="قلوس ميني 4.jpeg" alt="قلوس ميني 4">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>قلوس ميني</h2>
-          <span class="price">45 ر.س</span>
-        </div>
-        <p>حجم ميني عملي للشنطة بلمعات جذابة وسهلة الاستخدام.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel14" onchange="goTo('s14', this.value)">
-          <option value="0">المجموعة كاملة</option>
-          <option value="1">درجة 1</option>
-          <option value="2">درجة 2</option>
-          <option value="3">درجة 3</option>
-          <option value="4">درجة 4</option>
-        </select>
-        <button class="add-btn" onclick="addCart('قلوس ميني', 'sel14', 45)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 15. محدد شفاه -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s15', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s15', 1)">&#10095;</button>
-        <div class="slider" id="s15">
-          <img src="محدد.jpg" alt="مجموعة محدد شفاه">
-          <img src="محدد 1.webp" alt="محدد 1">
-          <img src="محدد 2.webp" alt="محدد 2">
-          <img src="محدد 3.webp" alt="محدد 3">
-          <img src="محدد 4.webp" alt="محدد 4">
-          <img src="محدد 5.jfif" alt="محدد 5">
-          <img src="محدد 6.jfif" alt="محدد 6">
-          <img src="محدد 7.jfif" alt="محدد 7">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>محدد شفاه</h2>
-          <span class="price">45 ر.س</span>
-        </div>
-        <p>تحديد واضح للشفاه يمنع سيلان الروج ويبرز شكل الشفة.</p>
-        <label>اختاري الدرجة:</label>
-        <select id="sel15" onchange="goTo('s15', this.value)">
-          <option value="0">المجموعة كاملة</option>
-          <option value="1">درجة 1</option>
-          <option value="2">درجة 2</option>
-          <option value="3">درجة 3</option>
-          <option value="4">درجة 4</option>
-          <option value="5">درجة 5</option>
-          <option value="6">درجة 6</option>
-          <option value="7">درجة 7</option>
-        </select>
-        <button class="add-btn" onclick="addCart('محدد شفاه', 'sel15', 45)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 16. تنت قلو ميلك -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s16', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s16', 1)">&#10095;</button>
-        <div class="slider" id="s16">
-          <img src="تنت قلو ميلك.jpg" alt="مجموعة تنت قلو ميلك">
-          <img src="تنت قلو ميلك صغير.webp" alt="تنت قلو ميلك صغير">
-          <img src="تنت قلو ميلك كبير.jpg" alt="تنت قلو ميلك كبير">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>تنت قلو ميلك</h2>
-          <span class="price">70 ر.س</span>
-        </div>
-        <p>لمسة لون وإشراقة ناعمة للشفاه والخدود بتركيبة مريحة.</p>
-        <label>اختاري الحجم:</label>
-        <select id="sel16" onchange="goTo('s16', this.value)">
-          <option value="0">المجموعة كاملة</option>
-          <option value="1">حجم صغير</option>
-          <option value="2">حجم كبير</option>
-        </select>
-        <button class="add-btn" onclick="addCart('تنت قلو ميلك', 'sel16', 70)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 17. بوكسات الهدايا -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('s17', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('s17', 1)">&#10095;</button>
-        <div class="slider" id="s17">
-          <img src="بوكس 1.jpeg" alt="بوكس 1">
-          <img src="بوكس 2.jpg" alt="بوكس 2">
-          <img src="بوكس 3.jpg" alt="بوكس 3">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>بوكسات الهدايا</h2>
-          <span class="price">220 ر.س</span>
-        </div>
-        <p>تشكيلات مميزة جاهزة للإهداء أو لاقتناء منتجاتك المفضلة.</p>
-        <label>اختاري البوكس:</label>
-        <select id="sel17" onchange="goTo('s17', this.value)">
-          <option value="0">بوكس 1</option>
-          <option value="1">بوكس 2</option>
-          <option value="2">بوكس 3</option>
-        </select>
-        <button class="add-btn" onclick="addCart('بوكسات الهدايا', 'sel17', 220)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 18. كفر جوال + قلوس -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s18">
-          <img src="كفر جوال + قلوس.jpeg" alt="كفر جوال + قلوس">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>كفر جوال + قلوس</h2>
-          <span class="price">125 ر.س</span>
-        </div>
-        <p>طقم مميز يجمع بين كفر جوال أنيق وقلوس للشفاه.</p>
-        <label>اختاري الشكل:</label>
-        <select id="sel18">
-          <option value="0">طقم كفر + قلوس</option>
-        </select>
-        <button class="add-btn" onclick="addCart('كفر جوال + قلوس', 'sel18', 125)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 19. مجموعة فرش -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s19">
-          <img src="مجموعه فرش 1.jpeg" alt="مجموعة فرش">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>مجموعة فرش</h2>
-          <span class="price">145 ر.س</span>
-        </div>
-        <p>فرش ناعمة لتوزيع ودمج منتجات الوجه والعيون بدقة وسهولة.</p>
-        <label>اختاري الشكل:</label>
-        <select id="sel19">
-          <option value="0">الطقم الكامل</option>
-        </select>
-        <button class="add-btn" onclick="addCart('مجموعة فرش', 'sel19', 145)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 20. شنطة شفافة -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s20">
-          <img src="شنطه شفافه.jpg" alt="شنطة شفافة">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>شنطة شفافة</h2>
-          <span class="price">60 ر.س</span>
-        </div>
-        <p>حقيبة عملية وأنيقة لحفظ منتجات الميكب والعناية أثناء التنقل.</p>
-        <label>اختاري الشكل:</label>
-        <select id="sel20">
-          <option value="0">شفاف</option>
-        </select>
-        <button class="add-btn" onclick="addCart('شنطة شفافة', 'sel20', 60)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- 21. ماسك عيون -->
-    <div class="card">
-      <div class="slider-box">
-        <div class="slider" id="s21">
-          <img src="ماسك عيون.jpeg" alt="ماسك عيون">
-        </div>
-      </div>
-      <div class="info">
-        <div class="title-row">
-          <h2>ماسك عيون</h2>
-          <span class="price">50 ر.س</span>
-        </div>
-        <p>عناية منعشة لمنطقة تحت العين لتقليل مظهر الإرهاق والجفاف.</p>
-        <label>اختاري الشكل:</label>
-        <select id="sel21">
-          <option value="0">ماسك عيون</option>
-        </select>
-        <button class="add-btn" onclick="addCart('ماسك عيون', 'sel21', 50)">أضيفي للسلة</button>
-      </div>
-    </div>
-
-  </div>
+  <div class="grid" id="productGrid"></div>
 
   <script>
-    let count = 0;
+    const products = [
+      {
+        id: "fMatte",
+        name: "فاونديشن مات",
+        desc: "تغطية متجانسة بلمسة مطفية ناعمة تتحكم باللمعان طوال اليوم.",
+        options: [
+          { name: "درجة 1 - فاتح", price: 110 },
+          { name: "درجة 2 - متوسط", price: 110 },
+          { name: "درجة 3 - دافئ", price: 110 },
+          { name: "جميع الدرجات", price: 110 }
+        ],
+        images: ["فاونديشن المات.webp", "فاونديشن مات 1.png", "فاوندين مات 2.webp", "فاونديشن مات 3.webp"]
+      },
+      {
+        id: "fGlow",
+        name: "فاونديشن قلوي",
+        desc: "تغطية مرنة بلمعة صحية ناعمة تمنح البشرة حيوية وإشراقة طبيعية.",
+        options: [
+          { name: "درجة 1 - فاتح", price: 115 },
+          { name: "درجة 2 - متوسط", price: 115 },
+          { name: "درجة 3 - دافئ", price: 115 },
+          { name: "جميع الدرجات", price: 115 }
+        ],
+        images: ["فاونديشن قلوي.jpg", "فاونديشن قلو 1.jfif", "فاونديشن قلو 2.jfif", "فاونديشن قلو 3.jpeg"]
+      },
+      {
+        id: "concealer",
+        name: "كونسيلر",
+        desc: "تغطية سلسة لإخفاء الهالات والعيوب مع الحفاظ على مظهر طبيعي.",
+        options: [
+          { name: "درجة 1", price: 88 },
+          { name: "درجة 2", price: 88 },
+          { name: "درجة 3", price: 88 },
+          { name: "جميع الدرجات", price: 88 }
+        ],
+        images: ["كونسيلر.jpg", "كونسيلر 1.png", "كونسيلر 2.jpg", "كونسيلر 3.webp"]
+      },
+      {
+        id: "pressedPowder",
+        name: "باودر مضغوط",
+        desc: "تثبيت ناعم ومظهر مخملي متوازن للبشرة طوال اليوم.",
+        options: [
+          { name: "طبيعي موحد", price: 90 }
+        ],
+        images: ["باودر مضغوط.jpeg"]
+      },
+      {
+        id: "loosePowder",
+        name: "لوس باودر",
+        desc: "بودرة حرة خفيفة لتثبيت الكونسيلر ومنح مظهر ناعم متجانس.",
+        options: [
+          { name: "شفاف ناعم", price: 85 }
+        ],
+        images: ["لوس باودر.jfif"]
+      },
+      {
+        id: "bronzer",
+        name: "برونزر",
+        desc: "دفء طبيعي وتحديد ناعم للوجه بتركيبة سهلة الدمج.",
+        options: [
+          { name: "برونزي دافئ", price: 95 }
+        ],
+        images: ["برونزر.jpeg"]
+      },
+      {
+        id: "highlighter",
+        name: "هايلايتر",
+        desc: "إضاءة ناعمة تبرز أعلى الخدود وجسر الأنف بلمعة جذابة.",
+        options: [
+          { name: "هايلايتر باودر", price: 80 },
+          { name: "هايلايتر ستيك", price: 80 }
+        ],
+        images: ["هايلايتر.jpeg", "هايلايتر ستيك.jpeg"]
+      },
+      {
+        id: "blushPowder",
+        name: "بلشر باودر",
+        desc: "توريد ناعم للخدود بلمسة مخملية تدوم لساعات بدون تكتل.",
+        options: [
+          { name: "درجة 1", price: 75 },
+          { name: "درجة 2", price: 75 },
+          { name: "درجة 3", price: 75 },
+          { name: "المجموعة كاملة", price: 75 }
+        ],
+        images: ["باودر بلشر.png", "بلشر باودر 1.jpg", "بلشر باودر 2.jpg", "بلشر باودر 3.jpg"]
+      },
+      {
+        id: "liqBlush",
+        name: "بلاشر سائل",
+        desc: "تركيبة سائلة خفيفة تندمج بسلاسة لتمنحك إشراقة وردية طبيعية.",
+        options: [
+          { name: "وردي ناعم", price: 78 }
+        ],
+        images: ["بلاشر سايل 1.jpeg"]
+      },
+      {
+        id: "eyeshadow",
+        name: "باليت ظلال العيون",
+        desc: "ألوان ناعمة وسهلة الدمج بتركيبة لطيفة تجمع بين المطفي واللامع.",
+        options: [
+          { name: "ألوان جريئة وملونة", price: 95 },
+          { name: "درجات ترابية دافئة", price: 95 },
+          { name: "المجموعة كاملة", price: 95 }
+        ],
+        images: ["اي شادو.jpeg", "اي شادو 1.jpg", "اي شادو 2.jpg"]
+      },
+      {
+        id: "mascara",
+        name: "مسكرة الكثافة والطول",
+        desc: "تركيبة صحية تغذي الرموش وتمنحها كثافة وطولاً طبيعياً بدون تكتل.",
+        options: [
+          { name: "أسود - Black", price: 75 },
+          { name: "بني غامق - Dark Brown", price: 75 },
+          { name: "المجموعة كاملة", price: 75 }
+        ],
+        images: ["مسكره.jpg", "مسكره 1.jpeg", "مسكره 2.jpeg"]
+      },
+      {
+        id: "eyeliner",
+        name: "آيلاينر",
+        desc: "رسمة دقيقة وثابتة بلون غني وسهل التحكم من أول تمريرة.",
+        options: [
+          { name: "أسود كلاسيكي", price: 65 }
+        ],
+        images: ["ايلاينر.jfif"]
+      },
+      {
+        id: "lipLiner",
+        name: "محدد شفاه",
+        desc: "تحديد واضح للشفاه يمنع سيلان الروج ويبرز شكل الشفة.",
+        options: [
+          { name: "درجة 1", price: 45 },
+          { name: "درجة 2", price: 45 },
+          { name: "درجة 3", price: 45 },
+          { name: "درجة 4", price: 45 },
+          { name: "درجة 5", price: 45 },
+          { name: "درجة 6", price: 45 },
+          { name: "درجة 7", price: 45 },
+          { name: "المجموعة كاملة", price: 45 }
+        ],
+        images: ["محدد.jpg", "محدد 1.webp", "محدد 2.webp", "محدد 3.webp", "محدد 4.webp", "محدد 5.jfif", "mudar 6", "محدد 6.jfif", "محدد 7.jfif"]
+      },
+      {
+        id: "glossLarge",
+        name: "قلوس كبير",
+        desc: "لمعة زجاجية ناعمة للشفاه بتركيبة مريحة غير لزجة.",
+        options: [
+          { name: "درجة 1", price: 70 },
+          { name: "درجة 2", price: 70 },
+          { name: "درجة 3", price: 70 },
+          { name: "درجة 4", price: 70 },
+          { name: "المجموعة كاملة", price: 70 }
+        ],
+        images: ["قلوس الكبير.jpg", "قلوس كبير 1.jpeg", "قلوس كبير 2.jpeg", "قلوس كبير 3.jpeg", "قلوس كبير 4.jpeg"]
+      },
+      {
+        id: "glossMini",
+        name: "قلوس ميني",
+        desc: "حجم ميني عملي للشنطة بلمعات جذابة وسهلة الاستخدام.",
+        options: [
+          { name: "درجة 1", price: 45 },
+          { name: "درجة 2", price: 45 },
+          { name: "درجة 3", price: 45 },
+          { name: "درجة 4", price: 45 },
+          { name: "المجموعة كاملة", price: 45 }
+        ],
+        images: ["قلوسات ميني.png", "قلوس ميني 1.webp", "قلوس ميني 2.png", "قلوس ميني 3.png", "قلوس ميني 4.jpeg"]
+      },
+      {
+        id: "tint",
+        name: "تنت قلو ميلك",
+        desc: "لمسة لون وإشراقة ناعمة للشفاه والخدود بتركيبة مريحة.",
+        options: [
+          { name: "حجم صغير", price: 70 },
+          { name: "حجم كبير", price: 70 },
+          { name: "المجموعة كاملة", price: 70 }
+        ],
+        images: ["تنت قلو ميلك.jpg", "تنت قلو ميلك صغير.webp", "تنت قلو ميلك كبير.jpg"]
+      },
+      {
+        id: "brushes",
+        name: "مجموعة فرش",
+        desc: "فرش ناعمة لتوزيع ودمج منتجات الوجه والعيون بدقة وسهولة.",
+        options: [
+          { name: "الطقم الكامل", price: 145 }
+        ],
+        images: ["مجموعه فرش 1.jpeg"]
+      },
+      {
+        id: "bag",
+        name: "شنطة شفافة",
+        desc: "حقيبة عملية وأنيقة لحفظ منتجات الميكب والعناية أثناء التنقل.",
+        options: [
+          { name: "شفاف", price: 60 }
+        ],
+        images: ["شنطه شفافه.jpg"]
+      },
+      {
+        id: "mask",
+        name: "ماسك عيون",
+        desc: "عناية منعشة لمنطقة تحت العين لتقليل مظهر الإرهاق والجفاف.",
+        options: [
+          { name: "ماسك عيون", price: 50 }
+        ],
+        images: ["ماسك عيون.jpeg"]
+      },
+      {
+        id: "case",
+        name: "کفر جوال + قلوس",
+        desc: "طقم مميز يجمع بين كفر جوال أنيق وقلوس للشفاه.",
+        options: [
+          { name: "طقم كفر + قلوس", price: 125 }
+        ],
+        images: ["كفر جوال + قلوس.jpeg"]
+      },
+      {
+        id: "giftBox",
+        name: "بوكسات الهدايا",
+        desc: "تشكيلات مميزة جاهزة للإهداء أو لاقتناء منتجاتك المفضلة.",
+        options: [
+          { name: "بوكس 1", price: 220 },
+          { name: "بوكس 2", price: 220 },
+          { name: "بوكس 3", price: 220 }
+        ],
+        images: ["بوكس 1.jpeg", "بوكس 2.jpg", "بوكس 3.jpg"]
+      }
+    ];
 
-    function move(id, dir) {
-      const box = document.getElementById(id);
-      box.scrollBy({ left: -dir * box.clientWidth, behavior: 'smooth' });
+    let totalCartItems = 0;
+
+    function initStore() {
+      const grid = document.getElementById('productGrid');
+      
+      products.forEach((p, idx) => {
+        let optionsHtml = '';
+        p.options.forEach((opt, optIdx) => {
+          optionsHtml += `<option value="${optIdx}">${opt.name}</option>`;
+        });
+
+        let imagesHtml = '';
+        p.images.forEach(img => {
+          imagesHtml += `<img src="${img}" alt="${p.name}">`;
+        });
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="slider-box">
+            <button class="arrow right" onclick="moveSlide('${p.id}', -1)">&#10094;</button>
+            <button class="arrow left" onclick="moveSlide('${p.id}', 1)">&#10095;</button>
+            <div class="slider" id="slider-${p.id}">
+              ${imagesHtml}
+            </div>
+          </div>
+          <div class="info">
+            <div class="title-row">
+              <h2>${p.name}</h2>
+              <span class="price" id="price-${p.id}">${p.options[0].price} ر.س</span>
+            </div>
+            <p>${p.desc}</p>
+            <label>اختاري الدرجة/النوع:</label>
+            <select id="select-${p.id}" onchange="updatePriceAndSlide('${p.id}')">
+              ${optionsHtml}
+            </select>
+            <div class="controls-row">
+              <div class="qty-group">
+                <button class="qty-btn" onclick="adjustQty('${p.id}', -1)">-</button>
+                <div class="qty-val" id="qty-${p.id}">1</div>
+                <button class="qty-btn" onclick="adjustQty('${p.id}', 1)">+</button>
+              </div>
+              <button class="add-btn" onclick="addToCart('${p.id}')">أضيفي للسلة</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
     }
 
-    function goTo(id, index) {
-      const box = document.getElementById(id);
-      box.scrollTo({ left: -index * box.clientWidth, behavior: 'smooth' });
+    function moveSlide(productId, direction) {
+      const slider = document.getElementById(`slider-${productId}`);
+      slider.scrollBy({ left: -direction * slider.clientWidth, behavior: 'smooth' });
     }
 
-    function addCart(name, selectId, price) {
-      const sel = document.getElementById(selectId);
-      const shade = sel.options[sel.selectedIndex].text;
-      count++;
-      document.getElementById('cartCount').textContent = count;
-      alert('تمت إضافة ' + name + ' (' + shade + ') - ' + price + ' ر.س إلى السلة');
+    function updatePriceAndSlide(productId) {
+      const selectEl = document.getElementById(`select-${productId}`);
+      const selectedIndex = selectEl.value;
+      const product = products.find(p => p.id === productId);
+      const selectedOption = product.options[selectedIndex];
+      
+      document.getElementById(`price-${productId}`).textContent = selectedOption.price + " ر.س";
+      
+      const slider = document.getElementById(`slider-${productId}`);
+      slider.scrollTo({ left: selectedIndex * slider.clientWidth, behavior: 'smooth' });
     }
+
+    function adjustQty(productId, delta) {
+      const qtyEl = document.getElementById(`qty-${productId}`);
+      let currentQty = parseInt(qtyEl.textContent);
+      currentQty += delta;
+      if (currentQty < 1) currentQty = 1;
+      qtyEl.textContent = currentQty;
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const selectEl = document.getElementById(`select-${productId}`);
+      const selectedOption = product.options[selectEl.value];
+      const qty = parseInt(document.getElementById(`qty-${productId}`).textContent);
+      
+      totalCartItems += qty;
+      document.getElementById('cartCount').textContent = totalCartItems;
+      
+      alert(`تمت إضافة ${qty} من ${product.name} (${selectedOption.name}) إلى السلة!`);
+    }
+
+    window.onload = initStore;
   </script>
 
 </body>
