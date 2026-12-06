@@ -1,188 +1,451 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLOWTHE | المنتجات</title>
-  <style>
-    body {
-      font-family: Tahoma, sans-serif;
-      background: #fceef1;
-      color: #4a3538;
-      margin: 0;
-      padding: 25px;
-    }
-
-    h1 {
-      text-align: center;
-      color: #b86b77;
-      margin-bottom: 25px;
-    }
-
-    .grid {
-      max-width: 950px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    @media (max-width: 700px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: #fff9fa;
-      border: 1px solid #f2ced6;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .slider-box {
-      position: relative;
-    }
-
-    .slider {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-
-    .slider::-webkit-scrollbar { display: none; }
-
-    .slider img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      flex-shrink: 0;
-      scroll-snap-align: start;
-    }
-
-    .arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: #fff;
-      color: #b86b77;
-      border: 1px solid #f2ced6;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 16px;
-    }
-
-    .arrow:hover {
-      background: #d48b96;
-      color: #fff;
-    }
-
-    .right { right: 10px; }
-    .left { left: 10px; }
-
-    .info {
-      padding: 15px 18px 20px;
-    }
-
-    .info h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-    }
-
-    .info p {
-      margin: 0 0 12px;
-      font-size: 13.5px;
-      color: #7a5c61;
-    }
-
-    select, button {
-      width: 100%;
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 14px;
-      margin-top: 6px;
-    }
-
-    select {
-      border: 1px solid #e5b8c1;
-      background: #fff;
-      color: #4a3538;
-    }
-
-    button {
-      border: none;
-      background: #d48b96;
-      color: #fff;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    button:hover { background: #c27581; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOWTHE - المنتجات</title>
+  <link rel="stylesheet" href="products-style.css" />
 </head>
 <body>
 
-  <h1>GLOWTHE</h1>
+  <!-- اللوقو من فوق على خلفية وردية -->
+  <header class="top-header">
+    <img src="glowthe-logo.jpeg" alt="GLOWTHE Logo" class="logo-img" />
+  </header>
 
-  <div class="grid">
-    <!-- المسكرة -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('mSlider', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('mSlider', 1)">&#10095;</button>
-        <div class="slider" id="mSlider">
-          <img src="مسكره.jpg" alt="مجموعة المسكرة">
-          <img src="مسكره 1.jpeg" alt="مسكرة أسود">
-          <img src="مسكره 2.jpeg" alt="مسكرة بني غامق">
-        </div>
-      </div>
-      <div class="info">
-        <h2>مسكرة الكثافة والطول</h2>
-        <p>تركيبة صحية تغذي الرموش وتمنحها كثافة وطولاً طبيعياً بدون تكتل.</p>
-        <label>اختاري الدرجة:</label>
-        <select onchange="goTo('mSlider', this.value)">
-          <option value="1">أسود - Black</option>
-          <option value="2">بني غامق - Dark Brown</option>
-        </select>
-        <button onclick="alert('تمت الإضافة للسلة')">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- الآيشادو -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('sSlider', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('sSlider', 1)">&#10095;</button>
-        <div class="slider" id="sSlider">
-          <img src="اي شادو.jpeg" alt="مجموعة الآيشادو">
-          <img src="اي شادو 1.jpg" alt="باليت ملون">
-          <img src="اي شادو 2.jpg" alt="باليت ترابي">
-        </div>
-      </div>
-      <div class="info">
-        <h2>باليت ظلال العيون</h2>
-        <p>ألوان ناعمة وسهلة الدمج بتركيبة لطيفة تجمع بين المطفي واللامع.</p>
-        <label>اختاري الدرجة:</label>
-        <select onchange="goTo('sSlider', this.value)">
-          <option value="1">ألوان جريئة وملونة</option>
-          <option value="2">درجات ترابية دافئة</option>
-        </select>
-        <button onclick="alert('تمت الإضافة للسلة')">أضيفي للسلة</button>
-      </div>
-    </div>
+  <!-- عداد السلة -->
+  <div class="cart-bar">
+    السلة: <span id="cart-count">0</span>
   </div>
 
-  <script>
-    function move(id, dir) {
-      const box = document.getElementById(id);
-      box.scrollBy({ left: -dir * box.clientWidth, behavior: 'smooth' });
-    }
+  <main>
+    <h1 class="page-title">المنتجات</h1>
 
-    function goTo(id, index) {
-      const box = document.getElementById(id);
-      box.scrollTo({ left: -index * box.clientWidth, behavior: 'smooth' });
+    <div class="products-grid">
+      <!-- آي شادو -->
+      <div class="product-card">
+        <img src="اي شادو 1.jpg" alt="آي شادو 1" class="product-img" />
+        <h2 class="product-name">آي شادو 1</h2>
+        <p class="product-price">95 ر.س</p>
+        <button class="add-btn" onclick="addToCart('آي شادو 1', 95)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="اي شادو 2.jpg" alt="آي شادو 2" class="product-img" />
+        <h2 class="product-name">آي شادو 2</h2>
+        <p class="product-price">95 ر.س</p>
+        <button class="add-btn" onclick="addToCart('آي شادو 2', 95)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="اي شادو.jpeg" alt="مجموعة آي شادو (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">مجموعة آي شادو (صورة جماعية)</h2>
+        <p class="product-price">160 ر.س</p>
+        <button class="add-btn" onclick="addToCart('مجموعة آي شادو (صورة جماعية)', 160)">إضافة للسلة</button>
+      </div>
+
+      <!-- آيلاينر -->
+      <div class="product-card">
+        <img src="ايلاينر.jfif" alt="آيلاينر" class="product-img" />
+        <h2 class="product-name">آيلاينر</h2>
+        <p class="product-price">65 ر.س</p>
+        <button class="add-btn" onclick="addToCart('آيلاينر', 65)">إضافة للسلة</button>
+      </div>
+
+      <!-- باودر بلشر وباودر مضغوط وبرونزر -->
+      <div class="product-card">
+        <img src="باودر بلشر.png" alt="باودر بلشر" class="product-img" />
+        <h2 class="product-name">باودر بلشر</h2>
+        <p class="product-price">80 ر.س</p>
+        <button class="add-btn" onclick="addToCart('باودر بلشر', 80)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="باودر مضغوط.jpeg" alt="باودر مضغوط" class="product-img" />
+        <h2 class="product-name">باودر مضغوط</h2>
+        <p class="product-price">90 ر.س</p>
+        <button class="add-btn" onclick="addToCart('باودر مضغوط', 90)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="برونزر.jpeg" alt="برونزر" class="product-img" />
+        <h2 class="product-name">برونزر</h2>
+        <p class="product-price">95 ر.س</p>
+        <button class="add-btn" onclick="addToCart('برونزر', 95)">إضافة للسلة</button>
+      </div>
+
+      <!-- بلاشر سائل وبلشر باودر -->
+      <div class="product-card">
+        <img src="بلاشر سايل 1.jpeg" alt="بلاشر سائل 1" class="product-img" />
+        <h2 class="product-name">بلاشر سائل 1</h2>
+        <p class="product-price">78 ر.س</p>
+        <button class="add-btn" onclick="addToCart('بلاشر سائل 1', 78)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="بلشر باودر 1.jpg" alt="بلشر باودر 1" class="product-img" />
+        <h2 class="product-name">بلشر باودر 1</h2>
+        <p class="product-price">75 ر.س</p>
+        <button class="add-btn" onclick="addToCart('بلشر باودر 1', 75)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="بلشر باودر 2.jpg" alt="بلشر باودر 2" class="product-img" />
+        <h2 class="product-name">بلشر باودر 2</h2>
+        <p class="product-price">75 ر.س</p>
+        <button class="add-btn" onclick="addToCart('بلشر باودر 2', 75)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="بلشر باودر 3.jpg" alt="بلشر باودر 3" class="product-img" />
+        <h2 class="product-name">بلشر باودر 3</h2>
+        <p class="product-price">75 ر.س</p>
+        <button class="add-btn" onclick="addToCart('بلشر باودر 3', 75)">إضافة للسلة</button>
+      </div>
+
+      <!-- بوكس -->
+      <div class="product-card">
+        <img src="بوكس 1.jpeg" alt="بوكس 1" class="product-img" />
+        <h2 class="product-name">بوكس 1</h2>
+        <p class="product-price">210 ر.س</p>
+        <button class="add-btn" onclick="addToCart('بوكس 1', 210)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="بوكس 2.jpg" alt="بوكس 2" class="product-img" />
+        <h2 class="product-name">بوكس 2</h2>
+        <p class="product-price">230 ر.س</p>
+        <button class="add-btn" onclick="addToCart('بوكس 2', 230)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="بوكس 3.jpg" alt="بوكس 3" class="product-img" />
+        <h2 class="product-name">بوكس 3</h2>
+        <p class="product-price">250 ر.س</p>
+        <button class="add-btn" onclick="addToCart('بوكس 3', 250)">إضافة للسلة</button>
+      </div>
+
+      <!-- تنت قلو ميلك -->
+      <div class="product-card">
+        <img src="تنت قلو ميلك صغير.webp" alt="تنت قلو ميلك صغير" class="product-img" />
+        <h2 class="product-name">تنت قلو ميلك صغير</h2>
+        <p class="product-price">55 ر.س</p>
+        <button class="add-btn" onclick="addToCart('تنت قلو ميلك صغير', 55)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="تنت قلو ميلك كبير.jpg" alt="تنت قلو ميلك كبير" class="product-img" />
+        <h2 class="product-name">تنت قلو ميلك كبير</h2>
+        <p class="product-price">85 ر.س</p>
+        <button class="add-btn" onclick="addToCart('تنت قلو ميلك كبير', 85)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="تنت قلو ميلك.jpg" alt="تنت قلو ميلك (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">تنت قلو ميلك (صورة جماعية)</h2>
+        <p class="product-price">130 ر.س</p>
+        <button class="add-btn" onclick="addToCart('تنت قلو ميلك (صورة جماعية)', 130)">إضافة للسلة</button>
+      </div>
+
+      <!-- شنطه شفافه -->
+      <div class="product-card">
+        <img src="شنطه شفافه.jpg" alt="شنطة شفافة" class="product-img" />
+        <h2 class="product-name">شنطة شفافة</h2>
+        <p class="product-price">60 ر.س</p>
+        <button class="add-btn" onclick="addToCart('شنطة شفافة', 60)">إضافة للسلة</button>
+      </div>
+
+      <!-- فاونديشن -->
+      <div class="product-card">
+        <img src="فاونديشن المات.webp" alt="فاونديشن المات (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">فاونديشن المات (صورة جماعية)</h2>
+        <p class="product-price">290 ر.س</p>
+        <button class="add-btn" onclick="addToCart('فاونديشن المات (صورة جماعية)', 290)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="فاونديشن قلو 1.jfif" alt="فاونديشن قلو 1" class="product-img" />
+        <h2 class="product-name">فاونديشن قلو 1</h2>
+        <p class="product-price">115 ر.س</p>
+        <button class="add-btn" onclick="addToCart('فاونديشن قلو 1', 115)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="فاونديشن قلو 2.jfif" alt="فاونديشن قلو 2" class="product-img" />
+        <h2 class="product-name">فاونديشن قلو 2</h2>
+        <p class="product-price">115 ر.س</p>
+        <button class="add-btn" onclick="addToCart('فاونديشن قلو 2', 115)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="فاونديشن قلو 3.jpeg" alt="فاونديشن قلو 3" class="product-img" />
+        <h2 class="product-name">فاونديشن قلو 3</h2>
+        <p class="product-price">115 ر.س</p>
+        <button class="add-btn" onclick="addToCart('فاونديشن قلو 3', 115)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="فاونديشن قلوي.jpg" alt="فاونديشن قلوي (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">فاونديشن قلوي (صورة جماعية)</h2>
+        <p class="product-price">290 ر.س</p>
+        <button class="add-btn" onclick="addToCart('فاونديشن قلوي (صورة جماعية)', 290)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="فاونديشن مات 1.png" alt="فاونديشن مات 1" class="product-img" />
+        <h2 class="product-name">فاونديشن مات 1</h2>
+        <p class="product-price">110 ر.س</p>
+        <button class="add-btn" onclick="addToCart('فاونديشن مات 1', 110)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="فاوندين مات 2.webp" alt="فاونديشن مات 2" class="product-img" />
+        <h2 class="product-name">فاونديشن مات 2</h2>
+        <p class="product-price">110 ر.س</p>
+        <button class="add-btn" onclick="addToCart('فاونديشن مات 2', 110)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="فاونديشن مات 3.webp" alt="فاونديشن مات 3" class="product-img" />
+        <h2 class="product-name">فاونديشن مات 3</h2>
+        <p class="product-price">110 ر.س</p>
+        <button class="add-btn" onclick="addToCart('فاونديشن مات 3', 110)">إضافة للسلة</button>
+      </div>
+
+      <!-- قلوس كبير -->
+      <div class="product-card">
+        <img src="قلوس الكبير.jpg" alt="قلوس الكبير (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">قلوس الكبير (صورة جماعية)</h2>
+        <p class="product-price">240 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس الكبير (صورة جماعية)', 240)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="قلوس كبير 1.jpeg" alt="قلوس كبير 1" class="product-img" />
+        <h2 class="product-name">قلوس كبير 1</h2>
+        <p class="product-price">70 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس كبير 1', 70)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="قلوس كبير 2.jpeg" alt="قلوس كبير 2" class="product-img" />
+        <h2 class="product-name">قلوس كبير 2</h2>
+        <p class="product-price">70 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس كبير 2', 70)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="قلوس كبير 3.jpeg" alt="قلوس كبير 3" class="product-img" />
+        <h2 class="product-name">قلوس كبير 3</h2>
+        <p class="product-price">70 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس كبير 3', 70)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="قلوس كبير 4.jpeg" alt="قلوس كبير 4" class="product-img" />
+        <h2 class="product-name">قلوس كبير 4</h2>
+        <p class="product-price">70 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس كبير 4', 70)">إضافة للسلة</button>
+      </div>
+
+      <!-- قلوس ميني -->
+      <div class="product-card">
+        <img src="قلوس ميني 1.webp" alt="قلوس ميني 1" class="product-img" />
+        <h2 class="product-name">قلوس ميني 1</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس ميني 1', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="قلوس ميني 2.png" alt="قلوس ميني 2" class="product-img" />
+        <h2 class="product-name">قلوس ميني 2</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس ميني 2', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="قلوس ميني 3.png" alt="قلوس ميني 3" class="product-img" />
+        <h2 class="product-name">قلوس ميني 3</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس ميني 3', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="قلوس ميني 4.jpeg" alt="قلوس ميني 4" class="product-img" />
+        <h2 class="product-name">قلوس ميني 4</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوس ميني 4', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="قلوسات ميني.png" alt="قلوسات ميني (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">قلوسات ميني (صورة جماعية)</h2>
+        <p class="product-price">150 ر.س</p>
+        <button class="add-btn" onclick="addToCart('قلوسات ميني (صورة جماعية)', 150)">إضافة للسلة</button>
+      </div>
+
+      <!-- كفر جوال + قلوس -->
+      <div class="product-card">
+        <img src="كفر جوال + قلوس.jpeg" alt="كفر جوال + قلوس" class="product-img" />
+        <h2 class="product-name">كفر جوال + قلوس</h2>
+        <p class="product-price">125 ر.س</p>
+        <button class="add-btn" onclick="addToCart('كفر جوال + قلوس', 125)">إضافة للسلة</button>
+      </div>
+
+      <!-- كونسيلر -->
+      <div class="product-card">
+        <img src="كونسيلر 1.png" alt="كونسيلر 1" class="product-img" />
+        <h2 class="product-name">كونسيلر 1</h2>
+        <p class="product-price">88 ر.س</p>
+        <button class="add-btn" onclick="addToCart('كونسيلر 1', 88)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="كونسيلر 2.jpg" alt="كونسيلر 2" class="product-img" />
+        <h2 class="product-name">كونسيلر 2</h2>
+        <p class="product-price">88 ر.س</p>
+        <button class="add-btn" onclick="addToCart('كونسيلر 2', 88)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="كونسيلر 3.webp" alt="كونسيلر 3" class="product-img" />
+        <h2 class="product-name">كونسيلر 3</h2>
+        <p class="product-price">88 ر.س</p>
+        <button class="add-btn" onclick="addToCart('كونسيلر 3', 88)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="كونسيلر.jpg" alt="كونسيلر (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">كونسيلر (صورة جماعية)</h2>
+        <p class="product-price">220 ر.س</p>
+        <button class="add-btn" onclick="addToCart('كونسيلر (صورة جماعية)', 220)">إضافة للسلة</button>
+      </div>
+
+      <!-- لوس باودر وماسک عيون ومجموعه فرش -->
+      <div class="product-card">
+        <img src="لوس باودر.jfif" alt="لوس باودر" class="product-img" />
+        <h2 class="product-name">لوس باودر</h2>
+        <p class="product-price">85 ر.س</p>
+        <button class="add-btn" onclick="addToCart('لوس باودر', 85)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="ماسك عيون.jpeg" alt="ماسك عيون" class="product-img" />
+        <h2 class="product-name">ماسك عيون</h2>
+        <p class="product-price">50 ر.س</p>
+        <button class="add-btn" onclick="addToCart('ماسك عيون', 50)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="مجموعه فرش 1.jpeg" alt="مجموعة فرش 1" class="product-img" />
+        <h2 class="product-name">مجموعة فرش 1</h2>
+        <p class="product-price">145 ر.س</p>
+        <button class="add-btn" onclick="addToCart('مجموعة فرش 1', 145)">إضافة للسلة</button>
+      </div>
+
+      <!-- محدد -->
+      <div class="product-card">
+        <img src="محدد 1.webp" alt="محدد 1" class="product-img" />
+        <h2 class="product-name">محدد 1</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('محدد 1', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="محدد 2.webp" alt="محدد 2" class="product-img" />
+        <h2 class="product-name">محدد 2</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('محدد 2', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="محدد 3.webp" alt="محدد 3" class="product-img" />
+        <h2 class="product-name">محدد 3</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('محدد 3', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="محدد 4.webp" alt="محدد 4" class="product-img" />
+        <h2 class="product-name">محدد 4</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('محدد 4', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="محدد 5.jfif" alt="محدد 5" class="product-img" />
+        <h2 class="product-name">محدد 5</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('محدد 5', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="محدد 6.jfif" alt="محدد 6" class="product-img" />
+        <h2 class="product-name">محدد 6</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('محدد 6', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="محدد 7.jfif" alt="محدد 7" class="product-img" />
+        <h2 class="product-name">محدد 7</h2>
+        <p class="product-price">45 ر.س</p>
+        <button class="add-btn" onclick="addToCart('محدد 7', 45)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="محدد.jpg" alt="محدد (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">محدد (صورة جماعية)</h2>
+        <p class="product-price">260 ر.س</p>
+        <button class="add-btn" onclick="addToCart('محدد (صورة جماعية)', 260)">إضافة للسلة</button>
+      </div>
+
+      <!-- مسكره -->
+      <div class="product-card">
+        <img src="مسكره 1.jpeg" alt="مسكرة 1" class="product-img" />
+        <h2 class="product-name">مسكرة 1</h2>
+        <p class="product-price">75 ر.س</p>
+        <button class="add-btn" onclick="addToCart('مسكرة 1', 75)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="مسكره 2.jpeg" alt="مسكرة 2" class="product-img" />
+        <h2 class="product-name">مسكرة 2</h2>
+        <p class="product-price">75 ر.س</p>
+        <button class="add-btn" onclick="addToCart('مسكرة 2', 75)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="مسكره.jpg" alt="مسكرة (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">مسكرة (صورة جماعية)</h2>
+        <p class="product-price">135 ر.س</p>
+        <button class="add-btn" onclick="addToCart('مسكرة (صورة جماعية)', 135)">إضافة للسلة</button>
+      </div>
+
+      <!-- هايلايتر -->
+      <div class="product-card">
+        <img src="هايلايتر ستيك.jpeg" alt="هايلايتر ستيك" class="product-img" />
+        <h2 class="product-name">هايلايتر ستيك</h2>
+        <p class="product-price">80 ر.س</p>
+        <button class="add-btn" onclick="addToCart('هايلايتر ستيك', 80)">إضافة للسلة</button>
+      </div>
+
+      <div class="product-card">
+        <img src="هايلايتر.jpeg" alt="هايلايتر (صورة جماعية)" class="product-img" />
+        <h2 class="product-name">هايلايتر (صورة جماعية)</h2>
+        <p class="product-price">140 ر.س</p>
+        <button class="add-btn" onclick="addToCart('هايلايتر (صورة جماعية)', 140)">إضافة للسلة</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let count = 0;
+
+    function addToCart(productName, price) {
+      count = count + 1;
+      document.getElementById("cart-count").textContent = count;
+      alert("تمت إضافة " + productName + " (" + price + " ر.س) إلى السلة");
     }
   </script>
 
