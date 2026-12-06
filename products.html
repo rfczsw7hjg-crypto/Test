@@ -3,187 +3,291 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLOWTHE | المنتجات</title>
+  <title>GLOWTHE | المتجر الإلكتروني</title>
   <style>
+    :root {
+      --primary-pink: #f9dfe6;
+      --accent-pink: #d48b96;
+      --text-dark: #4a3538;
+      --text-light: #7a5c61;
+      --card-bg: #fff9fa;
+      --border-color: #f2ced6;
+    }
+
     body {
-      font-family: Tahoma, sans-serif;
-      background: #fceef1;
-      color: #4a3538;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--primary-pink);
+      color: var(--text-dark);
       margin: 0;
-      padding: 25px;
+      padding: 0;
     }
 
-    h1 {
+    .header-container {
+      background: #ffffff;
+      padding: 20px;
       text-align: center;
-      color: #b86b77;
-      margin-bottom: 25px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
 
-    .grid {
-      max-width: 950px;
-      margin: auto;
+    .logo {
+      font-family: 'Brush Script MT', cursive, sans-serif;
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--accent-pink);
+      letter-spacing: 2px;
+    }
+
+    .store-title {
+      text-align: center;
+      color: var(--text-dark);
+      margin: 30px 0;
+      font-size: 28px;
+    }
+
+    .products-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      padding: 0 20px 50px 20px;
+      max-width: 1200px;
+      margin: auto;
     }
 
-    @media (max-width: 700px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: #fff9fa;
-      border: 1px solid #f2ced6;
-      border-radius: 14px;
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
     }
 
-    .slider-box {
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .carousel-container {
       position: relative;
+      width: 100%;
+      height: 300px;
+      background: #eee;
     }
 
-    .slider {
+    .carousel {
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
+      width: 100%;
+      height: 100%;
       scrollbar-width: none;
     }
 
-    .slider::-webkit-scrollbar { display: none; }
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
 
-    .slider img {
+    .carousel img {
       width: 100%;
-      height: 300px;
+      height: 100%;
       object-fit: cover;
       flex-shrink: 0;
       scroll-snap-align: start;
     }
 
-    .arrow {
+    .nav-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: #fff;
-      color: #b86b77;
-      border: 1px solid #f2ced6;
-      width: 32px;
-      height: 32px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border-color);
+      color: var(--text-dark);
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 16px;
-    }
-
-    .arrow:hover {
-      background: #d48b96;
-      color: #fff;
-    }
-
-    .right { right: 10px; }
-    .left { left: 10px; }
-
-    .info {
-      padding: 15px 18px 20px;
-    }
-
-    .info h2 {
-      margin: 0 0 6px;
       font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
     }
 
-    .info p {
-      margin: 0 0 12px;
-      font-size: 13.5px;
-      color: #7a5c61;
+    .nav-btn.prev { left: 10px; }
+    .nav-btn.next { right: 10px; }
+
+    .product-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
     }
 
-    select, button {
-      width: 100%;
-      padding: 9px;
-      border-radius: 8px;
+    .product-name {
+      margin: 0 0 10px 0;
+      font-size: 22px;
+      color: var(--text-dark);
+    }
+
+    .product-desc {
+      margin: 0 0 15px 0;
+      color: var(--text-light);
       font-size: 14px;
-      margin-top: 6px;
+      line-height: 1.4;
+      flex-grow: 1;
     }
 
-    select {
-      border: 1px solid #e5b8c1;
+    .product-price {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--accent-pink);
+      margin-bottom: 15px;
+    }
+
+    .options-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
       background: #fff;
-      color: #4a3538;
+      font-size: 14px;
+      margin-bottom: 10px;
     }
 
-    button {
+    .add-to-cart-btn {
+      background: var(--accent-pink);
+      color: white;
       border: none;
-      background: #d48b96;
-      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
       cursor: pointer;
-      margin-top: 12px;
+      transition: background 0.2s;
+      margin-top: auto;
     }
 
-    button:hover { background: #c27581; }
+    .add-to-cart-btn:hover {
+      background: #c27883;
+    }
   </style>
 </head>
 <body>
 
-  <h1>GLOWTHE</h1>
-
-  <div class="grid">
-    <!-- المسكرة -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('mSlider', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('mSlider', 1)">&#10095;</button>
-        <div class="slider" id="mSlider">
-          <img src="مسكره.jpg" alt="مجموعة المسكرة">
-          <img src="مسكره 1.jpeg" alt="مسكرة أسود">
-          <img src="مسكره 2.jpeg" alt="مسكرة بني غامق">
-        </div>
-      </div>
-      <div class="info">
-        <h2>مسكرة الكثافة والطول</h2>
-        <p>تركيبة صحية تغذي الرموش وتمنحها كثافة وطولاً طبيعياً بدون تكتل.</p>
-        <label>اختاري الدرجة:</label>
-        <select onchange="goTo('mSlider', this.value)">
-          <option value="1">أسود - Black</option>
-          <option value="2">بني غامق - Dark Brown</option>
-        </select>
-        <button onclick="alert('تمت الإضافة للسلة')">أضيفي للسلة</button>
-      </div>
-    </div>
-
-    <!-- الآيشادو -->
-    <div class="card">
-      <div class="slider-box">
-        <button class="arrow right" onclick="move('sSlider', -1)">&#10094;</button>
-        <button class="arrow left" onclick="move('sSlider', 1)">&#10095;</button>
-        <div class="slider" id="sSlider">
-          <img src="اي شادو.jpeg" alt="مجموعة الآيشادو">
-          <img src="اي شادو 1.jpg" alt="باليت ملون">
-          <img src="اي شادو 2.jpg" alt="باليت ترابي">
-        </div>
-      </div>
-      <div class="info">
-        <h2>باليت ظلال العيون</h2>
-        <p>ألوان ناعمة وسهلة الدمج بتركيبة لطيفة تجمع بين المطفي واللامع.</p>
-        <label>اختاري الدرجة:</label>
-        <select onchange="goTo('sSlider', this.value)">
-          <option value="1">ألوان جريئة وملونة</option>
-          <option value="2">درجات ترابية دافئة</option>
-        </select>
-        <button onclick="alert('تمت الإضافة للسلة')">أضيفي للسلة</button>
-      </div>
-    </div>
+  <div class="header-container">
+    <div class="logo">glowthe</div>
   </div>
 
+  <h1 class="store-title">منتجاتنا المميزة</h1>
+
+  <div class="products-grid" id="productsGrid"></div>
+
   <script>
-    function move(id, dir) {
-      const box = document.getElementById(id);
-      box.scrollBy({ left: -dir * box.clientWidth, behavior: 'smooth' });
+    const products = [
+      {
+        name: "باليت ظلال العيون الاحترافي",
+        desc: "تتضمن المجموعة 24 لوناً غنياً بين المطفي واللامع، تتميز بتركيبة ناعمة سهلة الدمج وثبات عالي يدوم طويلاً.",
+        price: "160 ر.س",
+        optionsLabel: "اختر الباليت:",
+        options: ["باليت الألوان الدافئة", "باليت الألوان الباردة"],
+        images: ["eyeshadow_warm.jpg", "eyeshadow_cool.jpg", "eyeshadow_all.jpg"] // Individual first, group last
+      },
+      {
+        name: "أحمر الشفاه السائل",
+        desc: "روج سائل بتركيبة خفيفة على الشفاه، يمنحك تغطية كاملة بلون جذاب ومطفي دون أن يسبب جفافاً.",
+        price: "85 ر.س",
+        optionsLabel: "اختر الدرجة:",
+        options: ["نيود طبيعي", "أحمر كلاسيكي", "وردي ترابي"],
+        images: ["lipstick_nude.jpg", "lipstick_red.jpg", "lipstick_pink.jpg", "lipstick_all.jpg"]
+      },
+      {
+        name: "كريم الأساس المخملي",
+        desc: "تغطية كاملة تخفي عيوب البشرة وتمنحها مظهراً طبيعياً ومشرقاً، مناسب لجميع أنواع البشرة.",
+        price: "120 ر.س",
+        optionsLabel: "اختر الدرجة:",
+        options: ["فاتح", "متوسط", "داكن"],
+        images: ["foundation_light.jpg", "foundation_medium.jpg", "foundation_dark.jpg", "foundation_group.jpg"]
+      }
+    ];
+
+    function createProductCards() {
+      const grid = document.getElementById('productsGrid');
+      
+      products.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        
+        let imagesHTML = '';
+        product.images.forEach(img => {
+          imagesHTML += `<img src="${img}" alt="${product.name}">`;
+        });
+
+        let optionsHTML = '';
+        if (product.options) {
+          let optionsList = '';
+          product.options.forEach(opt => {
+            optionsList += `<option value="${opt}">${opt}</option>`;
+          });
+          optionsHTML = `
+            <div class="options-group">
+              <label>${product.optionsLabel}</label>
+              <select>${optionsList}</select>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="carousel-container">
+            <button class="nav-btn prev" onclick="moveCarousel(${index}, -1)">❮</button>
+            <div class="carousel" id="carousel-${index}">
+              ${imagesHTML}
+            </div>
+            <button class="nav-btn next" onclick="moveCarousel(${index}, 1)">❯</button>
+          </div>
+          <div class="product-info">
+            <h2 class="product-name">${product.name}</h2>
+            <p class="product-desc">${product.desc}</p>
+            <div class="product-price">${product.price}</div>
+            ${optionsHTML}
+            <div class="options-group">
+              <label>الكمية:</label>
+              <input type="number" value="1" min="1">
+            </div>
+            <button class="add-to-cart-btn" onclick="addToCart('${product.name}')">أضف إلى السلة</button>
+          </div>
+        `;
+        
+        grid.appendChild(card);
+      });
     }
 
-    function goTo(id, index) {
-      const box = document.getElementById(id);
-      box.scrollTo({ left: -index * box.clientWidth, behavior: 'smooth' });
+    function moveCarousel(productIndex, direction) {
+      const carousel = document.getElementById(`carousel-${productIndex}`);
+      const scrollAmount = carousel.clientWidth * direction;
+      carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
+
+    function addToCart(productName) {
+      alert(`تمت إضافة ${productName} إلى سلة التسوق بنجاح!`);
+    }
+
+    window.onload = createProductCards;
   </script>
 
 </body>
