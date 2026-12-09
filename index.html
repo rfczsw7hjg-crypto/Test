@@ -71,7 +71,6 @@
       padding-bottom: 10px;
     }
 
-    /* شريط التقدم التفاعلي */
     .progress-wrapper {
       background: #fff6fa;
       border: 1px solid #f3d2e1;
@@ -211,7 +210,7 @@
       white-space: nowrap;
     }
 
-    /* اللعبة المصغرة التفاعلية */
+    /* تحدي فرز العبوات */
     .game-card {
       background: linear-gradient(135deg, #fff9fc 0%, #fff1f7 100%);
       border: 1px solid #f2cde0;
@@ -238,6 +237,22 @@
       color: #8c2350;
     }
 
+    .game-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .question-counter {
+      background: #ffe6f0;
+      color: #9e2a5b;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
     .game-score-pill {
       background: #c93b76;
       color: #fff;
@@ -255,21 +270,36 @@
       text-align: center;
     }
 
-    .item-emoji {
-      font-size: 2.6rem;
-      margin-bottom: 6px;
+    .product-photo-frame {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #f5d6e4;
+      background: #fff4f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(158, 42, 91, 0.08);
+    }
+
+    .product-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
     .item-title {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: #2d1e24;
       margin-bottom: 4px;
     }
 
     .item-desc {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: #6b525c;
       margin-bottom: 16px;
     }
@@ -301,18 +331,87 @@
     }
 
     .btn-clean {
-      background-color: #e06b9b;
+      background-color: #c93b76;
       color: #ffffff;
     }
 
-    .game-feedback {
+    .btn-next {
+      background-color: #8c2350;
+      color: #ffffff;
       margin-top: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      min-height: 24px;
     }
 
-    /* النموذج */
+    /* الإجابة لا تظهر إلا بعد الضغط */
+    .answer-reveal-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      text-align: right;
+      border: 1px solid transparent;
+    }
+
+    .answer-reveal-box.correct {
+      display: block;
+      background-color: #edf9f1;
+      border-color: #bce6cb;
+      color: #185c32;
+    }
+
+    .answer-reveal-box.wrong {
+      display: block;
+      background-color: #fff0f5;
+      border-color: #f3c2d4;
+      color: #96224c;
+    }
+
+    .answer-status-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .answer-explanation {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* شاشة النتيجة النهائية وشارة الإنجاز */
+    .summary-finish-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #ecc6d7;
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .achievement-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffe3ef, #fff6fa);
+      border: 2px solid #d86c9a;
+      color: #8c2350;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .finish-score-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #2d1e24;
+      margin-bottom: 6px;
+    }
+
+    .finish-sub-text {
+      font-size: 0.93rem;
+      color: #5a434c;
+      margin-bottom: 16px;
+    }
+
+    /* نموذج الطلب */
     .form-card {
       background: #ffffff;
       border: 1px solid #f2dce6;
@@ -480,7 +579,6 @@
     <section class="rewards-rect">
       <h2>حاسبة ومستويات المكافآت</h2>
 
-      <!-- شريط التقدم نحو المكافأة -->
       <div class="progress-wrapper">
         <div class="progress-header">
           <span id="progressGoalText">باقي لك 14 عبوة للوصول إلى خصم 15 ر.س!</span>
@@ -541,21 +639,42 @@
       </div>
     </section>
 
-    <!-- اللعبة المصغرة التفاعلية -->
+    <!-- تحدي فرز العبوات الواقعي -->
     <section class="game-card">
       <div class="game-top">
-        <h2>تحدي فرز العبوات (اكسبي نقاط بونص!)</h2>
-        <span class="game-score-pill" id="gameBonusBadge">نقاط البونص: 0 نقطة</span>
+        <h2>تحدي فرز العبوات</h2>
+        <div class="game-meta">
+          <span class="question-counter" id="questionCounter">السؤال 1 من 4</span>
+          <span class="game-score-pill" id="gameBonusBadge">نقاط التحدي: 0 نقطة</span>
+        </div>
       </div>
-      <div class="game-arena">
-        <span class="item-emoji" id="gameEmoji">🧴</span>
-        <div class="item-title" id="gameTitle">زجاجة فاونديشن فارغة ومغسولة</div>
-        <div class="item-desc" id="gameDesc">تم شطفها بالماء وتجفيفها بالكامل من الداخل.</div>
-        <div class="game-actions">
+
+      <div class="game-arena" id="gameArena">
+        <div class="product-photo-frame">
+          <img id="gamePhoto" src="" alt="صورة العبوة" />
+        </div>
+        <div class="item-title" id="gameTitle"></div>
+        <div class="item-desc" id="gameDesc"></div>
+
+        <div class="game-actions" id="gameChoices">
           <button type="button" class="game-btn btn-ready" id="btnReady">جاهزة للتدوير ✓</button>
           <button type="button" class="game-btn btn-clean" id="btnNeedsClean">تحتاج تنظيف أولاً 🧼</button>
         </div>
-        <div class="game-feedback" id="gameFeedback">اختاري التصنيف الصحيح للعبوة لربح +3 نقاط إضافية!</div>
+
+        <!-- تظهر الإجابة فقط بعد الضغط على أحد الخيارين -->
+        <div class="answer-reveal-box" id="answerRevealBox">
+          <div class="answer-status-title" id="answerStatusTitle"></div>
+          <p class="answer-explanation" id="answerExplanation"></p>
+          <button type="button" class="game-btn btn-next" id="btnNextQuestion">السؤال التالي ←</button>
+        </div>
+      </div>
+
+      <!-- نتيجة التحدي وشارة الإنجاز في النهاية -->
+      <div class="summary-finish-box" id="summaryFinishBox">
+        <div class="achievement-badge" id="achievementBadge">🏅 بطلة التدوير الذكية</div>
+        <div class="finish-score-text" id="finishScoreText"></div>
+        <div class="finish-sub-text" id="finishSubText"></div>
+        <button type="button" class="game-btn btn-clean" id="btnRestartGame">إعادة التحدي</button>
       </div>
     </section>
 
@@ -595,7 +714,7 @@
             <strong id="basePointsOutput">6 نقاط</strong>
           </div>
           <div class="points-row">
-            <span>نقاط بونص اللعبة:</span>
+            <span>نقاط تحدي الفرز:</span>
             <strong id="bonusPointsOutput">0 نقطة</strong>
           </div>
           <div class="points-row">
@@ -639,7 +758,7 @@
     const recycleForm = document.getElementById('recycleForm');
     const statusMsg = document.getElementById('statusMsg');
 
-    // عناصر شريط التقدم
+    // شريط التقدم
     const progressGoalText = document.getElementById('progressGoalText');
     const progressPercentText = document.getElementById('progressPercentText');
     const progressFill = document.getElementById('progressFill');
@@ -647,73 +766,182 @@
     const tier20 = document.getElementById('tier20');
     const tier25 = document.getElementById('tier25');
 
-    // عناصر اللعبة
-    const gameEmoji = document.getElementById('gameEmoji');
+    // تحدي الفرز
+    const questionCounter = document.getElementById('questionCounter');
+    const gameBonusBadge = document.getElementById('gameBonusBadge');
+    const gameArena = document.getElementById('gameArena');
+    const gamePhoto = document.getElementById('gamePhoto');
     const gameTitle = document.getElementById('gameTitle');
     const gameDesc = document.getElementById('gameDesc');
+    const gameChoices = document.getElementById('gameChoices');
     const btnReady = document.getElementById('btnReady');
     const btnNeedsClean = document.getElementById('btnNeedsClean');
-    const gameFeedback = document.getElementById('gameFeedback');
-    const gameBonusBadge = document.getElementById('gameBonusBadge');
+    const answerRevealBox = document.getElementById('answerRevealBox');
+    const answerStatusTitle = document.getElementById('answerStatusTitle');
+    const answerExplanation = document.getElementById('answerExplanation');
+    const btnNextQuestion = document.getElementById('btnNextQuestion');
+    const summaryFinishBox = document.getElementById('summaryFinishBox');
+    const achievementBadge = document.getElementById('achievementBadge');
+    const finishScoreText = document.getElementById('finishScoreText');
+    const finishSubText = document.getElementById('finishSubText');
+    const btnRestartGame = document.getElementById('btnRestartGame');
 
     let count = 1;
     let bonusPoints = 0;
-    let currentCardIndex = 0;
+    let correctAnswersCount = 0;
+    let currentIndex = 0;
+    let answeredCurrent = false;
 
-    const gameCards = [
+    // صورة SVG واقعية مدمجة كبديل تلقائي في حال لم يُحمّل ملف صورة خارجي
+    function makeRealisticPhotoDataUrl(labelAr, subtitleAr, bgStart, bgEnd, accent) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="0 0 340 340">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgStart}"/>
+              <stop offset="100%" stop-color="${bgEnd}"/>
+            </linearGradient>
+            <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+              <stop offset="55%" stop-color="${accent}" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.7"/>
+            </linearGradient>
+          </defs>
+          <rect width="340" height="340" rx="28" fill="url(#bg)"/>
+          <ellipse cx="170" cy="272" rx="82" ry="15" fill="#9e2a5b" fill-opacity="0.14"/>
+          <rect x="148" y="68" width="44" height="26" rx="7" fill="${accent}" fill-opacity="0.85"/>
+          <rect x="156" y="54" width="28" height="16" rx="5" fill="#5a3342"/>
+          <rect x="116" y="94" width="108" height="162" rx="22" fill="url(#bottle)" stroke="#d99bb5" stroke-width="2.5"/>
+          <rect x="128" y="138" width="84" height="68" rx="12" fill="#ffffff" fill-opacity="0.82"/>
+          <text x="170" y="168" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="700" fill="#6d2443">${labelAr}</text>
+          <text x="170" y="191" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="12" fill="#7c5666">${subtitleAr}</text>
+          <text x="170" y="314" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="13" font-weight="600" fill="#8c2350">GLOWTHE • فرز العبوات</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    const questions = [
       {
-        emoji: '🧴',
-        title: 'زجاجة فاونديشن فارغة ومغسولة',
-        desc: 'تم شطفها بالماء وتجفيفها بالكامل من الداخل.',
-        isReady: true
+        title: 'عبوة فاونديشن زجاجية نظيفة وجافة',
+        desc: 'تم تفريغها بالكامل وشطفها بالماء وتجفيفها جيداً من الداخل.',
+        photoUrl: 'foundation-clean.jpg',
+        fallbackPhoto: makeRealisticPhotoDataUrl('فاونديشن زجاج', 'نظيفة وجافة تماماً', '#ffe9f2', '#fff9fb', '#d66b98'),
+        isReady: true,
+        pointsPerQuestion: 5,
+        explanation: 'إجابة صحيحة! العبوات الزجاجية النظيفة والجافة من الداخل جاهزة لإعادة التدوير مباشرة.'
       },
       {
-        emoji: '💄',
-        title: 'أحمر شفاه فيه بقايا كريمية',
-        desc: 'لا يزال بداخل العبوة بقايا منتج لم تُنظف بعد.',
-        isReady: false
+        title: 'عبوة كونسيلر تحتوي على بقايا منتج',
+        desc: 'ما زالت آثار المنتج عالقة داخل العبوة ولم تُنظف بعد.',
+        photoUrl: 'concealer-dirty.jpg',
+        fallbackPhoto: makeRealisticPhotoDataUrl('كونسيلر', 'بقايا منتج عالقة', '#fff0e8', '#fffaf7', '#e07a5f'),
+        isReady: false,
+        pointsPerQuestion: 5,
+        explanation: 'إجابة صحيحة! يجب تفريغ وشطف العبوة وتجفيفها قبل تسليمها حتى لا تؤثر على فرز المواد.'
       },
       {
-        emoji: 'Compact 🪞',
-        title: 'علبة بودرة مضغوطة نظيفة وجافة',
-        desc: 'فارغة تماماً وخالية من أي بقايا أو ملصقات.',
-        isReady: true
+        title: 'علبة بودرة مضغوطة فارغة ومرتبة',
+        desc: 'خالية من أي بقايا أو ملصقات إضافية ومهيأة لإعادة التدوير.',
+        photoUrl: 'powder-clean.jpg',
+        fallbackPhoto: makeRealisticPhotoDataUrl('بودرة مضغوطة', 'فارغة ومهيأة للتدوير', '#f9ecff', '#fdf9ff', '#b565a7'),
+        isReady: true,
+        pointsPerQuestion: 5,
+        explanation: 'إجابة صحيحة! علب البودرة الفارغة والنظيفة مطابقة لمعايير القبول لإعادة التدوير.'
       },
       {
-        emoji: '🫙',
         title: 'برطمان مرطب مبلل من الداخل',
-        desc: 'تم غسله للتو لكنه لا يزال مبللاً ويحتاج تجفيف.',
-        isReady: false
+        desc: 'تم غسله للتو لكنه ما زال رطباً ويحتاج إلى تجفيف.',
+        photoUrl: 'jar-wet.jpg',
+        fallbackPhoto: makeRealisticPhotoDataUrl('برطمان مرطب', 'رطب ويحتاج تجفيف', '#eaf7ff', '#f7fcff', '#5fa8d3'),
+        isReady: false,
+        pointsPerQuestion: 5,
+        explanation: 'إجابة صحيحة! يُفضّل تجفيف العبوة جيداً بعد الشطف لضمان سلامة عملية الفرز والتدوير.'
       }
     ];
 
-    function renderGameCard() {
-      const card = gameCards[currentCardIndex];
-      gameEmoji.textContent = card.emoji;
-      gameTitle.textContent = card.title;
-      gameDesc.textContent = card.desc;
+    function loadQuestion() {
+      answeredCurrent = false;
+      const q = questions[currentIndex];
+
+      questionCounter.textContent = `السؤال ${currentIndex + 1} من ${questions.length}`;
+      gameTitle.textContent = q.title;
+      gameDesc.textContent = q.desc;
+
+      answerRevealBox.className = 'answer-reveal-box';
+      answerRevealBox.style.display = 'none';
+      btnNextQuestion.textContent =
+        currentIndex === questions.length - 1 ? 'عرض النتيجة النهائية وشارة الإنجاز ←' : 'السؤال التالي ←';
+
+      gamePhoto.onerror = function () {
+        this.onerror = null;
+        this.src = q.fallbackPhoto;
+      };
+      gamePhoto.src = q.photoUrl;
     }
 
-    function handleGameChoice(userChoseReady) {
-      const card = gameCards[currentCardIndex];
-      if (userChoseReady === card.isReady) {
-        bonusPoints += 3;
-        gameFeedback.style.color = '#1b6b3a';
-        gameFeedback.textContent = 'إجابة صحيحة! ربحتِ +3 نقاط بونص إضافية 🎉';
+    function submitAnswer(userChoseReady) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = questions[currentIndex];
+      const isCorrect = userChoseReady === q.isReady;
+
+      answerRevealBox.style.display = 'block';
+      if (isCorrect) {
+        correctAnswersCount += 1;
+        bonusPoints += q.pointsPerQuestion;
+        answerRevealBox.className = 'answer-reveal-box correct';
+        answerStatusTitle.textContent = `إجابة صحيحة! (+${q.pointsPerQuestion} نقاط)`;
       } else {
-        gameFeedback.style.color = '#b52b5c';
-        gameFeedback.textContent = card.isReady
-          ? 'هذه العبوة نظيفة وجافة، لذا هي جاهزة للتدوير مباشرة!'
-          : 'تذكّري: يجب تنظيف وتجفيف العبوة بالكامل قبل إرسالها.';
+        answerRevealBox.className = 'answer-reveal-box wrong';
+        answerStatusTitle.textContent = 'الاختيار يحتاج مراجعة (0 نقطة لهذا السؤال)';
       }
-      gameBonusBadge.textContent = `نقاط البونص: ${bonusPoints} نقطة`;
-      currentCardIndex = (currentCardIndex + 1) % gameCards.length;
-      setTimeout(renderGameCard, 900);
+
+      answerExplanation.textContent = q.explanation;
+      gameBonusBadge.textContent = `نقاط التحدي: ${bonusPoints} نقطة`;
       updateSummary();
     }
 
-    btnReady.addEventListener('click', () => handleGameChoice(true));
-    btnNeedsClean.addEventListener('click', () => handleGameChoice(false));
+    function showFinalAchievement() {
+      gameArena.style.display = 'none';
+      summaryFinishBox.style.display = 'block';
+
+      let badgeText = '🌱 بداية واعدة في التدوير';
+      let subText = 'جرّبي التحدي مرة أخرى لرفع إجاباتك الصحيحة وجمع نقاط أكثر لطلبك.';
+
+      if (correctAnswersCount === questions.length) {
+        badgeText = '👑 خبيرة التدوير الذهبية';
+        subText = 'أبدعتِ! أجبتِ على جميع الأسئلة بشكل صحيح وتمت إضافة كامل نقاط التحدي إلى رصيدك المتوقع.';
+      } else if (correctAnswersCount >= 2) {
+        badgeText = '🌸 بطلة التدوير الذكية';
+        subText = 'أداء رائع! جمعتِ نقاطاً إضافية مميزة ستُحتسب ضمن نقاط طلبك القادم.';
+      }
+
+      achievementBadge.textContent = badgeText;
+      finishScoreText.textContent = `أجبتِ بشكل صحيح على ${correctAnswersCount} من ${questions.length} — مجموع نقاط التحدي: ${bonusPoints} نقطة`;
+      finishSubText.textContent = subText;
+    }
+
+    btnReady.addEventListener('click', () => submitAnswer(true));
+    btnNeedsClean.addEventListener('click', () => submitAnswer(false));
+
+    btnNextQuestion.addEventListener('click', () => {
+      if (currentIndex < questions.length - 1) {
+        currentIndex += 1;
+        loadQuestion();
+      } else {
+        showFinalAchievement();
+      }
+    });
+
+    btnRestartGame.addEventListener('click', () => {
+      currentIndex = 0;
+      answeredCurrent = false;
+      summaryFinishBox.style.display = 'none';
+      gameArena.style.display = 'block';
+      loadQuestion();
+    });
 
     function updateProgressBar() {
       tier15.classList.toggle('active-tier', count >= 15);
@@ -784,10 +1012,10 @@
       const discount = count * 3;
 
       statusMsg.style.display = 'block';
-      statusMsg.textContent = `تم إرسال وتأكيد طلب إرجاع (${count}) عبوة من نوع (${type}) باسم ${name} عبر (${method}) — إجمالي النقاط: ${totalPoints} نقاط (تشمل ${bonusPoints} نقطة بونص) والخصم التقديري: ${discount} ر.س.`;
+      statusMsg.textContent = `تم إرسال وتأكيد طلب إرجاع (${count}) عبوة من نوع (${type}) باسم ${name} عبر (${method}) — إجمالي النقاط: ${totalPoints} نقاط (تشمل ${bonusPoints} نقطة من تحدي الفرز) والخصم التقديري: ${discount} ر.س.`;
     });
 
-    renderGameCard();
+    loadQuestion();
     updateSummary();
   </script>
 </body>
