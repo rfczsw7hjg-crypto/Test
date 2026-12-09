@@ -15,11 +15,11 @@
       padding: 24px 16px;
       background-color: #fff7fa;
       color: #2d1e24;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .recycle-page {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
     }
 
@@ -33,14 +33,24 @@
     }
 
     .hero-card h1 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 1.7rem;
       color: #9e2a5b;
     }
 
     .hero-card p {
-      margin: 0;
-      color: #5a434c;
+      margin: 0 0 14px;
+      color: #523b44;
+      font-size: 0.98rem;
+    }
+
+    .cleaning-note {
+      background: #fff2f7;
+      border-right: 4px solid #c93b76;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: #6d2443;
     }
 
     .rewards-rect {
@@ -64,6 +74,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 720px) {
@@ -80,7 +91,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
+      gap: 8px;
     }
 
     .badge {
@@ -89,7 +101,59 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
+      white-space: nowrap;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-panel {
+      background: #fffbfd;
+      border: 1px solid #f4e2ea;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .sub-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #9e2a5b;
+    }
+
+    .category-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #f3dfe8;
+      font-size: 0.9rem;
+      gap: 8px;
+    }
+
+    .category-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .status-pill {
+      background: #eefaf2;
+      color: #1f6d3f;
+      border: 1px solid #c6ebd3;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
       white-space: nowrap;
     }
 
@@ -251,23 +315,61 @@
   <div class="recycle-page">
     <section class="hero-card">
       <h1>من عبوة فارغة إلى إشراقة جديدة</h1>
-      <p>أعدي تدوير عبوات منتجاتك الفارغة بسهولة واكسبي نقاط مكافآت وخصومات على طلباتك القادمة.</p>
+      <p>نمنح عبواتك الفارغة حياة ثانية بعناية ومسؤولية، رجعي عبوات منتجاتك لتكسبين نقاط ومكافآت خصم لطلبك القادم وتشاركي في تقليل الأثر البيئي.</p>
+      <div class="cleaning-note">
+        <strong>تنبيه تنظيف العبوة:</strong> يُرجى شطف وتنظيف العبوة من الداخل وتجفيفها جيداً وإزالة أي بقايا أو ملصقات عالقة قبل تسليمها لإعادة التدوير.
+      </div>
     </section>
 
     <section class="rewards-rect">
       <h2>حاسبة ومستويات المكافآت</h2>
+
       <div class="tiers-row">
         <div class="tier-box">
           <span>إعادة تدوير 15 عبوة</span>
-          <span class="badge">خصم 15 ر.س</span>
+          <span class="badge">90 نقطة • خصم 15 ر.س</span>
         </div>
         <div class="tier-box">
           <span>إعادة تدوير 20 عبوة</span>
-          <span class="badge">خصم 20 ر.س</span>
+          <span class="badge">120 نقطة • خصم 20 ر.س</span>
         </div>
         <div class="tier-box">
           <span>إعادة تدوير 25 عبوة</span>
-          <span class="badge">خصم 25 ر.س</span>
+          <span class="badge">150 نقطة • خصم 25 ر.س</span>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="sub-panel">
+          <h3>فئات العبوات وحالة القبول</h3>
+          <div class="category-item">
+            <span>عبوات فاونديشن زجاجية</span>
+            <span class="status-pill">مقبولة (نظيفة وسليمة)</span>
+          </div>
+          <div class="category-item">
+            <span>عبوات كونسيلر وأحمر شفاه</span>
+            <span class="status-pill">مقبولة (نظيفة وسليمة)</span>
+          </div>
+          <div class="category-item">
+            <span>عبوات بودرة ومرطبات</span>
+            <span class="status-pill">مقبولة (نظيفة وسليمة)</span>
+          </div>
+        </div>
+
+        <div class="sub-panel">
+          <h3>قيمة المكافآت</h3>
+          <div class="category-item">
+            <span>لكل عبوة مقبولة</span>
+            <span class="badge">6 نقاط</span>
+          </div>
+          <div class="category-item">
+            <span>قيمة الخصم التقديري</span>
+            <span class="badge">3 ر.س لكل عبوة</span>
+          </div>
+          <div class="category-item">
+            <span>حالة الطلب</span>
+            <span class="status-pill">تُحتسب فور التأكيد</span>
+          </div>
         </div>
       </div>
     </section>
@@ -368,9 +470,11 @@
       const name = document.getElementById('customerName').value.trim();
       const type = document.getElementById('containerType').value;
       const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+      const points = count * 6;
+      const discount = count * 3;
 
       statusMsg.style.display = 'block';
-      statusMsg.textContent = `تم إرسال وتأكيد طلب إرجاع (${count}) عبوة من نوع (${type}) باسم ${name} عبر (${method}) بنجاح!`;
+      statusMsg.textContent = `تم إرسال وتأكيد طلب إرجاع (${count}) عبوة من نوع (${type}) باسم ${name} عبر (${method}) — النقاط المتوقعة: ${points} نقاط والخصم التقديري: ${discount} ر.س.`;
     });
 
     updateSummary();
