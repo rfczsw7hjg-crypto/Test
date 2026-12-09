@@ -53,6 +53,7 @@
       color: #6d2443;
     }
 
+    /* مستطيل حاسبة ومستويات المكافآت + شريط التقدم */
     .rewards-rect {
       background: #ffffff;
       border: 1px solid #f2dce6;
@@ -68,6 +69,47 @@
       color: #8c2350;
       border-bottom: 1px solid #fae8f0;
       padding-bottom: 10px;
+    }
+
+    /* شريط التقدم التفاعلي */
+    .progress-wrapper {
+      background: #fff6fa;
+      border: 1px solid #f3d2e1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: #8c2350;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background-color: #f8dfe9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 6.6%;
+      background: linear-gradient(90deg, #e05690, #b82965);
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+
+    .progress-fill.unlocked {
+      background: linear-gradient(90deg, #2fb36d, #1f8a52);
     }
 
     .tiers-row {
@@ -93,6 +135,13 @@
       align-items: center;
       font-size: 0.92rem;
       gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .tier-box.active-tier {
+      background: #eefaf2;
+      border-color: #9edcb5;
+      transform: translateY(-2px);
     }
 
     .badge {
@@ -103,6 +152,11 @@
       font-weight: 700;
       font-size: 0.83rem;
       white-space: nowrap;
+    }
+
+    .tier-box.active-tier .badge {
+      background: #d3f3df;
+      color: #1b6b3a;
     }
 
     .details-grid {
@@ -157,6 +211,108 @@
       white-space: nowrap;
     }
 
+    /* اللعبة المصغرة التفاعلية */
+    .game-card {
+      background: linear-gradient(135deg, #fff9fc 0%, #fff1f7 100%);
+      border: 1px solid #f2cde0;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(190, 75, 125, 0.06);
+    }
+
+    .game-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f5dce8;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .game-top h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #8c2350;
+    }
+
+    .game-score-pill {
+      background: #c93b76;
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .game-arena {
+      background: #ffffff;
+      border: 1px dashed #e5b7cc;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .item-emoji {
+      font-size: 2.6rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .item-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2d1e24;
+      margin-bottom: 4px;
+    }
+
+    .item-desc {
+      font-size: 0.92rem;
+      color: #6b525c;
+      margin-bottom: 16px;
+    }
+
+    .game-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .game-btn {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .game-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ready {
+      background-color: #279b5e;
+      color: #ffffff;
+    }
+
+    .btn-clean {
+      background-color: #e06b9b;
+      color: #ffffff;
+    }
+
+    .game-feedback {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 24px;
+    }
+
+    /* النموذج */
     .form-card {
       background: #ffffff;
       border: 1px solid #f2dce6;
@@ -324,16 +480,27 @@
     <section class="rewards-rect">
       <h2>حاسبة ومستويات المكافآت</h2>
 
+      <!-- شريط التقدم نحو المكافأة -->
+      <div class="progress-wrapper">
+        <div class="progress-header">
+          <span id="progressGoalText">باقي لك 14 عبوة للوصول إلى خصم 15 ر.س!</span>
+          <span id="progressPercentText">1 / 15 عبوة</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
       <div class="tiers-row">
-        <div class="tier-box">
+        <div class="tier-box" id="tier15">
           <span>إعادة تدوير 15 عبوة</span>
           <span class="badge">90 نقطة • خصم 15 ر.س</span>
         </div>
-        <div class="tier-box">
+        <div class="tier-box" id="tier20">
           <span>إعادة تدوير 20 عبوة</span>
           <span class="badge">120 نقطة • خصم 20 ر.س</span>
         </div>
-        <div class="tier-box">
+        <div class="tier-box" id="tier25">
           <span>إعادة تدوير 25 عبوة</span>
           <span class="badge">150 نقطة • خصم 25 ر.س</span>
         </div>
@@ -374,6 +541,25 @@
       </div>
     </section>
 
+    <!-- اللعبة المصغرة التفاعلية -->
+    <section class="game-card">
+      <div class="game-top">
+        <h2>تحدي فرز العبوات (اكسبي نقاط بونص!)</h2>
+        <span class="game-score-pill" id="gameBonusBadge">نقاط البونص: 0 نقطة</span>
+      </div>
+      <div class="game-arena">
+        <span class="item-emoji" id="gameEmoji">🧴</span>
+        <div class="item-title" id="gameTitle">زجاجة فاونديشن فارغة ومغسولة</div>
+        <div class="item-desc" id="gameDesc">تم شطفها بالماء وتجفيفها بالكامل من الداخل.</div>
+        <div class="game-actions">
+          <button type="button" class="game-btn btn-ready" id="btnReady">جاهزة للتدوير ✓</button>
+          <button type="button" class="game-btn btn-clean" id="btnNeedsClean">تحتاج تنظيف أولاً 🧼</button>
+        </div>
+        <div class="game-feedback" id="gameFeedback">اختاري التصنيف الصحيح للعبوة لربح +3 نقاط إضافية!</div>
+      </div>
+    </section>
+
+    <!-- نموذج الطلب -->
     <section class="form-card">
       <h2>نموذج طلب إرجاع عبوات</h2>
 
@@ -405,7 +591,15 @@
 
         <div class="points-box">
           <div class="points-row">
-            <span>النقاط المتوقعة:</span>
+            <span>نقاط العبوات:</span>
+            <strong id="basePointsOutput">6 نقاط</strong>
+          </div>
+          <div class="points-row">
+            <span>نقاط بونص اللعبة:</span>
+            <strong id="bonusPointsOutput">0 نقطة</strong>
+          </div>
+          <div class="points-row">
+            <span>إجمالي النقاط المتوقعة:</span>
             <strong id="pointsOutput">6 نقاط</strong>
           </div>
           <div class="points-row">
@@ -438,19 +632,135 @@
     const decreaseBtn = document.getElementById('decreaseBtn');
     const increaseBtn = document.getElementById('increaseBtn');
     const countValue = document.getElementById('countValue');
+    const basePointsOutput = document.getElementById('basePointsOutput');
+    const bonusPointsOutput = document.getElementById('bonusPointsOutput');
     const pointsOutput = document.getElementById('pointsOutput');
     const discountOutput = document.getElementById('discountOutput');
     const recycleForm = document.getElementById('recycleForm');
     const statusMsg = document.getElementById('statusMsg');
 
+    // عناصر شريط التقدم
+    const progressGoalText = document.getElementById('progressGoalText');
+    const progressPercentText = document.getElementById('progressPercentText');
+    const progressFill = document.getElementById('progressFill');
+    const tier15 = document.getElementById('tier15');
+    const tier20 = document.getElementById('tier20');
+    const tier25 = document.getElementById('tier25');
+
+    // عناصر اللعبة
+    const gameEmoji = document.getElementById('gameEmoji');
+    const gameTitle = document.getElementById('gameTitle');
+    const gameDesc = document.getElementById('gameDesc');
+    const btnReady = document.getElementById('btnReady');
+    const btnNeedsClean = document.getElementById('btnNeedsClean');
+    const gameFeedback = document.getElementById('gameFeedback');
+    const gameBonusBadge = document.getElementById('gameBonusBadge');
+
     let count = 1;
+    let bonusPoints = 0;
+    let currentCardIndex = 0;
+
+    const gameCards = [
+      {
+        emoji: '🧴',
+        title: 'زجاجة فاونديشن فارغة ومغسولة',
+        desc: 'تم شطفها بالماء وتجفيفها بالكامل من الداخل.',
+        isReady: true
+      },
+      {
+        emoji: '💄',
+        title: 'أحمر شفاه فيه بقايا كريمية',
+        desc: 'لا يزال بداخل العبوة بقايا منتج لم تُنظف بعد.',
+        isReady: false
+      },
+      {
+        emoji: 'Compact 🪞',
+        title: 'علبة بودرة مضغوطة نظيفة وجافة',
+        desc: 'فارغة تماماً وخالية من أي بقايا أو ملصقات.',
+        isReady: true
+      },
+      {
+        emoji: '🫙',
+        title: 'برطمان مرطب مبلل من الداخل',
+        desc: 'تم غسله للتو لكنه لا يزال مبللاً ويحتاج تجفيف.',
+        isReady: false
+      }
+    ];
+
+    function renderGameCard() {
+      const card = gameCards[currentCardIndex];
+      gameEmoji.textContent = card.emoji;
+      gameTitle.textContent = card.title;
+      gameDesc.textContent = card.desc;
+    }
+
+    function handleGameChoice(userChoseReady) {
+      const card = gameCards[currentCardIndex];
+      if (userChoseReady === card.isReady) {
+        bonusPoints += 3;
+        gameFeedback.style.color = '#1b6b3a';
+        gameFeedback.textContent = 'إجابة صحيحة! ربحتِ +3 نقاط بونص إضافية 🎉';
+      } else {
+        gameFeedback.style.color = '#b52b5c';
+        gameFeedback.textContent = card.isReady
+          ? 'هذه العبوة نظيفة وجافة، لذا هي جاهزة للتدوير مباشرة!'
+          : 'تذكّري: يجب تنظيف وتجفيف العبوة بالكامل قبل إرسالها.';
+      }
+      gameBonusBadge.textContent = `نقاط البونص: ${bonusPoints} نقطة`;
+      currentCardIndex = (currentCardIndex + 1) % gameCards.length;
+      setTimeout(renderGameCard, 900);
+      updateSummary();
+    }
+
+    btnReady.addEventListener('click', () => handleGameChoice(true));
+    btnNeedsClean.addEventListener('click', () => handleGameChoice(false));
+
+    function updateProgressBar() {
+      tier15.classList.toggle('active-tier', count >= 15);
+      tier20.classList.toggle('active-tier', count >= 20);
+      tier25.classList.toggle('active-tier', count >= 25);
+
+      if (count < 15) {
+        const remaining = 15 - count;
+        const pct = Math.min(100, (count / 15) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.remove('unlocked');
+        progressGoalText.textContent = `باقي لك ${remaining} عبوة للوصول إلى خصم 15 ر.س!`;
+        progressPercentText.textContent = `${count} / 15 عبوة`;
+      } else if (count < 20) {
+        const remaining = 20 - count;
+        const pct = Math.min(100, (count / 20) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.add('unlocked');
+        progressGoalText.textContent = `مبروك فتحتِ خصم 15 ر.س! باقي ${remaining} عبوة لخصم 20 ر.س`;
+        progressPercentText.textContent = `${count} / 20 عبوة`;
+      } else if (count < 25) {
+        const remaining = 25 - count;
+        const pct = Math.min(100, (count / 25) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.add('unlocked');
+        progressGoalText.textContent = `مبروك فتحتِ خصم 20 ر.س! باقي ${remaining} عبوة لأعلى خصم (25 ر.س)`;
+        progressPercentText.textContent = `${count} / 25 عبوة`;
+      } else {
+        progressFill.style.width = '100%';
+        progressFill.classList.add('unlocked');
+        progressGoalText.textContent = 'رائع! وصلتِ لأعلى مستوى مكافأة (خصم 25 ر.س) 🌟';
+        progressPercentText.textContent = `${count} / 25+ عبوة`;
+      }
+    }
 
     function updateSummary() {
       countValue.textContent = count;
-      const points = count * 6;
+      const basePoints = count * 6;
+      const totalPoints = basePoints + bonusPoints;
       const discount = count * 3;
-      pointsOutput.textContent = `${points} نقاط`;
+
+      basePointsOutput.textContent = `${basePoints} نقاط`;
+      bonusPointsOutput.textContent = `${bonusPoints} نقطة`;
+      pointsOutput.textContent = `${totalPoints} نقاط`;
       discountOutput.textContent = `${discount} ر.س`;
+
+      updateProgressBar();
     }
 
     decreaseBtn.addEventListener('click', () => {
@@ -470,13 +780,14 @@
       const name = document.getElementById('customerName').value.trim();
       const type = document.getElementById('containerType').value;
       const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
-      const points = count * 6;
+      const totalPoints = count * 6 + bonusPoints;
       const discount = count * 3;
 
       statusMsg.style.display = 'block';
-      statusMsg.textContent = `تم إرسال وتأكيد طلب إرجاع (${count}) عبوة من نوع (${type}) باسم ${name} عبر (${method}) — النقاط المتوقعة: ${points} نقاط والخصم التقديري: ${discount} ر.س.`;
+      statusMsg.textContent = `تم إرسال وتأكيد طلب إرجاع (${count}) عبوة من نوع (${type}) باسم ${name} عبر (${method}) — إجمالي النقاط: ${totalPoints} نقاط (تشمل ${bonusPoints} نقطة بونص) والخصم التقديري: ${discount} ر.س.`;
     });
 
+    renderGameCard();
     updateSummary();
   </script>
 </body>
