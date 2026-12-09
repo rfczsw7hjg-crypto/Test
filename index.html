@@ -3,786 +3,472 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLOWTHE | سكين كير وميك أب</title>
+  <title>GLOWTHE | أعيدي تدوير منتجاتك</title>
   <style>
     body {
       font-family: Tahoma, sans-serif;
       background: #fceef1;
       color: #4a3538;
       margin: 0;
-      padding: 0 20px 40px;
+      padding: 0 20px 50px;
     }
 
-    .top-header {
+    .recycle-section {
+      max-width: 1200px;
+      margin: 24px auto 0;
+    }
+
+    .recycle-hero {
       background: #fff9fa;
-      padding: 12px 30px;
-      border-bottom: 1px solid #f2ced6;
-      margin: 0 -20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(184, 107, 119, 0.06);
+      border: 1px solid #f2ced6;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 10px rgba(184, 107, 119, 0.05);
     }
 
-    .brand-area {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .brand-logo-text {
-      font-family: Georgia, serif;
-      font-size: 26px;
-      font-weight: bold;
+    .recycle-tag {
+      display: inline-block;
+      background: #fdf0f3;
       color: #b86b77;
-      letter-spacing: 1px;
-      text-decoration: none;
-      line-height: 1;
-    }
-
-    .brand-sub {
-      font-size: 9px;
-      letter-spacing: 2.5px;
-      color: #9e6b74;
-      margin-top: 3px;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: #7a5c61;
-      font-size: 14px;
-      font-weight: bold;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover, .nav-links a.active {
-      color: #b86b77;
-    }
-
-    .cart-pill {
-      background: #fceef1;
       border: 1px solid #e5b8c1;
-      padding: 6px 14px;
+      padding: 4px 14px;
       border-radius: 20px;
+      font-size: 12px;
       font-weight: bold;
-      color: #b86b77;
+      margin-bottom: 10px;
+    }
+
+    .recycle-hero h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      color: #4a3538;
+    }
+
+    .recycle-hero p {
+      margin: 0 auto;
+      max-width: 680px;
       font-size: 14px;
+      color: #7a5c61;
+      line-height: 1.6;
     }
 
-    @media (max-width: 700px) {
-      .top-header {
-        flex-direction: column;
-        gap: 12px;
-        padding: 12px 15px;
-      }
-      .brand-area {
-        align-items: center;
-      }
-      .nav-links {
-        gap: 14px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-    }
-
-    .grid {
-      max-width: 1400px;
-      margin: auto;
+    .steps-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
+      margin-bottom: 24px;
     }
 
-    @media (max-width: 1100px) {
-      .grid { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1000px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 850px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 600px) {
+      .steps-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 550px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
+    .step-card {
       background: #fff9fa;
       border: 1px solid #f2ced6;
       border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      padding: 18px 16px;
     }
 
-    .slider-box {
-      position: relative;
-      width: 100%;
-      height: 230px;
-      background: #f7e4ea;
-      overflow: hidden;
-    }
-
-    .slider {
-      display: flex;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      width: 100%;
-      height: 100%;
-    }
-
-    .slider::-webkit-scrollbar { display: none; }
-
-    .slider img {
-      width: 100%;
-      min-width: 100%;
-      height: 230px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.85);
-      color: #b86b77;
-      border: 1px solid #f2ced6;
-      width: 28px;
-      height: 28px;
+    .step-num {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      cursor: pointer;
+      background: #d48b96;
+      color: #fff;
+      font-weight: bold;
       font-size: 14px;
-      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
+      margin-bottom: 10px;
     }
 
-    .arrow.hidden {
-      display: none;
-    }
-
-    .arrow:hover {
-      background: #d48b96;
-      color: #fff;
-    }
-
-    .right { right: 8px; }
-    .left { left: 8px; }
-
-    .info {
-      padding: 12px 14px 16px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .info h2 {
-      margin: 0;
-      font-size: 16px;
-      color: #4a3538;
-    }
-
-    .price {
-      font-weight: bold;
-      color: #b86b77;
-      font-size: 16px;
-    }
-
-    .info p.desc {
+    .step-card h3 {
       margin: 0 0 6px;
-      font-size: 12px;
-      color: #7a5c61;
-      line-height: 1.4;
-    }
-
-    .category-line {
-      font-size: 12px;
-      color: #8f4f5a;
-      margin-bottom: 6px;
-    }
-
-    .ingredients-box {
-      background: #fdf0f3;
-      border-right: 3px solid #d48b96;
-      padding: 6px 10px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      color: #5c4649;
-    }
-
-    .ingredients-title {
-      color: #8f4f5a;
-      font-weight: bold;
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .ingredients-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      line-height: 1.45;
-    }
-
-    .selection-group {
-      margin-top: auto;
-      margin-bottom: 10px;
-    }
-
-    label {
-      font-size: 12px;
-      font-weight: bold;
-      display: block;
-      margin-bottom: 4px;
+      font-size: 15px;
       color: #4a3538;
     }
 
-    select {
+    .step-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #7a5c61;
+      line-height: 1.5;
+    }
+
+    .box-card {
+      background: #fff9fa;
+      border: 1px solid #f2ced6;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 10px rgba(184, 107, 119, 0.05);
+    }
+
+    .box-card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: #4a3538;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
       width: 100%;
-      padding: 8px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid #f2ced6;
+    }
+
+    th {
+      background: #fdf0f3;
+      color: #8f4f5a;
+      font-weight: bold;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: #fceef1;
+      color: #9e4b59;
+      border: 1px solid #e5b8c1;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 850px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #4a3538;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #e5b8c1;
       background: #fff;
       color: #4a3538;
-      font-size: 13px;
+      font-size: 13.5px;
       box-sizing: border-box;
     }
 
-    .controls-row {
+    .radio-row {
       display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: auto;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 4px;
     }
 
-    .qty-group {
-      display: flex;
-      border: 1px solid #e5b8c1;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .qty-btn {
-      width: 32px;
-      height: 34px;
-      border: none;
-      background: #fdf0f3;
-      color: #4a3538;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
+    .radio-option {
       display: flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .qty-btn:hover { background: #f2ced6; }
-
-    .qty-val {
-      width: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
+      gap: 6px;
       font-size: 13px;
+      color: #5c4649;
+      cursor: pointer;
+    }
+
+    .radio-option input {
+      width: auto;
+      margin: 0;
+    }
+
+    .calc-result {
+      background: #fdf0f3;
+      border-right: 4px solid #d48b96;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .calc-result-item {
+      margin: 0 0 8px;
+      font-size: 13.5px;
       color: #4a3538;
     }
 
-    .add-btn {
-      flex-grow: 1;
-      height: 34px;
+    .calc-result-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .calc-result span {
+      font-weight: bold;
+      color: #b86b77;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 40px;
       border: none;
       border-radius: 8px;
       background: #d48b96;
       color: #fff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
+      transition: background 0.2s;
     }
 
-    .add-btn:hover { background: #c27581; }
+    .submit-btn:hover {
+      background: #c27581;
+    }
+
+    .confirm-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fdf0f3;
+      border: 1px solid #e5b8c1;
+      color: #7c3f4a;
+      font-size: 13px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
 
-  <header class="top-header">
-    <div class="brand-area">
-      <a href="#" class="brand-logo-text">glowthe</a>
-      <span class="brand-sub">GLOW &amp; HEALTH</span>
+  <section class="recycle-section" id="recycleSection">
+    <div class="recycle-hero">
+      <div class="recycle-tag">GLOWTHE RECYCLE</div>
+      <h1>من عبوة فارغة إلى إشراقة جديدة</h1>
+      <p>نمنح عبواتكِ الفارغة حياة ثانية بعناية ومسؤولية؛ رجّعي عبوات منتجاتكِ لتكسبي نقاط ومكافآت خصم لطلبكِ القادم وتشاركي في تقليل الأثر البيئي.</p>
     </div>
-    <nav class="nav-links">
-      <a href="#">الرئيسية</a>
-      <a href="#" class="active">المنتجات</a>
-      <a href="#">GLOW &amp; HEALTH</a>
-      <a href="#">إعادة التدوير</a>
-    </nav>
-    <div class="cart-pill">
-      السلة: <span id="cartCount">0</span>
-    </div>
-  </header>
 
-  <div class="grid" id="productGrid"></div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>تنظيف العبوة</h3>
+        <p>اشطفي العبوة أو امسحي بقايا المنتج برفق وتأكدي من تفريغها بالكامل.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>اختيار طريقة التسليم</h3>
+        <p>حددي بين التسليم المباشر أو جدولة استلام العبوات مع طلبكِ القادم.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>فرز وإعادة تدوير</h3>
+        <p>نفرز العبوات حسب خامتها ونعالجها وفق معايير آمنة ومستدامة.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>استلام المكافأة</h3>
+        <p>احصلي على نقاط ومكافأة خصم فورية تُحتسب لصالح مشترياتكِ القادمة.</p>
+      </div>
+    </div>
+
+    <div class="box-card">
+      <h2>فئات العبوات وقيمة المكافآت</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>نوع العبوة</th>
+              <th>حالة القبول</th>
+              <th>النقاط والخصم المستحق لكل عبوة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>عبوات فاونديشن زجاجية</td>
+              <td><span class="status-badge">مقبولة ونظيفة</span></td>
+              <td>30 نقطة — خصم 15 ر.س</td>
+            </tr>
+            <tr>
+              <td>أنابيب قلوس / محدد شفاه</td>
+              <td><span class="status-badge">مقبولة ومفرغة</span></td>
+              <td>20 نقطة — خصم 10 ر.س</td>
+            </tr>
+            <tr>
+              <td>باليتات ظلال / باودر</td>
+              <td><span class="status-badge">مقبولة سليمة المفصلة</span></td>
+              <td>25 نقطة — خصم 12 ر.س</td>
+            </tr>
+            <tr>
+              <td>عبوات عناية وتنت / ماسك</td>
+              <td><span class="status-badge">مقبولة ومشطوفة</span></td>
+              <td>20 نقطة — خصم 10 ر.س</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="box-card">
+        <h2>حاسبة مكافآت وتأثير إعادة التدوير</h2>
+
+        <div class="field-group">
+          <label for="calcType">اختاري نوع العبوة الفارغة:</label>
+          <select id="calcType" onchange="calculateRecycling()">
+            <option value="foundation">عبوات فاونديشن زجاجية</option>
+            <option value="lip">أنابيب قلوس / محدد شفاه</option>
+            <option value="palette">باليتات ظلال / باودر</option>
+            <option value="care">عبوات عناية وتنت / ماسك</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="calcQty">عدد العبوات:</label>
+          <input type="number" id="calcQty" min="1" max="100" value="1" oninput="calculateRecycling()">
+        </div>
+
+        <div class="calc-result" id="calcResult">
+          <p class="calc-result-item">إجمالي نقاط المكافأة: <span id="totalPoints">30 نقطة</span></p>
+          <p class="calc-result-item">قيمة الخصم للطلب القادم: <span id="totalDiscount">15 ر.س</span></p>
+          <p class="calc-result-item">الأثر البيئي: <span id="ecoImpact">إعادة تدوير عبوة زجاجية واحدة وتقليل نفايات التغليف.</span></p>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <h2>نموذج طلب إرجاع عبوات</h2>
+
+        <form id="recycleForm" onsubmit="submitRecycleForm(event)">
+          <div class="field-group">
+            <label for="userName">الاسم:</label>
+            <input type="text" id="userName" required placeholder="اكتبي اسمكِ">
+          </div>
+
+          <div class="field-group">
+            <label for="userEmail">البريد الإلكتروني:</label>
+            <input type="email" id="userEmail" required placeholder="name@example.com">
+          </div>
+
+          <div class="field-group">
+            <label for="formType">نوع العبوة:</label>
+            <select id="formType">
+              <option value="عبوات فاونديشن زجاجية">عبوات فاونديشن زجاجية</option>
+              <option value="أنابيب قلوس / محدد شفاه">أنابيب قلوس / محدد شفاه</option>
+              <option value="باليتات ظلال / باودر">باليتات ظلال / باودر</option>
+              <option value="عبوات عناية وتنت / ماسك">عبوات عناية وتنت / ماسك</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="formQty">العدد:</label>
+            <input type="number" id="formQty" min="1" max="100" value="1" required>
+          </div>
+
+          <div class="field-group">
+            <label>طريقة التسليم:</label>
+            <div class="radio-row">
+              <label class="radio-option">
+                <input type="radio" name="deliveryMethod" value="تسليم مباشر" checked>
+                <span>تسليم مباشر</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="deliveryMethod" value="جدولة استلام">
+                <span>جدولة استلام</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">إرسال طلب الإرجاع</button>
+          <div class="confirm-msg" id="confirmMsg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
 
   <script>
-    const products = [
-      {
-        id: "fGlow",
-        name: "فاونديشن قلوي",
-        desc: "تغطية مرنة بلمعة صحية وترطيب ناعم.",
-        category: "مكياج الوجه",
-        ingredients: ["حمض الهيالورونيك", "فيتامين C", "مرطبات ناعمة"],
-        hasOptions: true,
-        options: [
-          { name: "جميع الدرجات (المجموعة كاملة)", price: 310, slideIndex: 0 },
-          { name: "درجة 1 - Ivory Light", price: 115, slideIndex: 1 },
-          { name: "درجة 2 - Natural Beige", price: 115, slideIndex: 2 },
-          { name: "درجة 3 - Golden Honey", price: 115, slideIndex: 3 }
-        ],
-        images: ["فاونديشن قلوي.webp", "فاونديشن قلوي 1.png", "فاونديشن قلوي 2.webp", "فاونديشن قلوي 3.webp"]
+    const recycleRates = {
+      foundation: {
+        points: 30,
+        discount: 15,
+        material: "عبوات زجاجية"
       },
-      {
-        id: "fMatte",
-        name: "فاونديشن مات",
-        desc: "تغطية مخملية متجانسة تتحكم باللمعان.",
-        category: "مكياج الوجه",
-        ingredients: ["نياسيناميد", "مواد ممتصة للدهون", "مرطبات خفيفة"],
-        hasOptions: true,
-        options: [
-          { name: "جميع الدرجات (المجموعة كاملة)", price: 300, slideIndex: 0 },
-          { name: "درجة 1 - Porcelain", price: 110, slideIndex: 1 },
-          { name: "درجة 2 - Sand", price: 110, slideIndex: 2 },
-          { name: "درجة 3 - Mocha", price: 110, slideIndex: 3 }
-        ],
-        images: ["فاونديشن مات.jpg", "فاونديشن مات 1.jfif", "فاونديشن مات 2.jfif", "فاونديشن مات 3.jpeg"]
+      lip: {
+        points: 20,
+        discount: 10,
+        material: "أنابيب بلاستيكية"
       },
-      {
-        id: "concealer",
-        name: "كونسيلر",
-        desc: "إخفاء لطيف للهالات والعيوب تحت العين.",
-        category: "مكياج الوجه",
-        ingredients: ["سنتيلا مهدئة", "ببتيدات", "أصباغ دقيقة"],
-        hasOptions: true,
-        options: [
-          { name: "جميع الدرجات (المجموعة كاملة)", price: 240, slideIndex: 0 },
-          { name: "درجة 1 - Fair-Light", price: 88, slideIndex: 1 },
-          { name: "درجة 2 - Warm", price: 88, slideIndex: 2 },
-          { name: "درجة 3 - Deep", price: 88, slideIndex: 3 }
-        ],
-        images: ["كونسيلر.jpg", "كونسيلر 1.png", "كونسيلر 2.jpg", "كونسيلر 3.webp"]
+      palette: {
+        points: 25,
+        discount: 12,
+        material: "عبوات بودرة وباليتات"
       },
-      {
-        id: "tint",
-        name: "تنت قلو ميلك",
-        desc: "توريد طبيعي منعش للشفاه والخدود.",
-        category: "الشفاه والخدود",
-        ingredients: ["ماء الورد المهدئ", "جلسرين", "تركيبة ثابتة"],
-        hasOptions: true,
-        options: [
-          { name: "المجموعة كاملة (صغير + كبير)", price: 150, slideIndex: 0 },
-          { name: "حجم صغير", price: 70, slideIndex: 1 },
-          { name: "حجم كبير", price: 95, slideIndex: 2 }
-        ],
-        images: ["تنت قلو ميلك.jpg", "تنت قلو ميلك صغير.webp", "تنت قلو ميلك كبير.jpg"]
-      },
-      {
-        id: "loosePowder",
-        name: "لوس باودر",
-        desc: "بودرة حرة ناعمة لتثبيت المكياج.",
-        category: "مكياج الوجه",
-        ingredients: ["فيتامين E", "سيليكا ناعمة", "مسحوق لؤلؤي"],
-        hasOptions: false,
-        price: 85,
-        images: ["لوس باودر.jfif"]
-      },
-      {
-        id: "pressedPowder",
-        name: "باودر مضغوط",
-        desc: "لمسة نهائية مخملية خفيفة على البشرة.",
-        category: "مكياج الوجه",
-        ingredients: ["معادن طبيعية", "شاي أخضر منقي", "مرطبات لطيفة"],
-        hasOptions: false,
-        price: 90,
-        images: ["باودر مضغوط.jpeg"]
-      },
-      {
-        id: "eyeshadow",
-        name: "باليت الآيشادو",
-        desc: "ألوان سهلة الدمج للعناية بجفون العين.",
-        category: "مكياج العيون",
-        ingredients: ["مضادات أكسدة", "زبدة الشيا", "أصباغ معدنية"],
-        hasOptions: true,
-        options: [
-          { name: "المجموعة كاملة (باليتين)", price: 175, slideIndex: 0 },
-          { name: "ألوان جريئة وملونة", price: 95, slideIndex: 1 },
-          { name: "درجات ترابية دافئة", price: 95, slideIndex: 2 }
-        ],
-        images: ["اي شادو.jpeg", "اي شادو 1.jpg", "اي شادو 2.jpg"]
-      },
-      {
-        id: "blushPowder",
-        name: "بلاشر باودر",
-        desc: "توريد حريري للخدود يدوم طويلاً.",
-        category: "مكياج الوجه",
-        ingredients: ["زيت الجوجوبا", "فيتامين E", "بودرة ناعمة"],
-        hasOptions: true,
-        options: [
-          { name: "جميع الدرجات (3 درجات)", price: 205, slideIndex: 0 },
-          { name: "درجة 1 - خوخي ناعم", price: 75, slideIndex: 1 },
-          { name: "درجة 2 - وردي بارد", price: 75, slideIndex: 2 },
-          { name: "درجة 3 - برونزي دافئ", price: 75, slideIndex: 3 }
-        ],
-        images: ["باودر بلشر.png", "بلشر باودر 1.jpg", "بلشر باودر 2.jpg", "بلشر باودر 3.jpg"]
-      },
-      {
-        id: "liqBlush",
-        name: "بلاشر سائل",
-        desc: "إشراقة وردية تذوب بسهولة على الخدود.",
-        category: "مكياج الوجه",
-        ingredients: ["مستخلصات نباتية", "هيالورونيك أسيد", "تركيبة مائية"],
-        hasOptions: false,
-        price: 78,
-        images: ["بلاشر سايل 1.jpeg"]
-      },
-      {
-        id: "bronzer",
-        name: "برونزر",
-        desc: "لمسة دفء طبيعية خفيفة لا تسد المسام.",
-        category: "مكياج الوجه",
-        ingredients: ["زبدة الكاكاو", "جزيئات إضاءة", "مرطبات خفيفة"],
-        hasOptions: false,
-        price: 95,
-        images: ["برونزر.jpeg"]
-      },
-      {
-        id: "mascara",
-        name: "مسكرة",
-        desc: "تكثيف وتطويل فوري مع عناية بالرموش.",
-        category: "مكياج العيون",
-        ingredients: ["كيراتين", "زيت الخروع", "شمع طبيعي"],
-        hasOptions: true,
-        options: [
-          { name: "المجموعة كاملة (أسود + بني)", price: 135, slideIndex: 0 },
-          { name: "أسود داكن - Black", price: 75, slideIndex: 1 },
-          { name: "بني طبيعي - Dark Brown", price: 75, slideIndex: 2 }
-        ],
-        images: ["مسكره.jpg", "مسكره 1.jpeg", "مسكره 2.jpeg"]
-      },
-      {
-        id: "eyeliner",
-        name: "آيلاينر",
-        desc: "رسمة دقيقة وثابتة لطيفة على العين.",
-        category: "مكياج العيون",
-        ingredients: ["فيتامين B5", "تركيبة ثبات", "مواد مهدئة"],
-        hasOptions: false,
-        price: 65,
-        images: ["ايلاينر.jfif"]
-      },
-      {
-        id: "highlighterStick",
-        name: "هايلايتر ستيك",
-        desc: "إضاءة كريمية سهلة الدمج بتوهج صحي.",
-        category: "مكياج الوجه",
-        ingredients: ["زبدة الشيا", "لمسة شيمر", "زيوت مرطبة"],
-        hasOptions: true,
-        options: [
-          { name: "جميع الدرجات (3 درجات)", price: 215, slideIndex: 0 },
-          { name: "درجة 1 - Pearl", price: 80, slideIndex: 1 },
-          { name: "درجة 2 - Champagne", price: 80, slideIndex: 2 },
-          { name: "درجة 3 - Rose Bronze", price: 80, slideIndex: 3 }
-        ],
-        images: ["هايلايتر ستيك.jpeg", "هايلايتر ستيك 1.jpeg", "هايلايتر ستيك 2.jpeg", "هايلايتر ستيك 3.jpeg"]
-      },
-      {
-        id: "highlighterPowder",
-        name: "هايلايتر باودر",
-        desc: "لمعة جذابة تبرز ملامح الوجه بأناقة.",
-        category: "مكياج الوجه",
-        ingredients: ["جزيئات لؤلؤية", "لمسة شيمر", "معادن ناعمة"],
-        hasOptions: false,
-        price: 85,
-        images: ["هايلايتر.jpeg"]
-      },
-      {
-        id: "glossLarge",
-        name: "قلوس كبير",
-        desc: "لمعة زجاجية وترطيب ناعم للشفاه.",
-        category: "الشفاه",
-        ingredients: ["حمض الهيالورونيك", "زيت النعناع", "تركيبة ثبات"],
-        hasOptions: true,
-        options: [
-          { name: "جميع الدرجات (4 درجات)", price: 250, slideIndex: 0 },
-          { name: "درجة 1 - فانيلا كلير", price: 70, slideIndex: 1 },
-          { name: "درجة 2 - شوكولاتة", price: 70, slideIndex: 2 },
-          { name: "درجة 3 - توت بري", price: 70, slideIndex: 3 },
-          { name: "درجة 4 - كراميل", price: 70, slideIndex: 4 }
-        ],
-        images: ["قلوس الكبير.jpg", "قلوس كبير 1.jpeg", "قلوس كبير 2.jpeg", "قلوس كبير 3.jpeg", "قلوس كبير 4.jpeg"]
-      },
-      {
-        id: "lipLiner",
-        name: "محدد شفاه",
-        desc: "تحديد دقيق وثابت بتركيبة كريمية.",
-        category: "الشفاه",
-        ingredients: ["فيتامين E", "زبدة الكاكاو", "تركيبة ثبات"],
-        hasOptions: true,
-        options: [
-          { name: "جميع الدرجات (7 درجات)", price: 280, slideIndex: 0 },
-          { name: "درجة 1 - نيود", price: 45, slideIndex: 1 },
-          { name: "درجة 2 - روز", price: 45, slideIndex: 2 },
-          { name: "درجة 3 - موف", price: 45, slideIndex: 3 },
-          { name: "درجة 4 - بيج", price: 45, slideIndex: 4 },
-          { name: "درجة 5 - بني", price: 45, slideIndex: 5 },
-          { name: "درجة 6 - أحمر", price: 45, slideIndex: 6 },
-          { name: "درجة 7 - توتي", price: 45, slideIndex: 7 }
-        ],
-        images: ["محدد.jpg", "محدد 1.webp", "محدد 2.webp", "محدد 3.webp", "محدد 4.webp", "محدد 5.jfif", "محدد 6.jfif", "محدد 7.jfif"]
-      },
-      {
-        id: "glossMini",
-        name: "قلوس ميني",
-        desc: "حجم عملي لحقيبتك بلمعان فوري.",
-        category: "الشفاه",
-        ingredients: ["زيوت طبيعية مرطبة", "فيتامين E", "لمسة لمعة"],
-        hasOptions: true,
-        options: [
-          { name: "جميع الدرجات (4 درجات)", price: 160, slideIndex: 0 },
-          { name: "درجة 1 - شفاف", price: 45, slideIndex: 1 },
-          { name: "درجة 2 - وردي", price: 45, slideIndex: 2 },
-          { name: "درجة 3 - خوخي", price: 45, slideIndex: 3 },
-          { name: "درجة 4 - بريق", price: 45, slideIndex: 4 }
-        ],
-        images: ["قلوسات ميني.png", "قلوس ميني 1.webp", "قلوس ميني 2.png", "قلوس ميني 3.png", "قلوس ميني 4.jpeg"]
-      },
-      {
-        id: "mask",
-        name: "ماسك عيون",
-        desc: "عناية منعشة لتقليل انتفاخ تحت العين.",
-        category: "العناية بالبشرة",
-        ingredients: ["كولاجين", "كافيين", "خيار منعش"],
-        hasOptions: false,
-        price: 50,
-        images: ["ماسك عيون.jpeg"]
-      },
-      {
-        id: "case",
-        name: "كفر جوال + قلوس",
-        desc: "كفر أنيق مع ملمع شفاه مرطب مدمج.",
-        category: "إكسسوارات",
-        ingredients: ["سيليكون مرن", "ملمع شفاه مرطب"],
-        hasOptions: false,
-        price: 125,
-        images: ["كفر جوال + قلوس.jpeg"]
-      },
-      {
-        id: "bag",
-        name: "شنطة شفاه",
-        desc: "حقيبة عملية لتنظيم منتجات الشفاه والعناية.",
-        category: "إكسسوارات",
-        ingredients: ["خامة عملية متينة", "بطانة ناعمة"],
-        hasOptions: false,
-        price: 60,
-        images: ["شنطه شفاه.jpg"]
-      },
-      {
-        id: "giftBox1",
-        name: "بوكس 1",
-        desc: "تشكيلة مختارة لإطلالة يومية متكاملة.",
-        category: "بكجات وهدايا",
-        ingredients: ["منتجات عناية ومكياج مختارة", "تغليف أنيق"],
-        hasOptions: false,
-        price: 220,
-        images: ["بوكس 1.jpeg"]
-      },
-      {
-        id: "giftBox2",
-        name: "بوكس 2",
-        desc: "مجموعة متكاملة لمحبات اللوك الوردي الناعم.",
-        category: "بكجات وهدايا",
-        ingredients: ["تشكيلة منتجات وردية", "مرطبات وعناية"],
-        hasOptions: false,
-        price: 240,
-        images: ["بوكس 2.jpg"]
-      },
-      {
-        id: "giftBox3",
-        name: "بوكس 3",
-        desc: "مجموعة فاخرة متكاملة للعناية والمكياج.",
-        category: "بكجات وهدايا",
-        ingredients: ["مجموعة مختارة فاخرة", "مكونات مغذية للبشرة"],
-        hasOptions: false,
-        price: 260,
-        images: ["بوكس 3.jpg"]
-      },
-      {
-        id: "brushes",
-        name: "مجموعة فرش",
-        desc: "فرش ناعمة لدمج وتوزيع المكياج بسلاسة.",
-        category: "أدوات التجميل",
-        ingredients: ["شعيرات ناعمة", "مقابض مريحة"],
-        hasOptions: false,
-        price: 145,
-        images: ["مجموعه فرش 1.jpeg"]
+      care: {
+        points: 20,
+        discount: 10,
+        material: "عبوات عناية"
       }
-    ];
+    };
 
-    let totalCartItems = 0;
+    function calculateRecycling() {
+      const typeSelect = document.getElementById("calcType");
+      const qtyInput = document.getElementById("calcQty");
+      if (!typeSelect || !qtyInput) return;
 
-    function initStore() {
-      const grid = document.getElementById('productGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      products.forEach((p) => {
-        let selectionHtml = '';
-        const initialPrice = p.hasOptions ? p.options[0].price : p.price;
-
-        if (p.hasOptions && Array.isArray(p.options)) {
-          let optionsHtml = '';
-          p.options.forEach((opt, optIdx) => {
-            optionsHtml += `<option value="${optIdx}">${opt.name}</option>`;
-          });
-          selectionHtml = `
-            <div class="selection-group">
-              <label for="select-${p.id}">اختاري الدرجة أو المجموعة:</label>
-              <select id="select-${p.id}" onchange="updatePriceAndSlide('${p.id}')">
-                ${optionsHtml}
-              </select>
-            </div>
-          `;
-        }
-
-        const isSingleImage = p.images.length <= 1;
-        let imagesHtml = '';
-        p.images.forEach((img) => {
-          imagesHtml += `<img src="${img}" alt="${p.name}">`;
-        });
-
-        let ingredientsHtml = '';
-        p.ingredients.forEach((item) => {
-          ingredientsHtml += `<li>• ${item}</li>`;
-        });
-
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `
-          <div class="slider-box">
-            <button type="button" class="arrow right ${isSingleImage ? 'hidden' : ''}" onclick="moveSlide('${p.id}', -1)">&#10094;</button>
-            <div class="slider" id="slider-${p.id}">
-              ${imagesHtml}
-            </div>
-            <button type="button" class="arrow left ${isSingleImage ? 'hidden' : ''}" onclick="moveSlide('${p.id}', 1)">&#10095;</button>
-          </div>
-          <div class="info">
-            <div class="title-row">
-              <h2>${p.name}</h2>
-              <span class="price" id="price-${p.id}">${initialPrice} ر.س</span>
-            </div>
-            <p class="desc">${p.desc}</p>
-            <div class="category-line"><strong>الفئة:</strong> ${p.category}</div>
-            <div class="ingredients-box">
-              <span class="ingredients-title">المكونات:</span>
-              <ul class="ingredients-list">${ingredientsHtml}</ul>
-            </div>
-            ${selectionHtml}
-            <div class="controls-row">
-              <div class="qty-group">
-                <button type="button" class="qty-btn" onclick="adjustQty('${p.id}', -1)">-</button>
-                <div class="qty-val" id="qty-${p.id}">1</div>
-                <button type="button" class="qty-btn" onclick="adjustQty('${p.id}', 1)">+</button>
-              </div>
-              <button type="button" class="add-btn" onclick="addToCart('${p.id}')">أضيفي للسلة</button>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function moveSlide(productId, direction) {
-      const slider = document.getElementById(`slider-${productId}`);
-      if (!slider) return;
-      const step = slider.clientWidth || 1;
-      slider.scrollLeft += -direction * step;
-    }
-
-    function updatePriceAndSlide(productId) {
-      const selectEl = document.getElementById(`select-${productId}`);
-      if (!selectEl) return;
-
-      const selectedIndex = parseInt(selectEl.value, 10);
-      const product = products.find((p) => p.id === productId);
-      if (!product || !product.options || !product.options[selectedIndex]) return;
-
-      const selectedOption = product.options[selectedIndex];
-      const priceEl = document.getElementById(`price-${productId}`);
-      if (priceEl) {
-        priceEl.textContent = `${selectedOption.price} ر.س`;
+      const rate = recycleRates[typeSelect.value] || recycleRates.foundation;
+      let qty = parseInt(qtyInput.value, 10);
+      if (isNaN(qty) || qty < 1) {
+        qty = 1;
       }
 
-      const slider = document.getElementById(`slider-${productId}`);
-      if (slider && product.images.length > 0) {
-        const rawSlideIndex = selectedOption.slideIndex !== undefined ? selectedOption.slideIndex : selectedIndex;
-        const safeSlideIndex = Math.max(0, Math.min(rawSlideIndex, product.images.length - 1));
-        slider.scrollLeft = -safeSlideIndex * slider.clientWidth;
-      }
+      const totalPts = rate.points * qty;
+      const totalDisc = rate.discount * qty;
+
+      document.getElementById("totalPoints").textContent = `${totalPts} نقطة`;
+      document.getElementById("totalDiscount").textContent = `${totalDisc} ر.س`;
+      document.getElementById("ecoImpact").textContent =
+        `إعادة تدوير ${qty} من (${rate.material}) وتقليل نفايات التغليف التجميلي.`;
     }
 
-    function adjustQty(productId, delta) {
-      const qtyEl = document.getElementById(`qty-${productId}`);
-      if (!qtyEl) return;
-      let currentQty = parseInt(qtyEl.textContent, 10) || 1;
-      currentQty += delta;
-      if (currentQty < 1) currentQty = 1;
-      qtyEl.textContent = currentQty;
+    function submitRecycleForm(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("userName").value.trim();
+      const email = document.getElementById("userEmail").value.trim();
+      const type = document.getElementById("formType").value;
+      const qty = parseInt(document.getElementById("formQty").value, 10) || 1;
+      const methodEl = document.querySelector('input[name="deliveryMethod"]:checked');
+      const method = methodEl ? methodEl.value : "تسليم مباشر";
+
+      const confirmBox = document.getElementById("confirmMsg");
+      confirmBox.style.display = "block";
+      confirmBox.innerHTML =
+        `تم استلام طلب إرجاع <strong>${qty}</strong> عبوة من نوع <strong>${type}</strong> عبر خيار <strong>${method}</strong> باسم <strong>${name}</strong> (${email}). شكرًا لمساهمتكِ في رحلة "من عبوة فارغة إلى إشراقة جديدة"!`;
     }
 
-    function addToCart(productId) {
-      const product = products.find((p) => p.id === productId);
-      const qtyEl = document.getElementById(`qty-${productId}`);
-      if (!product || !qtyEl) return;
-
-      const qty = parseInt(qtyEl.textContent, 10) || 1;
-      let selectedName = "";
-
-      if (product.hasOptions) {
-        const selectEl = document.getElementById(`select-${productId}`);
-        const selectedOption = product.options[selectEl.value];
-        if (selectedOption) {
-          selectedName = `(${selectedOption.name})`;
-        }
-      }
-
-      totalCartItems += qty;
-      const cartCountEl = document.getElementById('cartCount');
-      if (cartCountEl) {
-        cartCountEl.textContent = totalCartItems;
-      }
-
-      alert(`تمت إضافة ${qty} من ${product.name} ${selectedName} إلى السلة!`);
-    }
-
-    window.addEventListener('DOMContentLoaded', initStore);
+    window.addEventListener("DOMContentLoaded", calculateRecycling);
   </script>
 
 </body>
