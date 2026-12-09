@@ -1,475 +1,352 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLOWTHE | أعيدي تدوير منتجاتك</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إعادة تدوير منتجاتك</title>
   <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
     body {
-      font-family: Tahoma, sans-serif;
-      background: #fceef1;
-      color: #4a3538;
       margin: 0;
-      padding: 0 20px 50px;
+      padding: 24px 16px;
+      background-color: #fff7fa;
+      color: #2d1e24;
+      line-height: 1.7;
     }
 
-    .recycle-section {
-      max-width: 1200px;
-      margin: 24px auto 0;
-    }
-
-    .recycle-hero {
-      background: #fff9fa;
-      border: 1px solid #f2ced6;
-      border-radius: 18px;
-      padding: 28px 24px;
-      text-align: center;
-      margin-bottom: 24px;
-      box-shadow: 0 3px 10px rgba(184, 107, 119, 0.05);
-    }
-
-    .recycle-tag {
-      display: inline-block;
-      background: #fdf0f3;
-      color: #b86b77;
-      border: 1px solid #e5b8c1;
-      padding: 4px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .recycle-hero h1 {
-      margin: 0 0 10px;
-      font-size: 26px;
-      color: #4a3538;
-    }
-
-    .recycle-hero p {
+    .recycle-page {
+      max-width: 960px;
       margin: 0 auto;
-      max-width: 680px;
-      font-size: 14px;
-      color: #7a5c61;
-      line-height: 1.6;
     }
 
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+    .hero-card {
+      background: linear-gradient(135deg, #ffe6f0 0%, #fff 100%);
+      border: 1px solid #f7cde0;
+      border-radius: 20px;
+      padding: 28px 24px;
       margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(190, 75, 125, 0.08);
     }
 
-    @media (max-width: 1000px) {
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-card h1 {
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      color: #9e2a5b;
     }
 
-    @media (max-width: 600px) {
-      .steps-grid { grid-template-columns: 1fr; }
-    }
-
-    .step-card {
-      background: #fff9fa;
-      border: 1px solid #f2ced6;
-      border-radius: 14px;
-      padding: 18px 16px;
-    }
-
-    .step-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #d48b96;
-      color: #fff;
-      font-weight: bold;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .step-card h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      color: #4a3538;
-    }
-
-    .step-card p {
+    .hero-card p {
       margin: 0;
-      font-size: 12.5px;
-      color: #7a5c61;
-      line-height: 1.5;
+      color: #5a434c;
     }
 
-    .box-card {
-      background: #fff9fa;
-      border: 1px solid #f2ced6;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 3px 10px rgba(184, 107, 119, 0.05);
-    }
-
-    .box-card h2 {
-      margin: 0 0 14px;
-      font-size: 18px;
-      color: #4a3538;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: right;
-      border-bottom: 1px solid #f2ced6;
-    }
-
-    th {
-      background: #fdf0f3;
-      color: #8f4f5a;
-      font-weight: bold;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .status-badge {
-      display: inline-block;
-      background: #fceef1;
-      color: #9e4b59;
-      border: 1px solid #e5b8c1;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .two-col {
+    .grid-layout {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
 
-    @media (max-width: 850px) {
-      .two-col { grid-template-columns: 1fr; }
+    @media (max-width: 768px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .field-group {
-      margin-bottom: 14px;
+    .card {
+      background: #ffffff;
+      border: 1px solid #f2dce6;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(45, 30, 36, 0.05);
     }
 
-    .field-group label {
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      color: #8c2350;
+      border-bottom: 1px solid #fae8f0;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
       display: block;
-      font-size: 13px;
-      font-weight: bold;
       margin-bottom: 6px;
-      color: #4a3538;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
 
-    .field-group input,
-    .field-group select {
+    input[type="text"],
+    select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #e5b8c1;
-      background: #fff;
-      color: #4a3538;
-      font-size: 13.5px;
-      box-sizing: border-box;
+      padding: 11px 14px;
+      border: 1px solid #e3c2d0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background-color: #fffcfd;
+      color: #2d1e24;
     }
 
-    .radio-row {
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff3f8;
+      border: 1px solid #ecc6d7;
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .stepper-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 9px;
+      background-color: #c93b76;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper-btn:hover {
+      background-color: #a82c60;
+    }
+
+    .stepper-value {
+      min-width: 36px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2d1e24;
+    }
+
+    .radio-group {
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .radio-option {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
-      color: #5c4649;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    .radio-option input {
-      width: auto;
-      margin: 0;
+    .summary-box {
+      background-color: #fff6fa;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px dashed #e6b8cd;
     }
 
-    .calc-result {
-      background: #fdf0f3;
-      border-right: 4px solid #d48b96;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 12px;
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
     }
 
-    .calc-result-item {
-      margin: 0 0 8px;
-      font-size: 13.5px;
-      color: #4a3538;
-    }
-
-    .calc-result-item:last-child {
+    .summary-row:last-child {
       margin-bottom: 0;
-    }
-
-    .calc-result span {
-      font-weight: bold;
-      color: #b86b77;
     }
 
     .submit-btn {
       width: 100%;
-      height: 40px;
+      padding: 13px 18px;
       border: none;
-      border-radius: 8px;
-      background: #d48b96;
-      color: #fff;
-      font-size: 14px;
-      font-weight: bold;
+      border-radius: 14px;
+      background-color: #c93b76;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background-color 0.2s ease;
     }
 
     .submit-btn:hover {
-      background: #c27581;
+      background-color: #a82c60;
     }
 
-    .confirm-msg {
-      display: none;
-      margin-top: 12px;
+    .status-msg {
+      margin-top: 14px;
       padding: 12px 14px;
-      border-radius: 10px;
-      background: #fdf0f3;
-      border: 1px solid #e5b8c1;
-      color: #7c3f4a;
-      font-size: 13px;
-      line-height: 1.5;
+      border-radius: 12px;
+      background-color: #edf9f1;
+      color: #1b6b3a;
+      border: 1px solid #bce6cb;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .tiers-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tiers-list li {
+      background: #fff9fb;
+      border: 1px solid #f5e1ea;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.93rem;
+    }
+
+    .badge {
+      background: #ffe3ef;
+      color: #9e2a5b;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
-
-  <section class="recycle-section" id="recycleSection">
-    <div class="recycle-hero">
-      <div class="recycle-tag">GLOWTHE RECYCLE</div>
+  <div class="recycle-page">
+    <section class="hero-card">
       <h1>من عبوة فارغة إلى إشراقة جديدة</h1>
-      <p>نمنح عبواتكِ الفارغة حياة ثانية بعناية ومسؤولية؛ رجّعي عبوات منتجاتكِ لتكسبي نقاط ومكافآت خصم لطلبكِ القادم وتشاركي في تقليل الأثر البيئي.</p>
-    </div>
+      <p>أعدي تدوير عبوات منتجاتك الفارغة بسهولة واكسبي نقاط مكافآت وخصومات على طلباتك القادمة.</p>
+    </section>
 
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>تنظيف العبوة</h3>
-        <p>اشطفي العبوة أو امسحي بقايا المنتج برفق وتأكدي من تفريغها بالكامل.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>اختيار طريقة التسليم</h3>
-        <p>حددي بين التسليم المباشر أو جدولة استلام العبوات مع طلبكِ القادم.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>فرز وإعادة تدوير</h3>
-        <p>نفرز العبوات حسب خامتها ونعالجها وفق معايير آمنة ومستدامة.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">4</div>
-        <h3>استلام المكافأة</h3>
-        <p>احصلي على نقاط ومكافأة خصم فورية تُحتسب لصالح مشترياتكِ القادمة.</p>
-      </div>
-    </div>
-
-    <div class="box-card">
-      <h2>فئات العبوات وقيمة المكافآت</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>نوع العبوة</th>
-              <th>حالة القبول</th>
-              <th>النقاط والخصم المستحق لكل عبوة</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>عبوات فاونديشن زجاجية</td>
-              <td><span class="status-badge">مقبولة ونظيفة</span></td>
-              <td>30 نقطة — خصم 15 ر.س</td>
-            </tr>
-            <tr>
-              <td>أنابيب قلوس / محدد شفاه</td>
-              <td><span class="status-badge">مقبولة ومفرغة</span></td>
-              <td>20 نقطة — خصم 10 ر.س</td>
-            </tr>
-            <tr>
-              <td>باليتات ظلال / باودر</td>
-              <td><span class="status-badge">مقبولة سليمة المفصلة</span></td>
-              <td>25 نقطة — خصم 12 ر.س</td>
-            </tr>
-            <tr>
-              <td>عبوات عناية وتنت / ماسك</td>
-              <td><span class="status-badge">مقبولة ومشطوفة</span></td>
-              <td>20 نقطة — خصم 10 ر.س</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="two-col">
-      <div class="box-card">
-        <h2>حاسبة مكافآت وتأثير إعادة التدوير</h2>
-
-        <div class="field-group">
-          <label for="calcType">اختاري نوع العبوة الفارغة:</label>
-          <select id="calcType" onchange="calculateRecycling()">
-            <option value="foundation">عبوات فاونديشن زجاجية</option>
-            <option value="lip">أنابيب قلوس / محدد شفاه</option>
-            <option value="palette">باليتات ظلال / باودر</option>
-            <option value="care">عبوات عناية وتنت / ماسك</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label for="calcQty">عدد العبوات:</label>
-          <input type="number" id="calcQty" min="1" max="100" value="1" oninput="calculateRecycling()">
-        </div>
-
-        <div class="calc-result" id="calcResult">
-          <p class="calc-result-item">إجمالي نقاط المكافأة: <span id="totalPoints">30 نقطة</span></p>
-          <p class="calc-result-item">قيمة الخصم للطلب القادم: <span id="totalDiscount">15 ر.س</span></p>
-          <p class="calc-result-item">الأثر البيئي: <span id="ecoImpact">إعادة تدوير عبوة زجاجية واحدة وتقليل نفايات التغليف.</span></p>
-        </div>
-      </div>
-
-      <div class="box-card">
+    <div class="grid-layout">
+      <section class="card">
         <h2>نموذج طلب إرجاع عبوات</h2>
 
-        <form id="recycleForm" onsubmit="submitRecycleForm(event)">
-          <div class="field-group">
-            <label for="userName">الاسم:</label>
-            <input type="text" id="userName" required placeholder="اكتبي اسمكِ">
+        <form id="recycleForm">
+          <div class="form-group">
+            <label for="customerName">الاسم</label>
+            <input type="text" id="customerName" placeholder="اكتبي اسمك" required />
           </div>
 
-          <div class="field-group">
-            <label for="userEmail">البريد الإلكتروني:</label>
-            <input type="email" id="userEmail" required placeholder="name@example.com">
-          </div>
-
-          <div class="field-group">
-            <label for="formType">نوع العبوة:</label>
-            <select id="formType">
+          <div class="form-group">
+            <label for="containerType">نوع العبوة</label>
+            <select id="containerType">
               <option value="عبوات فاونديشن زجاجية">عبوات فاونديشن زجاجية</option>
-              <option value="أنابيب قلوس / محدد شفاه">أنابيب قلوس / محدد شفاه</option>
-              <option value="باليتات ظلال / باودر">باليتات ظلال / باودر</option>
-              <option value="عبوات عناية وتنت / ماسك">عبوات عناية وتنت / ماسك</option>
+              <option value="عبوات كونسيلر وأحمر شفاه">عبوات كونسيلر وأحمر شفاه</option>
+              <option value="عبوات بودرة ومرطبات">عبوات بودرة ومرطبات</option>
             </select>
           </div>
 
-          <div class="field-group">
-            <label for="formQty">العدد:</label>
-            <input type="number" id="formQty" min="1" max="100" value="1" required>
+          <div class="form-group">
+            <label>عدد العبوات</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="decreaseBtn" aria-label="نقصان العدد">-</button>
+              <span class="stepper-value" id="countValue">1</span>
+              <button type="button" class="stepper-btn" id="increaseBtn" aria-label="زيادة العدد">+</button>
+            </div>
           </div>
 
-          <div class="field-group">
-            <label>طريقة التسليم:</label>
-            <div class="radio-row">
+          <div class="form-group">
+            <label>طريقة التسليم</label>
+            <div class="radio-group">
               <label class="radio-option">
-                <input type="radio" name="deliveryMethod" value="تسليم مباشر" checked>
+                <input type="radio" name="deliveryMethod" value="تسليم مباشر" checked />
                 <span>تسليم مباشر</span>
               </label>
               <label class="radio-option">
-                <input type="radio" name="deliveryMethod" value="جدولة استلام">
+                <input type="radio" name="deliveryMethod" value="جدولة استلام" />
                 <span>جدولة استلام</span>
               </label>
             </div>
           </div>
 
-          <button type="submit" class="submit-btn">إرسال طلب الإرجاع</button>
-          <div class="confirm-msg" id="confirmMsg"></div>
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>النقاط المتوقعة:</span>
+              <strong id="pointsOutput">6 نقاط</strong>
+            </div>
+            <div class="summary-row">
+              <span>الخصم التقديري:</span>
+              <strong id="discountOutput">3 ر.س</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">إرسال وتأكيد الطلب</button>
+          <div class="status-msg" id="statusMsg"></div>
         </form>
-      </div>
+      </section>
+
+      <section class="card">
+        <h2>حاسبة ومستويات المكافآت</h2>
+        <ul class="tiers-list">
+          <li>
+            <span>إعادة تدوير 15 عبوة</span>
+            <span class="badge">خصم 15 ر.س</span>
+          </li>
+          <li>
+            <span>إعادة تدوير 20 عبوة</span>
+            <span class="badge">خصم 20 ر.س</span>
+          </li>
+          <li>
+            <span>إعادة تدوير 25 عبوة</span>
+            <span class="badge">خصم 25 ر.س</span>
+          </li>
+        </ul>
+      </section>
     </div>
-  </section>
+  </div>
 
   <script>
-    const recycleRates = {
-      foundation: {
-        points: 30,
-        discount: 15,
-        material: "عبوات زجاجية"
-      },
-      lip: {
-        points: 20,
-        discount: 10,
-        material: "أنابيب بلاستيكية"
-      },
-      palette: {
-        points: 25,
-        discount: 12,
-        material: "عبوات بودرة وباليتات"
-      },
-      care: {
-        points: 20,
-        discount: 10,
-        material: "عبوات عناية"
-      }
-    };
+    const decreaseBtn = document.getElementById('decreaseBtn');
+    const increaseBtn = document.getElementById('increaseBtn');
+    const countValue = document.getElementById('countValue');
+    const pointsOutput = document.getElementById('pointsOutput');
+    const discountOutput = document.getElementById('discountOutput');
+    const recycleForm = document.getElementById('recycleForm');
+    const statusMsg = document.getElementById('statusMsg');
 
-    function calculateRecycling() {
-      const typeSelect = document.getElementById("calcType");
-      const qtyInput = document.getElementById("calcQty");
-      if (!typeSelect || !qtyInput) return;
+    let count = 1;
 
-      const rate = recycleRates[typeSelect.value] || recycleRates.foundation;
-      let qty = parseInt(qtyInput.value, 10);
-      if (isNaN(qty) || qty < 1) {
-        qty = 1;
-      }
-
-      const totalPts = rate.points * qty;
-      const totalDisc = rate.discount * qty;
-
-      document.getElementById("totalPoints").textContent = `${totalPts} نقطة`;
-      document.getElementById("totalDiscount").textContent = `${totalDisc} ر.س`;
-      document.getElementById("ecoImpact").textContent =
-        `إعادة تدوير ${qty} من (${rate.material}) وتقليل نفايات التغليف التجميلي.`;
+    function updateSummary() {
+      countValue.textContent = count;
+      const points = count * 6;
+      const discount = count * 3;
+      pointsOutput.textContent = `${points} نقاط`;
+      discountOutput.textContent = `${discount} ر.س`;
     }
 
-    function submitRecycleForm(event) {
-      event.preventDefault();
+    decreaseBtn.addEventListener('click', () => {
+      if (count > 1) {
+        count -= 1;
+        updateSummary();
+      }
+    });
 
-      const name = document.getElementById("userName").value.trim();
-      const email = document.getElementById("userEmail").value.trim();
-      const type = document.getElementById("formType").value;
-      const qty = parseInt(document.getElementById("formQty").value, 10) || 1;
-      const methodEl = document.querySelector('input[name="deliveryMethod"]:checked');
-      const method = methodEl ? methodEl.value : "تسليم مباشر";
+    increaseBtn.addEventListener('click', () => {
+      count += 1;
+      updateSummary();
+    });
 
-      const confirmBox = document.getElementById("confirmMsg");
-      confirmBox.style.display = "block";
-      confirmBox.innerHTML =
-        `تم استلام طلب إرجاع <strong>${qty}</strong> عبوة من نوع <strong>${type}</strong> عبر خيار <strong>${method}</strong> باسم <strong>${name}</strong> (${email}). شكرًا لمساهمتكِ في رحلة "من عبوة فارغة إلى إشراقة جديدة"!`;
-    }
+    recycleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('customerName').value.trim();
+      const type = document.getElementById('containerType').value;
+      const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
 
-    window.addEventListener("DOMContentLoaded", calculateRecycling);
+      statusMsg.style.display = 'block';
+      statusMsg.textContent = `تم إرسال وتأكيد طلب إرجاع (${count}) عبوة من نوع (${type}) باسم ${name} عبر (${method}) بنجاح!`;
+    });
+
+    updateSummary();
   </script>
-
 </body>
 </html>
