@@ -19,22 +19,22 @@
     }
 
     .recycle-page {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
     .hero-card {
-      background: linear-gradient(135deg, #ffe6f0 0%, #fff 100%);
+      background: linear-gradient(135deg, #ffe6f0 0%, #ffffff 100%);
       border: 1px solid #f7cde0;
       border-radius: 20px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
+      padding: 26px 24px;
+      margin-bottom: 20px;
       box-shadow: 0 8px 24px rgba(190, 75, 125, 0.08);
     }
 
     .hero-card h1 {
-      margin: 0 0 10px;
-      font-size: 1.75rem;
+      margin: 0 0 8px;
+      font-size: 1.7rem;
       color: #9e2a5b;
     }
 
@@ -43,19 +43,57 @@
       color: #5a434c;
     }
 
-    .grid-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+    .rewards-rect {
+      background: #ffffff;
+      border: 1px solid #f2dce6;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(45, 30, 36, 0.05);
     }
 
-    @media (max-width: 768px) {
-      .grid-layout {
+    .rewards-rect h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #8c2350;
+      border-bottom: 1px solid #fae8f0;
+      padding-bottom: 10px;
+    }
+
+    .tiers-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .tiers-row {
         grid-template-columns: 1fr;
       }
     }
 
-    .card {
+    .tier-box {
+      background: #fff9fb;
+      border: 1px solid #f5e1ea;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.93rem;
+    }
+
+    .badge {
+      background: #ffe3ef;
+      color: #9e2a5b;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .form-card {
       background: #ffffff;
       border: 1px solid #f2dce6;
       border-radius: 18px;
@@ -63,9 +101,9 @@
       box-shadow: 0 6px 18px rgba(45, 30, 36, 0.05);
     }
 
-    .card h2 {
+    .form-card h2 {
       margin: 0 0 16px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: #8c2350;
       border-bottom: 1px solid #fae8f0;
       padding-bottom: 10px;
@@ -91,26 +129,42 @@
       font-size: 0.95rem;
       background-color: #fffcfd;
       color: #2d1e24;
+      height: 46px;
+    }
+
+    .type-count-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .type-count-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .stepper {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
       background: #fff3f8;
       border: 1px solid #ecc6d7;
       border-radius: 12px;
-      padding: 6px 10px;
+      padding: 5px 8px;
+      height: 46px;
     }
 
     .stepper-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border: none;
       border-radius: 9px;
       background-color: #c93b76;
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: bold;
       cursor: pointer;
       display: inline-flex;
@@ -123,11 +177,30 @@
     }
 
     .stepper-value {
-      min-width: 36px;
+      min-width: 32px;
       text-align: center;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #2d1e24;
+    }
+
+    .points-box {
+      background-color: #fff6fa;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px dashed #e6b8cd;
+    }
+
+    .points-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .points-row:last-child {
+      margin-bottom: 0;
     }
 
     .radio-group {
@@ -143,25 +216,6 @@
       gap: 6px;
       font-weight: 500;
       cursor: pointer;
-    }
-
-    .summary-box {
-      background-color: #fff6fa;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-      border: 1px dashed #e6b8cd;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-    }
-
-    .summary-row:last-child {
-      margin-bottom: 0;
     }
 
     .submit-btn {
@@ -191,33 +245,6 @@
       font-size: 0.92rem;
       display: none;
     }
-
-    .tiers-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .tiers-list li {
-      background: #fff9fb;
-      border: 1px solid #f5e1ea;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.93rem;
-    }
-
-    .badge {
-      background: #ffe3ef;
-      color: #9e2a5b;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
   </style>
 </head>
 <body>
@@ -227,17 +254,35 @@
       <p>أعدي تدوير عبوات منتجاتك الفارغة بسهولة واكسبي نقاط مكافآت وخصومات على طلباتك القادمة.</p>
     </section>
 
-    <div class="grid-layout">
-      <section class="card">
-        <h2>نموذج طلب إرجاع عبوات</h2>
+    <section class="rewards-rect">
+      <h2>حاسبة ومستويات المكافآت</h2>
+      <div class="tiers-row">
+        <div class="tier-box">
+          <span>إعادة تدوير 15 عبوة</span>
+          <span class="badge">خصم 15 ر.س</span>
+        </div>
+        <div class="tier-box">
+          <span>إعادة تدوير 20 عبوة</span>
+          <span class="badge">خصم 20 ر.س</span>
+        </div>
+        <div class="tier-box">
+          <span>إعادة تدوير 25 عبوة</span>
+          <span class="badge">خصم 25 ر.س</span>
+        </div>
+      </div>
+    </section>
 
-        <form id="recycleForm">
-          <div class="form-group">
-            <label for="customerName">الاسم</label>
-            <input type="text" id="customerName" placeholder="اكتبي اسمك" required />
-          </div>
+    <section class="form-card">
+      <h2>نموذج طلب إرجاع عبوات</h2>
 
-          <div class="form-group">
+      <form id="recycleForm">
+        <div class="form-group">
+          <label for="customerName">الاسم</label>
+          <input type="text" id="customerName" placeholder="اكتبي اسمك" required />
+        </div>
+
+        <div class="type-count-row">
+          <div>
             <label for="containerType">نوع العبوة</label>
             <select id="containerType">
               <option value="عبوات فاونديشن زجاجية">عبوات فاونديشن زجاجية</option>
@@ -246,63 +291,45 @@
             </select>
           </div>
 
-          <div class="form-group">
-            <label>عدد العبوات</label>
+          <div>
+            <label>العدد</label>
             <div class="stepper">
               <button type="button" class="stepper-btn" id="decreaseBtn" aria-label="نقصان العدد">-</button>
               <span class="stepper-value" id="countValue">1</span>
               <button type="button" class="stepper-btn" id="increaseBtn" aria-label="زيادة العدد">+</button>
             </div>
           </div>
+        </div>
 
-          <div class="form-group">
-            <label>طريقة التسليم</label>
-            <div class="radio-group">
-              <label class="radio-option">
-                <input type="radio" name="deliveryMethod" value="تسليم مباشر" checked />
-                <span>تسليم مباشر</span>
-              </label>
-              <label class="radio-option">
-                <input type="radio" name="deliveryMethod" value="جدولة استلام" />
-                <span>جدولة استلام</span>
-              </label>
-            </div>
+        <div class="points-box">
+          <div class="points-row">
+            <span>النقاط المتوقعة:</span>
+            <strong id="pointsOutput">6 نقاط</strong>
           </div>
-
-          <div class="summary-box">
-            <div class="summary-row">
-              <span>النقاط المتوقعة:</span>
-              <strong id="pointsOutput">6 نقاط</strong>
-            </div>
-            <div class="summary-row">
-              <span>الخصم التقديري:</span>
-              <strong id="discountOutput">3 ر.س</strong>
-            </div>
+          <div class="points-row">
+            <span>الخصم التقديري:</span>
+            <strong id="discountOutput">3 ر.س</strong>
           </div>
+        </div>
 
-          <button type="submit" class="submit-btn">إرسال وتأكيد الطلب</button>
-          <div class="status-msg" id="statusMsg"></div>
-        </form>
-      </section>
+        <div class="form-group">
+          <label>طريقة التسليم</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="deliveryMethod" value="تسليم مباشر" checked />
+              <span>تسليم مباشر</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="deliveryMethod" value="جدولة استلام" />
+              <span>جدولة استلام</span>
+            </label>
+          </div>
+        </div>
 
-      <section class="card">
-        <h2>حاسبة ومستويات المكافآت</h2>
-        <ul class="tiers-list">
-          <li>
-            <span>إعادة تدوير 15 عبوة</span>
-            <span class="badge">خصم 15 ر.س</span>
-          </li>
-          <li>
-            <span>إعادة تدوير 20 عبوة</span>
-            <span class="badge">خصم 20 ر.س</span>
-          </li>
-          <li>
-            <span>إعادة تدوير 25 عبوة</span>
-            <span class="badge">خصم 25 ر.س</span>
-          </li>
-        </ul>
-      </section>
-    </div>
+        <button type="submit" class="submit-btn">إرسال وتأكيد الطلب</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+    </section>
   </div>
 
   <script>
