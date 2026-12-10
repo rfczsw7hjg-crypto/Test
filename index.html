@@ -5,1018 +5,304 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إعادة تدوير منتجاتك</title>
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; padding: 20px 14px; background: #fff7fa; color: #2d1e24; line-height: 1.7; }
+    .page { max-width: 900px; margin: 0 auto; }
 
-    body {
-      margin: 0;
-      padding: 24px 16px;
-      background-color: #fff7fa;
-      color: #2d1e24;
-      line-height: 1.75;
+    .card {
+      background: #fff;
+      border: 1px solid #f2dce6;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(158, 42, 91, 0.05);
     }
+    .hero { background: linear-gradient(135deg, #ffe6f0, #fff); }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; color: #9e2a5b; }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; color: #8c2350; border-bottom: 1px solid #fae8f0; padding-bottom: 8px; }
+    h3 { margin: 0 0 8px; font-size: 0.98rem; color: #9e2a5b; }
 
-    .recycle-page {
-      max-width: 940px;
-      margin: 0 auto;
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #ffe6f0 0%, #ffffff 100%);
-      border: 1px solid #f7cde0;
-      border-radius: 20px;
-      padding: 26px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(190, 75, 125, 0.08);
-    }
-
-    .hero-card h1 {
-      margin: 0 0 10px;
-      font-size: 1.7rem;
-      color: #9e2a5b;
-    }
-
-    .hero-card p {
-      margin: 0 0 14px;
-      color: #523b44;
-      font-size: 0.98rem;
-    }
-
-    .cleaning-note {
+    .note {
       background: #fff2f7;
       border-right: 4px solid #c93b76;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      color: #6d2443;
-    }
-
-    /* مستطيل حاسبة ومستويات المكافآت + شريط التقدم */
-    .rewards-rect {
-      background: #ffffff;
-      border: 1px solid #f2dce6;
-      border-radius: 18px;
-      padding: 20px 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 18px rgba(45, 30, 36, 0.05);
-    }
-
-    .rewards-rect h2 {
-      margin: 0 0 14px;
-      font-size: 1.2rem;
-      color: #8c2350;
-      border-bottom: 1px solid #fae8f0;
-      padding-bottom: 10px;
-    }
-
-    .progress-wrapper {
-      background: #fff6fa;
-      border: 1px solid #f3d2e1;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.93rem;
-      font-weight: 600;
-      color: #8c2350;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 14px;
-      background-color: #f8dfe9;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 6.6%;
-      background: linear-gradient(90deg, #e05690, #b82965);
-      border-radius: 999px;
-      transition: width 0.35s ease, background 0.35s ease;
-    }
-
-    .progress-fill.unlocked {
-      background: linear-gradient(90deg, #2fb36d, #1f8a52);
-    }
-
-    .tiers-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 720px) {
-      .tiers-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tier-box {
-      background: #fff9fb;
-      border: 1px solid #f5e1ea;
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-      gap: 8px;
-      transition: all 0.25s ease;
-    }
-
-    .tier-box.active-tier {
-      background: #eefaf2;
-      border-color: #9edcb5;
-      transform: translateY(-2px);
-    }
-
-    .badge {
-      background: #ffe3ef;
-      color: #9e2a5b;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.83rem;
-      white-space: nowrap;
-    }
-
-    .tier-box.active-tier .badge {
-      background: #d3f3df;
-      color: #1b6b3a;
-    }
-
-    .details-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 14px;
-      margin-top: 8px;
-    }
-
-    @media (max-width: 760px) {
-      .details-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .sub-panel {
-      background: #fffbfd;
-      border: 1px solid #f4e2ea;
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .sub-panel h3 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: #9e2a5b;
-    }
-
-    .category-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px dashed #f3dfe8;
+      padding: 10px 12px;
+      border-radius: 10px;
       font-size: 0.9rem;
-      gap: 8px;
+      margin-top: 10px;
     }
 
-    .category-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    /* شريط التقدم والمستويات */
+    .bar-wrap { background: #fff6fa; border: 1px solid #f3d2e1; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: #8c2350; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .track { height: 12px; background: #f8dfe9; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; width: 7%; background: #c93b76; transition: width 0.3s; }
+    .fill.done { background: #279b5e; }
 
-    .status-pill {
-      background: #eefaf2;
-      color: #1f6d3f;
-      border: 1px solid #c6ebd3;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+    @media (max-width: 700px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
 
-    /* تحدي فرز العبوات */
-    .game-card {
-      background: linear-gradient(135deg, #fff9fc 0%, #fff1f7 100%);
-      border: 1px solid #f2cde0;
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 18px rgba(190, 75, 125, 0.06);
-    }
+    .box, .panel { background: #fff9fb; border: 1px solid #f4e2ea; border-radius: 12px; padding: 12px; font-size: 0.9rem; }
+    .box { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .box.active { background: #eefaf2; border-color: #9edcb5; }
 
-    .game-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #f5dce8;
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .row-line { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #f2dce6; font-size: 0.88rem; gap: 8px; }
+    .row-line:last-child { border-bottom: none; }
 
-    .game-top h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      color: #8c2350;
-    }
+    .badge { background: #ffe3ef; color: #9e2a5b; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+    .ok { background: #eefaf2; color: #1f6d3f; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
 
-    .game-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    /* تحدي الفرز */
+    .game-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .arena { text-align: center; border: 1px dashed #e5b7cc; border-radius: 14px; padding: 16px; background: #fffbfd; }
+    .photo { width: 150px; height: 150px; object-fit: cover; border-radius: 14px; border: 2px solid #f5d6e4; background: #ffeef5; margin: 0 auto 10px; display: block; }
+    .actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
-    .question-counter {
-      background: #ffe6f0;
-      color: #9e2a5b;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.86rem;
-    }
+    button { border: none; border-radius: 11px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+    .btn-green { background: #279b5e; color: #fff; }
+    .btn-pink { background: #c93b76; color: #fff; }
+    .btn-dark { background: #8c2350; color: #fff; }
 
-    .game-score-pill {
-      background: #c93b76;
-      color: #fff;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
+    .feedback { display: none; margin-top: 14px; padding: 12px; border-radius: 12px; text-align: right; font-size: 0.9rem; }
+    .feedback.right { display: block; background: #edf9f1; color: #185c32; border: 1px solid #bce6cb; }
+    .feedback.wrong { display: block; background: #fff0f5; color: #96224c; border: 1px solid #f3c2d4; }
+    .finish { display: none; text-align: center; padding: 18px; border: 1px solid #ecc6d7; border-radius: 14px; background: #fffbfd; }
 
-    .game-arena {
-      background: #ffffff;
-      border: 1px dashed #e5b7cc;
-      border-radius: 16px;
-      padding: 20px 16px;
-      text-align: center;
-    }
+    /* النموذج */
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
+    input[type="text"], select { width: 100%; height: 44px; padding: 8px 12px; border: 1px solid #e3c2d0; border-radius: 11px; font-size: 0.92rem; }
 
-    .product-photo-frame {
-      width: 170px;
-      height: 170px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid #f5d6e4;
-      background: #fff4f9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 14px rgba(158, 42, 91, 0.08);
-    }
+    .type-qty { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; align-items: end; margin-bottom: 14px; }
+    @media (max-width: 600px) { .type-qty { grid-template-columns: 1fr; } }
 
-    .product-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .qty-box { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 4px 8px; background: #fff3f8; border: 1px solid #ecc6d7; border-radius: 11px; }
+    .qty-btn { width: 32px; height: 32px; padding: 0; background: #c93b76; color: #fff; border-radius: 8px; font-size: 1.1rem; }
 
-    .item-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #2d1e24;
-      margin-bottom: 4px;
-    }
-
-    .item-desc {
-      font-size: 0.93rem;
-      color: #6b525c;
-      margin-bottom: 16px;
-    }
-
-    .game-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .game-btn {
-      padding: 11px 18px;
-      border: none;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .game-btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-ready {
-      background-color: #279b5e;
-      color: #ffffff;
-    }
-
-    .btn-clean {
-      background-color: #c93b76;
-      color: #ffffff;
-    }
-
-    .btn-next {
-      background-color: #8c2350;
-      color: #ffffff;
-      margin-top: 12px;
-    }
-
-    /* الإجابة لا تظهر إلا بعد الضغط */
-    .answer-reveal-box {
-      display: none;
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      text-align: right;
-      border: 1px solid transparent;
-    }
-
-    .answer-reveal-box.correct {
-      display: block;
-      background-color: #edf9f1;
-      border-color: #bce6cb;
-      color: #185c32;
-    }
-
-    .answer-reveal-box.wrong {
-      display: block;
-      background-color: #fff0f5;
-      border-color: #f3c2d4;
-      color: #96224c;
-    }
-
-    .answer-status-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-
-    .answer-explanation {
-      font-size: 0.9rem;
-      margin: 0;
-    }
-
-    /* شاشة النتيجة النهائية وشارة الإنجاز */
-    .summary-finish-box {
-      display: none;
-      background: #ffffff;
-      border: 1px solid #ecc6d7;
-      border-radius: 16px;
-      padding: 24px 18px;
-      text-align: center;
-    }
-
-    .achievement-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, #ffe3ef, #fff6fa);
-      border: 2px solid #d86c9a;
-      color: #8c2350;
-      font-weight: 800;
-      font-size: 1.05rem;
-      padding: 8px 18px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .finish-score-text {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #2d1e24;
-      margin-bottom: 6px;
-    }
-
-    .finish-sub-text {
-      font-size: 0.93rem;
-      color: #5a434c;
-      margin-bottom: 16px;
-    }
-
-    /* نموذج الطلب */
-    .form-card {
-      background: #ffffff;
-      border: 1px solid #f2dce6;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 6px 18px rgba(45, 30, 36, 0.05);
-    }
-
-    .form-card h2 {
-      margin: 0 0 16px;
-      font-size: 1.2rem;
-      color: #8c2350;
-      border-bottom: 1px solid #fae8f0;
-      padding-bottom: 10px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    input[type="text"],
-    select {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid #e3c2d0;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      background-color: #fffcfd;
-      color: #2d1e24;
-      height: 46px;
-    }
-
-    .type-count-row {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 14px;
-      align-items: end;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 640px) {
-      .type-count-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff3f8;
-      border: 1px solid #ecc6d7;
-      border-radius: 12px;
-      padding: 5px 8px;
-      height: 46px;
-    }
-
-    .stepper-btn {
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 9px;
-      background-color: #c93b76;
-      color: #fff;
-      font-size: 1.15rem;
-      font-weight: bold;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .stepper-btn:hover {
-      background-color: #a82c60;
-    }
-
-    .stepper-value {
-      min-width: 32px;
-      text-align: center;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #2d1e24;
-    }
-
-    .points-box {
-      background-color: #fff6fa;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-      border: 1px dashed #e6b8cd;
-    }
-
-    .points-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-    }
-
-    .points-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .radio-group {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-
-    .radio-option {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 14px;
-      background-color: #c93b76;
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-    }
-
-    .submit-btn:hover {
-      background-color: #a82c60;
-    }
-
-    .status-msg {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background-color: #edf9f1;
-      color: #1b6b3a;
-      border: 1px solid #bce6cb;
-      font-size: 0.92rem;
-      display: none;
-    }
+    .points-box { background: #fff6fa; border: 1px dashed #e6b8cd; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .radio-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .radio-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; }
+    .submit-btn { width: 100%; padding: 12px; background: #c93b76; color: #fff; font-size: 1rem; }
+    .msg { display: none; margin-top: 12px; padding: 12px; border-radius: 11px; background: #edf9f1; color: #1b6b3a; border: 1px solid #bce6cb; font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <div class="recycle-page">
-    <section class="hero-card">
+  <div class="page">
+    <section class="card hero">
       <h1>من عبوة فارغة إلى إشراقة جديدة</h1>
       <p>نمنح عبواتك الفارغة حياة ثانية بعناية ومسؤولية، رجعي عبوات منتجاتك لتكسبين نقاط ومكافآت خصم لطلبك القادم وتشاركي في تقليل الأثر البيئي.</p>
-      <div class="cleaning-note">
-        <strong>تنبيه تنظيف العبوة:</strong> يُرجى شطف وتنظيف العبوة من الداخل وتجفيفها جيداً وإزالة أي بقايا أو ملصقات عالقة قبل تسليمها لإعادة التدوير.
-      </div>
+      <div class="note"><strong>تنظيف العبوة:</strong> شطفي العبوة من الداخل، وجففيها جيداً، وأزيلي أي بقايا أو ملصقات قبل التسليم.</div>
     </section>
 
-    <section class="rewards-rect">
+    <section class="card">
       <h2>حاسبة ومستويات المكافآت</h2>
-
-      <div class="progress-wrapper">
-        <div class="progress-header">
-          <span id="progressGoalText">باقي لك 14 عبوة للوصول إلى خصم 15 ر.س!</span>
-          <span id="progressPercentText">1 / 15 عبوة</span>
+      <div class="bar-wrap">
+        <div class="bar-top">
+          <span id="goalText">باقي لك 14 عبوة للوصول إلى خصم 15 ر.س</span>
+          <span id="countText">1 / 15</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+        <div class="track"><div class="fill" id="barFill"></div></div>
       </div>
 
-      <div class="tiers-row">
-        <div class="tier-box" id="tier15">
-          <span>إعادة تدوير 15 عبوة</span>
-          <span class="badge">90 نقطة • خصم 15 ر.س</span>
-        </div>
-        <div class="tier-box" id="tier20">
-          <span>إعادة تدوير 20 عبوة</span>
-          <span class="badge">120 نقطة • خصم 20 ر.س</span>
-        </div>
-        <div class="tier-box" id="tier25">
-          <span>إعادة تدوير 25 عبوة</span>
-          <span class="badge">150 نقطة • خصم 25 ر.س</span>
-        </div>
+      <div class="grid-3">
+        <div class="box" id="t15"><span>15 عبوة</span><span class="badge">90 نقطة • خصم 15 ر.س</span></div>
+        <div class="box" id="t20"><span>20 عبوة</span><span class="badge">120 نقطة • خصم 20 ر.س</span></div>
+        <div class="box" id="t25"><span>25 عبوة</span><span class="badge">150 نقطة • خصم 25 ر.س</span></div>
       </div>
 
-      <div class="details-grid">
-        <div class="sub-panel">
+      <div class="grid-2">
+        <div class="panel">
           <h3>فئات العبوات وحالة القبول</h3>
-          <div class="category-item">
-            <span>عبوات فاونديشن زجاجية</span>
-            <span class="status-pill">مقبولة (نظيفة وسليمة)</span>
-          </div>
-          <div class="category-item">
-            <span>عبوات كونسيلر وأحمر شفاه</span>
-            <span class="status-pill">مقبولة (نظيفة وسليمة)</span>
-          </div>
-          <div class="category-item">
-            <span>عبوات بودرة ومرطبات</span>
-            <span class="status-pill">مقبولة (نظيفة وسليمة)</span>
-          </div>
+          <div class="row-line"><span>عبوات فاونديشن زجاجية</span><span class="ok">مقبولة (نظيفة وسليمة)</span></div>
+          <div class="row-line"><span>عبوات كونسيلر وأحمر شفاه</span><span class="ok">مقبولة (نظيفة وسليمة)</span></div>
+          <div class="row-line"><span>عبوات بودرة ومرطبات</span><span class="ok">مقبولة (نظيفة وسليمة)</span></div>
         </div>
-
-        <div class="sub-panel">
+        <div class="panel">
           <h3>قيمة المكافآت</h3>
-          <div class="category-item">
-            <span>لكل عبوة مقبولة</span>
-            <span class="badge">6 نقاط</span>
-          </div>
-          <div class="category-item">
-            <span>قيمة الخصم التقديري</span>
-            <span class="badge">3 ر.س لكل عبوة</span>
-          </div>
-          <div class="category-item">
-            <span>حالة الطلب</span>
-            <span class="status-pill">تُحتسب فور التأكيد</span>
-          </div>
+          <div class="row-line"><span>لكل عبوة</span><span class="badge">6 نقاط</span></div>
+          <div class="row-line"><span>الخصم التقديري</span><span class="badge">3 ر.س / عبوة</span></div>
+          <div class="row-line"><span>حالة الطلب</span><span class="ok">تُحتسب فور التأكيد</span></div>
         </div>
       </div>
     </section>
 
-    <!-- تحدي فرز العبوات الواقعي -->
-    <section class="game-card">
-      <div class="game-top">
+    <section class="card">
+      <div class="game-head">
         <h2>تحدي فرز العبوات</h2>
-        <div class="game-meta">
-          <span class="question-counter" id="questionCounter">السؤال 1 من 4</span>
-          <span class="game-score-pill" id="gameBonusBadge">نقاط التحدي: 0 نقطة</span>
+        <div>
+          <span class="badge" id="qCounter">سؤال 1 من 4</span>
+          <span class="badge" id="bonusBadge">نقاط التحدي: 0</span>
         </div>
       </div>
 
-      <div class="game-arena" id="gameArena">
-        <div class="product-photo-frame">
-          <img id="gamePhoto" src="" alt="صورة العبوة" />
+      <div class="arena" id="arena">
+        <img class="photo" id="qImg" src="" alt="صورة العبوة" />
+        <div id="qTitle" style="font-weight:700; font-size:1.05rem;"></div>
+        <div id="qDesc" style="color:#6b525c; font-size:0.9rem;"></div>
+        <div class="actions">
+          <button type="button" class="btn-green" id="readyBtn">جاهزة للتدوير</button>
+          <button type="button" class="btn-pink" id="cleanBtn">تحتاج تنظيف أولاً</button>
         </div>
-        <div class="item-title" id="gameTitle"></div>
-        <div class="item-desc" id="gameDesc"></div>
-
-        <div class="game-actions" id="gameChoices">
-          <button type="button" class="game-btn btn-ready" id="btnReady">جاهزة للتدوير ✓</button>
-          <button type="button" class="game-btn btn-clean" id="btnNeedsClean">تحتاج تنظيف أولاً 🧼</button>
-        </div>
-
-        <!-- تظهر الإجابة فقط بعد الضغط على أحد الخيارين -->
-        <div class="answer-reveal-box" id="answerRevealBox">
-          <div class="answer-status-title" id="answerStatusTitle"></div>
-          <p class="answer-explanation" id="answerExplanation"></p>
-          <button type="button" class="game-btn btn-next" id="btnNextQuestion">السؤال التالي ←</button>
+        <div class="feedback" id="feedback">
+          <div id="fbTitle" style="font-weight:700;"></div>
+          <div id="fbText" style="margin-top:4px;"></div>
+          <button type="button" class="btn-dark" id="nextBtn" style="margin-top:10px;">التالي</button>
         </div>
       </div>
 
-      <!-- نتيجة التحدي وشارة الإنجاز في النهاية -->
-      <div class="summary-finish-box" id="summaryFinishBox">
-        <div class="achievement-badge" id="achievementBadge">🏅 بطلة التدوير الذكية</div>
-        <div class="finish-score-text" id="finishScoreText"></div>
-        <div class="finish-sub-text" id="finishSubText"></div>
-        <button type="button" class="game-btn btn-clean" id="btnRestartGame">إعادة التحدي</button>
+      <div class="finish" id="finishBox">
+        <div class="badge" id="medalBadge" style="font-size:1rem; padding:6px 14px;"></div>
+        <div id="finishScore" style="font-weight:700; margin:10px 0 6px;"></div>
+        <button type="button" class="btn-pink" id="restartBtn">إعادة التحدي</button>
       </div>
     </section>
 
-    <!-- نموذج الطلب -->
-    <section class="form-card">
+    <section class="card">
       <h2>نموذج طلب إرجاع عبوات</h2>
-
-      <form id="recycleForm">
-        <div class="form-group">
-          <label for="customerName">الاسم</label>
-          <input type="text" id="customerName" placeholder="اكتبي اسمك" required />
+      <form id="form">
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input type="text" id="name" placeholder="اكتبي اسمك" required />
         </div>
 
-        <div class="type-count-row">
+        <div class="type-qty">
           <div>
-            <label for="containerType">نوع العبوة</label>
-            <select id="containerType">
-              <option value="عبوات فاونديشن زجاجية">عبوات فاونديشن زجاجية</option>
-              <option value="عبوات كونسيلر وأحمر شفاه">عبوات كونسيلر وأحمر شفاه</option>
-              <option value="عبوات بودرة ومرطبات">عبوات بودرة ومرطبات</option>
+            <label for="type">نوع العبوة</label>
+            <select id="type">
+              <option>عبوات فاونديشن زجاجية</option>
+              <option>عبوات كونسيلر وأحمر شفاه</option>
+              <option>عبوات بودرة ومرطبات</option>
             </select>
           </div>
-
           <div>
             <label>العدد</label>
-            <div class="stepper">
-              <button type="button" class="stepper-btn" id="decreaseBtn" aria-label="نقصان العدد">-</button>
-              <span class="stepper-value" id="countValue">1</span>
-              <button type="button" class="stepper-btn" id="increaseBtn" aria-label="زيادة العدد">+</button>
+            <div class="qty-box">
+              <button type="button" class="qty-btn" id="minusBtn">-</button>
+              <span id="qtyVal" style="font-weight:700;">1</span>
+              <button type="button" class="qty-btn" id="plusBtn">+</button>
             </div>
           </div>
         </div>
 
         <div class="points-box">
-          <div class="points-row">
-            <span>نقاط العبوات:</span>
-            <strong id="basePointsOutput">6 نقاط</strong>
-          </div>
-          <div class="points-row">
-            <span>نقاط تحدي الفرز:</span>
-            <strong id="bonusPointsOutput">0 نقطة</strong>
-          </div>
-          <div class="points-row">
-            <span>إجمالي النقاط المتوقعة:</span>
-            <strong id="pointsOutput">6 نقاط</strong>
-          </div>
-          <div class="points-row">
-            <span>الخصم التقديري:</span>
-            <strong id="discountOutput">3 ر.س</strong>
-          </div>
+          <div class="row-line"><span>نقاط العبوات:</span><strong id="basePts">6 نقاط</strong></div>
+          <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="bonusPts">0 نقطة</strong></div>
+          <div class="row-line"><span>إجمالي النقاط:</span><strong id="totalPts">6 نقاط</strong></div>
+          <div class="row-line"><span>الخصم التقديري:</span><strong id="discVal">3 ر.س</strong></div>
         </div>
 
-        <div class="form-group">
+        <div class="field">
           <label>طريقة التسليم</label>
-          <div class="radio-group">
-            <label class="radio-option">
-              <input type="radio" name="deliveryMethod" value="تسليم مباشر" checked />
-              <span>تسليم مباشر</span>
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="deliveryMethod" value="جدولة استلام" />
-              <span>جدولة استلام</span>
-            </label>
+          <div class="radio-row">
+            <label><input type="radio" name="delivery" value="تسليم مباشر" checked /> تسليم مباشر</label>
+            <label><input type="radio" name="delivery" value="جدولة استلام" /> جدولة استلام</label>
           </div>
         </div>
 
         <button type="submit" class="submit-btn">إرسال وتأكيد الطلب</button>
-        <div class="status-msg" id="statusMsg"></div>
+        <div class="msg" id="msg"></div>
       </form>
     </section>
   </div>
 
   <script>
-    const decreaseBtn = document.getElementById('decreaseBtn');
-    const increaseBtn = document.getElementById('increaseBtn');
-    const countValue = document.getElementById('countValue');
-    const basePointsOutput = document.getElementById('basePointsOutput');
-    const bonusPointsOutput = document.getElementById('bonusPointsOutput');
-    const pointsOutput = document.getElementById('pointsOutput');
-    const discountOutput = document.getElementById('discountOutput');
-    const recycleForm = document.getElementById('recycleForm');
-    const statusMsg = document.getElementById('statusMsg');
-
-    // شريط التقدم
-    const progressGoalText = document.getElementById('progressGoalText');
-    const progressPercentText = document.getElementById('progressPercentText');
-    const progressFill = document.getElementById('progressFill');
-    const tier15 = document.getElementById('tier15');
-    const tier20 = document.getElementById('tier20');
-    const tier25 = document.getElementById('tier25');
-
-    // تحدي الفرز
-    const questionCounter = document.getElementById('questionCounter');
-    const gameBonusBadge = document.getElementById('gameBonusBadge');
-    const gameArena = document.getElementById('gameArena');
-    const gamePhoto = document.getElementById('gamePhoto');
-    const gameTitle = document.getElementById('gameTitle');
-    const gameDesc = document.getElementById('gameDesc');
-    const gameChoices = document.getElementById('gameChoices');
-    const btnReady = document.getElementById('btnReady');
-    const btnNeedsClean = document.getElementById('btnNeedsClean');
-    const answerRevealBox = document.getElementById('answerRevealBox');
-    const answerStatusTitle = document.getElementById('answerStatusTitle');
-    const answerExplanation = document.getElementById('answerExplanation');
-    const btnNextQuestion = document.getElementById('btnNextQuestion');
-    const summaryFinishBox = document.getElementById('summaryFinishBox');
-    const achievementBadge = document.getElementById('achievementBadge');
-    const finishScoreText = document.getElementById('finishScoreText');
-    const finishSubText = document.getElementById('finishSubText');
-    const btnRestartGame = document.getElementById('btnRestartGame');
-
-    let count = 1;
-    let bonusPoints = 0;
-    let correctAnswersCount = 0;
-    let currentIndex = 0;
-    let answeredCurrent = false;
-
-    // صورة SVG واقعية مدمجة كبديل تلقائي في حال لم يُحمّل ملف صورة خارجي
-    function makeRealisticPhotoDataUrl(labelAr, subtitleAr, bgStart, bgEnd, accent) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="0 0 340 340">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${bgStart}"/>
-              <stop offset="100%" stop-color="${bgEnd}"/>
-            </linearGradient>
-            <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-              <stop offset="55%" stop-color="${accent}" stop-opacity="0.35"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.7"/>
-            </linearGradient>
-          </defs>
-          <rect width="340" height="340" rx="28" fill="url(#bg)"/>
-          <ellipse cx="170" cy="272" rx="82" ry="15" fill="#9e2a5b" fill-opacity="0.14"/>
-          <rect x="148" y="68" width="44" height="26" rx="7" fill="${accent}" fill-opacity="0.85"/>
-          <rect x="156" y="54" width="28" height="16" rx="5" fill="#5a3342"/>
-          <rect x="116" y="94" width="108" height="162" rx="22" fill="url(#bottle)" stroke="#d99bb5" stroke-width="2.5"/>
-          <rect x="128" y="138" width="84" height="68" rx="12" fill="#ffffff" fill-opacity="0.82"/>
-          <text x="170" y="168" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="700" fill="#6d2443">${labelAr}</text>
-          <text x="170" y="191" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="12" fill="#7c5666">${subtitleAr}</text>
-          <text x="170" y="314" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="13" font-weight="600" fill="#8c2350">GLOWTHE • فرز العبوات</text>
-        </svg>
-      `;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
-    }
-
     const questions = [
-      {
-        title: 'عبوة فاونديشن زجاجية نظيفة وجافة',
-        desc: 'تم تفريغها بالكامل وشطفها بالماء وتجفيفها جيداً من الداخل.',
-        photoUrl: 'foundation-clean.jpg',
-        fallbackPhoto: makeRealisticPhotoDataUrl('فاونديشن زجاج', 'نظيفة وجافة تماماً', '#ffe9f2', '#fff9fb', '#d66b98'),
-        isReady: true,
-        pointsPerQuestion: 5,
-        explanation: 'إجابة صحيحة! العبوات الزجاجية النظيفة والجافة من الداخل جاهزة لإعادة التدوير مباشرة.'
-      },
-      {
-        title: 'عبوة كونسيلر تحتوي على بقايا منتج',
-        desc: 'ما زالت آثار المنتج عالقة داخل العبوة ولم تُنظف بعد.',
-        photoUrl: 'concealer-dirty.jpg',
-        fallbackPhoto: makeRealisticPhotoDataUrl('كونسيلر', 'بقايا منتج عالقة', '#fff0e8', '#fffaf7', '#e07a5f'),
-        isReady: false,
-        pointsPerQuestion: 5,
-        explanation: 'إجابة صحيحة! يجب تفريغ وشطف العبوة وتجفيفها قبل تسليمها حتى لا تؤثر على فرز المواد.'
-      },
-      {
-        title: 'علبة بودرة مضغوطة فارغة ومرتبة',
-        desc: 'خالية من أي بقايا أو ملصقات إضافية ومهيأة لإعادة التدوير.',
-        photoUrl: 'powder-clean.jpg',
-        fallbackPhoto: makeRealisticPhotoDataUrl('بودرة مضغوطة', 'فارغة ومهيأة للتدوير', '#f9ecff', '#fdf9ff', '#b565a7'),
-        isReady: true,
-        pointsPerQuestion: 5,
-        explanation: 'إجابة صحيحة! علب البودرة الفارغة والنظيفة مطابقة لمعايير القبول لإعادة التدوير.'
-      },
-      {
-        title: 'برطمان مرطب مبلل من الداخل',
-        desc: 'تم غسله للتو لكنه ما زال رطباً ويحتاج إلى تجفيف.',
-        photoUrl: 'jar-wet.jpg',
-        fallbackPhoto: makeRealisticPhotoDataUrl('برطمان مرطب', 'رطب ويحتاج تجفيف', '#eaf7ff', '#f7fcff', '#5fa8d3'),
-        isReady: false,
-        pointsPerQuestion: 5,
-        explanation: 'إجابة صحيحة! يُفضّل تجفيف العبوة جيداً بعد الشطف لضمان سلامة عملية الفرز والتدوير.'
-      }
+      { title: 'زجاجة فاونديشن نظيفة وجافة', desc: 'مفرغة ومشطوفة ومجففة بالكامل.', img: 'foundation-clean.jpg', ready: true, why: 'صحيح، العبوة النظيفة والجافة جاهزة للتدوير.' },
+      { title: 'عبوة كونسيلر فيها بقايا', desc: 'تحتوي على بقايا منتج لم تُنظف.', img: 'concealer-dirty.jpg', ready: false, why: 'صحيح، يجب تنظيف بقايا المنتج قبل الإرجاع.' },
+      { title: 'علبة بودرة فارغة ومرتبة', desc: 'فارغة وخالية من البقايا والملصقات.', img: 'powder-clean.jpg', ready: true, why: 'صحيح، علبة البودرة الفارغة والنظيفة مقبولة.' },
+      { title: 'برطمان مرطب مبلل', desc: 'تم غسله لكنه ما زال مبللاً من الداخل.', img: 'jar-wet.jpg', ready: false, why: 'صحيح، يُفضل تجفيف العبوة جيداً بعد الشطف.' }
     ];
 
-    function loadQuestion() {
-      answeredCurrent = false;
-      const q = questions[currentIndex];
+    let qty = 1, bonus = 0, rightCount = 0, idx = 0, answered = false;
 
-      questionCounter.textContent = `السؤال ${currentIndex + 1} من ${questions.length}`;
-      gameTitle.textContent = q.title;
-      gameDesc.textContent = q.desc;
+    const qtyVal = document.getElementById('qtyVal');
+    const barFill = document.getElementById('barFill');
+    const goalText = document.getElementById('goalText');
+    const countText = document.getElementById('countText');
+    const feedback = document.getElementById('feedback');
 
-      answerRevealBox.className = 'answer-reveal-box';
-      answerRevealBox.style.display = 'none';
-      btnNextQuestion.textContent =
-        currentIndex === questions.length - 1 ? 'عرض النتيجة النهائية وشارة الإنجاز ←' : 'السؤال التالي ←';
+    function updateUI() {
+      qtyVal.textContent = qty;
+      const base = qty * 6;
+      document.getElementById('basePts').textContent = `${base} نقاط`;
+      document.getElementById('bonusPts').textContent = `${bonus} نقطة`;
+      document.getElementById('totalPts').textContent = `${base + bonus} نقاط`;
+      document.getElementById('discVal').textContent = `${qty * 3} ر.س`;
+      document.getElementById('bonusBadge').textContent = `نقاط التحدي: ${bonus}`;
 
-      gamePhoto.onerror = function () {
-        this.onerror = null;
-        this.src = q.fallbackPhoto;
-      };
-      gamePhoto.src = q.photoUrl;
+      document.getElementById('t15').classList.toggle('active', qty >= 15);
+      document.getElementById('t20').classList.toggle('active', qty >= 20);
+      document.getElementById('t25').classList.toggle('active', qty >= 25);
+
+      const target = qty < 15 ? 15 : qty < 20 ? 20 : 25;
+      const pct = Math.min(100, (qty / target) * 100);
+      barFill.style.width = `${pct}%`;
+      barFill.classList.toggle('done', qty >= 15);
+      countText.textContent = `${qty} / ${target}`;
+      goalText.textContent = qty >= 25
+        ? 'وصلتِ لأعلى مستوى مكافأة (خصم 25 ر.س)'
+        : `باقي لك ${Math.max(0, target - qty)} عبوة للوصول إلى ${target} عبوات`;
     }
 
-    function submitAnswer(userChoseReady) {
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-
-      const q = questions[currentIndex];
-      const isCorrect = userChoseReady === q.isReady;
-
-      answerRevealBox.style.display = 'block';
-      if (isCorrect) {
-        correctAnswersCount += 1;
-        bonusPoints += q.pointsPerQuestion;
-        answerRevealBox.className = 'answer-reveal-box correct';
-        answerStatusTitle.textContent = `إجابة صحيحة! (+${q.pointsPerQuestion} نقاط)`;
-      } else {
-        answerRevealBox.className = 'answer-reveal-box wrong';
-        answerStatusTitle.textContent = 'الاختيار يحتاج مراجعة (0 نقطة لهذا السؤال)';
-      }
-
-      answerExplanation.textContent = q.explanation;
-      gameBonusBadge.textContent = `نقاط التحدي: ${bonusPoints} نقطة`;
-      updateSummary();
+    function showQuestion() {
+      answered = false;
+      const q = questions[idx];
+      document.getElementById('qCounter').textContent = `سؤال ${idx + 1} من ${questions.length}`;
+      document.getElementById('qImg').src = q.img;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qDesc').textContent = q.desc;
+      feedback.className = 'feedback';
+      feedback.style.display = 'none';
+      document.getElementById('nextBtn').textContent = idx === questions.length - 1 ? 'النتيجة والشارة' : 'التالي';
     }
 
-    function showFinalAchievement() {
-      gameArena.style.display = 'none';
-      summaryFinishBox.style.display = 'block';
-
-      let badgeText = '🌱 بداية واعدة في التدوير';
-      let subText = 'جرّبي التحدي مرة أخرى لرفع إجاباتك الصحيحة وجمع نقاط أكثر لطلبك.';
-
-      if (correctAnswersCount === questions.length) {
-        badgeText = '👑 خبيرة التدوير الذهبية';
-        subText = 'أبدعتِ! أجبتِ على جميع الأسئلة بشكل صحيح وتمت إضافة كامل نقاط التحدي إلى رصيدك المتوقع.';
-      } else if (correctAnswersCount >= 2) {
-        badgeText = '🌸 بطلة التدوير الذكية';
-        subText = 'أداء رائع! جمعتِ نقاطاً إضافية مميزة ستُحتسب ضمن نقاط طلبك القادم.';
-      }
-
-      achievementBadge.textContent = badgeText;
-      finishScoreText.textContent = `أجبتِ بشكل صحيح على ${correctAnswersCount} من ${questions.length} — مجموع نقاط التحدي: ${bonusPoints} نقطة`;
-      finishSubText.textContent = subText;
+    function answer(choice) {
+      if (answered) return;
+      answered = true;
+      const q = questions[idx];
+      const ok = choice === q.ready;
+      if (ok) { rightCount++; bonus += 5; }
+      feedback.style.display = 'block';
+      feedback.className = `feedback ${ok ? 'right' : 'wrong'}`;
+      document.getElementById('fbTitle').textContent = ok ? 'إجابة صحيحة (+5 نقاط)' : 'تحتاج مراجعة (0 نقطة)';
+      document.getElementById('fbText').textContent = q.why;
+      updateUI();
     }
 
-    btnReady.addEventListener('click', () => submitAnswer(true));
-    btnNeedsClean.addEventListener('click', () => submitAnswer(false));
+    document.getElementById('minusBtn').onclick = () => { if (qty > 1) { qty--; updateUI(); } };
+    document.getElementById('plusBtn').onclick = () => { qty++; updateUI(); };
+    document.getElementById('readyBtn').onclick = () => answer(true);
+    document.getElementById('cleanBtn').onclick = () => answer(false);
 
-    btnNextQuestion.addEventListener('click', () => {
-      if (currentIndex < questions.length - 1) {
-        currentIndex += 1;
-        loadQuestion();
-      } else {
-        showFinalAchievement();
+    document.getElementById('nextBtn').onclick = () => {
+      if (idx < questions.length - 1) { idx++; showQuestion(); }
+      else {
+        document.getElementById('arena').style.display = 'none';
+        document.getElementById('finishBox').style.display = 'block';
+        document.getElementById('medalBadge').textContent = rightCount === questions.length ? '👑 خبيرة التدوير' : '🌸 بطلة التدوير';
+        document.getElementById('finishScore').textContent = `أجبتِ صح على ${rightCount} من ${questions.length} — نقاط التحدي: ${bonus} نقطة`;
       }
-    });
+    };
 
-    btnRestartGame.addEventListener('click', () => {
-      currentIndex = 0;
-      answeredCurrent = false;
-      summaryFinishBox.style.display = 'none';
-      gameArena.style.display = 'block';
-      loadQuestion();
-    });
+    document.getElementById('restartBtn').onclick = () => {
+      idx = 0;
+      document.getElementById('finishBox').style.display = 'none';
+      document.getElementById('arena').style.display = 'block';
+      showQuestion();
+    };
 
-    function updateProgressBar() {
-      tier15.classList.toggle('active-tier', count >= 15);
-      tier20.classList.toggle('active-tier', count >= 20);
-      tier25.classList.toggle('active-tier', count >= 25);
-
-      if (count < 15) {
-        const remaining = 15 - count;
-        const pct = Math.min(100, (count / 15) * 100);
-        progressFill.style.width = `${pct}%`;
-        progressFill.classList.remove('unlocked');
-        progressGoalText.textContent = `باقي لك ${remaining} عبوة للوصول إلى خصم 15 ر.س!`;
-        progressPercentText.textContent = `${count} / 15 عبوة`;
-      } else if (count < 20) {
-        const remaining = 20 - count;
-        const pct = Math.min(100, (count / 20) * 100);
-        progressFill.style.width = `${pct}%`;
-        progressFill.classList.add('unlocked');
-        progressGoalText.textContent = `مبروك فتحتِ خصم 15 ر.س! باقي ${remaining} عبوة لخصم 20 ر.س`;
-        progressPercentText.textContent = `${count} / 20 عبوة`;
-      } else if (count < 25) {
-        const remaining = 25 - count;
-        const pct = Math.min(100, (count / 25) * 100);
-        progressFill.style.width = `${pct}%`;
-        progressFill.classList.add('unlocked');
-        progressGoalText.textContent = `مبروك فتحتِ خصم 20 ر.س! باقي ${remaining} عبوة لأعلى خصم (25 ر.س)`;
-        progressPercentText.textContent = `${count} / 25 عبوة`;
-      } else {
-        progressFill.style.width = '100%';
-        progressFill.classList.add('unlocked');
-        progressGoalText.textContent = 'رائع! وصلتِ لأعلى مستوى مكافأة (خصم 25 ر.س) 🌟';
-        progressPercentText.textContent = `${count} / 25+ عبوة`;
-      }
-    }
-
-    function updateSummary() {
-      countValue.textContent = count;
-      const basePoints = count * 6;
-      const totalPoints = basePoints + bonusPoints;
-      const discount = count * 3;
-
-      basePointsOutput.textContent = `${basePoints} نقاط`;
-      bonusPointsOutput.textContent = `${bonusPoints} نقطة`;
-      pointsOutput.textContent = `${totalPoints} نقاط`;
-      discountOutput.textContent = `${discount} ر.س`;
-
-      updateProgressBar();
-    }
-
-    decreaseBtn.addEventListener('click', () => {
-      if (count > 1) {
-        count -= 1;
-        updateSummary();
-      }
-    });
-
-    increaseBtn.addEventListener('click', () => {
-      count += 1;
-      updateSummary();
-    });
-
-    recycleForm.addEventListener('submit', (e) => {
+    document.getElementById('form').onsubmit = (e) => {
       e.preventDefault();
-      const name = document.getElementById('customerName').value.trim();
-      const type = document.getElementById('containerType').value;
-      const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
-      const totalPoints = count * 6 + bonusPoints;
-      const discount = count * 3;
+      const name = document.getElementById('name').value.trim();
+      const type = document.getElementById('type').value;
+      const delivery = document.querySelector('input[name="delivery"]:checked').value;
+      const msg = document.getElementById('msg');
+      msg.style.display = 'block';
+      msg.textContent = `تم تأكيد طلب إرجاع (${qty}) عبوة من (${type}) باسم ${name} عبر (${delivery}) — النقاط: ${qty * 6 + bonus} والخصم: ${qty * 3} ر.س.`;
+    };
 
-      statusMsg.style.display = 'block';
-      statusMsg.textContent = `تم إرسال وتأكيد طلب إرجاع (${count}) عبوة من نوع (${type}) باسم ${name} عبر (${method}) — إجمالي النقاط: ${totalPoints} نقاط (تشمل ${bonusPoints} نقطة من تحدي الفرز) والخصم التقديري: ${discount} ر.س.`;
-    });
-
-    loadQuestion();
-    updateSummary();
+    showQuestion();
+    updateUI();
   </script>
 </body>
 </html>
