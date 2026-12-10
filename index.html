@@ -31,7 +31,6 @@
       margin-top: 10px;
     }
 
-    /* شريط التقدم والمستويات */
     .bar-wrap { background: #fff6fa; border: 1px solid #f3d2e1; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
     .bar-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: #8c2350; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
     .track { height: 12px; background: #f8dfe9; border-radius: 999px; overflow: hidden; }
@@ -52,7 +51,6 @@
     .badge { background: #ffe3ef; color: #9e2a5b; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
     .ok { background: #eefaf2; color: #1f6d3f; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
 
-    /* تحدي الفرز */
     .game-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .arena { text-align: center; border: 1px dashed #e5b7cc; border-radius: 14px; padding: 16px; background: #fffbfd; }
     .photo { width: 150px; height: 150px; object-fit: cover; border-radius: 14px; border: 2px solid #f5d6e4; background: #ffeef5; margin: 0 auto 10px; display: block; }
@@ -68,7 +66,6 @@
     .feedback.wrong { display: block; background: #fff0f5; color: #96224c; border: 1px solid #f3c2d4; }
     .finish { display: none; text-align: center; padding: 18px; border: 1px solid #ecc6d7; border-radius: 14px; background: #fffbfd; }
 
-    /* النموذج */
     .field { margin-bottom: 14px; }
     label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
     input[type="text"], select { width: 100%; height: 44px; padding: 8px 12px; border: 1px solid #e3c2d0; border-radius: 11px; font-size: 0.92rem; }
@@ -90,24 +87,24 @@
   <div class="page">
     <section class="card hero">
       <h1>من عبوة فارغة إلى إشراقة جديدة</h1>
-      <p>نمنح عبواتك الفارغة حياة ثانية بعناية ومسؤولية، رجعي عبوات منتجاتك لتكسبين نقاط ومكافآت خصم لطلبك القادم وتشاركي في تقليل الأثر البيئي.</p>
+      <p>نمنح عبواتك الفارغة حياة ثانية بعناية ومسؤولية، رجعي عبوات منتجاتك لتكسبين نقاط وهدايا تيستر لطلبك القادم وتشاركي في تقليل الأثر البيئي.</p>
       <div class="note"><strong>تنظيف العبوة:</strong> شطفي العبوة من الداخل، وجففيها جيداً، وأزيلي أي بقايا أو ملصقات قبل التسليم.</div>
     </section>
 
     <section class="card">
-      <h2>حاسبة ومستويات المكافآت</h2>
+      <h2>حاسبة ومستويات المكافآت والهدايا</h2>
       <div class="bar-wrap">
         <div class="bar-top">
-          <span id="goalText">باقي لك 14 عبوة للوصول إلى خصم 15 ر.س</span>
-          <span id="countText">1 / 15</span>
+          <span id="goalText">باقي لك 4 عبوات لربح تيستر مجاني ✨</span>
+          <span id="countText">1 / 5</span>
         </div>
         <div class="track"><div class="fill" id="barFill"></div></div>
       </div>
 
       <div class="grid-3">
-        <div class="box" id="t15"><span>15 عبوة</span><span class="badge">90 نقطة • خصم 15 ر.س</span></div>
-        <div class="box" id="t20"><span>20 عبوة</span><span class="badge">120 نقطة • خصم 20 ر.س</span></div>
-        <div class="box" id="t25"><span>25 عبوة</span><span class="badge">150 نقطة • خصم 25 ر.س</span></div>
+        <div class="box" id="t5"><span>5 عبوات</span><span class="badge">تيستر عناية مجاني ✨</span></div>
+        <div class="box" id="t10"><span>10 عبوات</span><span class="badge">ميني منتج + تيستر 🎁</span></div>
+        <div class="box" id="t15"><span>15 عبوة</span><span class="badge">بكج تيستر مميز + نقاط 🌟</span></div>
       </div>
 
       <div class="grid-2">
@@ -120,7 +117,7 @@
         <div class="panel">
           <h3>قيمة المكافآت</h3>
           <div class="row-line"><span>لكل عبوة</span><span class="badge">6 نقاط</span></div>
-          <div class="row-line"><span>الخصم التقديري</span><span class="badge">3 ر.س / عبوة</span></div>
+          <div class="row-line"><span>نظام الهدايا</span><span class="badge">تيستر / ميني منتج</span></div>
           <div class="row-line"><span>حالة الطلب</span><span class="ok">تُحتسب فور التأكيد</span></div>
         </div>
       </div>
@@ -188,7 +185,7 @@
           <div class="row-line"><span>نقاط العبوات:</span><strong id="basePts">6 نقاط</strong></div>
           <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="bonusPts">0 نقطة</strong></div>
           <div class="row-line"><span>إجمالي النقاط:</span><strong id="totalPts">6 نقاط</strong></div>
-          <div class="row-line"><span>الخصم التقديري:</span><strong id="discVal">3 ر.س</strong></div>
+          <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="giftVal">باقي لك 4 عبوات لتيستر مجاني</strong></div>
         </div>
 
         <div class="field">
@@ -221,27 +218,34 @@
     const countText = document.getElementById('countText');
     const feedback = document.getElementById('feedback');
 
+    function getGift(n) {
+      if (n >= 15) return 'بكج تيستر مميز + ميني منتج هدية 🌟';
+      if (n >= 10) return 'هدية ميني منتج + تيستر عناية 🎁';
+      if (n >= 5) return 'تيستر منتج عناية مجاني ✨';
+      return `باقي لك ${5 - n} عبوات لتيستر مجاني`;
+    }
+
     function updateUI() {
       qtyVal.textContent = qty;
       const base = qty * 6;
       document.getElementById('basePts').textContent = `${base} نقاط`;
       document.getElementById('bonusPts').textContent = `${bonus} نقطة`;
       document.getElementById('totalPts').textContent = `${base + bonus} نقاط`;
-      document.getElementById('discVal').textContent = `${qty * 3} ر.س`;
+      document.getElementById('giftVal').textContent = getGift(qty);
       document.getElementById('bonusBadge').textContent = `نقاط التحدي: ${bonus}`;
 
+      document.getElementById('t5').classList.toggle('active', qty >= 5);
+      document.getElementById('t10').classList.toggle('active', qty >= 10);
       document.getElementById('t15').classList.toggle('active', qty >= 15);
-      document.getElementById('t20').classList.toggle('active', qty >= 20);
-      document.getElementById('t25').classList.toggle('active', qty >= 25);
 
-      const target = qty < 15 ? 15 : qty < 20 ? 20 : 25;
+      const target = qty < 5 ? 5 : qty < 10 ? 10 : 15;
       const pct = Math.min(100, (qty / target) * 100);
       barFill.style.width = `${pct}%`;
-      barFill.classList.toggle('done', qty >= 15);
+      barFill.classList.toggle('done', qty >= 5);
       countText.textContent = `${qty} / ${target}`;
-      goalText.textContent = qty >= 25
-        ? 'وصلتِ لأعلى مستوى مكافأة (خصم 25 ر.س)'
-        : `باقي لك ${Math.max(0, target - qty)} عبوة للوصول إلى ${target} عبوات`;
+      goalText.textContent = qty >= 15
+        ? 'وصلتِ لأعلى مستوى هدايا تيستر 🌟'
+        : `باقي لك ${Math.max(0, target - qty)} عبوة للوصول إلى مستوى ${target} عبوات`;
     }
 
     function showQuestion() {
@@ -298,7 +302,7 @@
       const delivery = document.querySelector('input[name="delivery"]:checked').value;
       const msg = document.getElementById('msg');
       msg.style.display = 'block';
-      msg.textContent = `تم تأكيد طلب إرجاع (${qty}) عبوة من (${type}) باسم ${name} عبر (${delivery}) — النقاط: ${qty * 6 + bonus} والخصم: ${qty * 3} ر.س.`;
+      msg.textContent = `تم تأكيد طلب إرجاع (${qty}) عبوة من (${type}) باسم ${name} عبر (${delivery}) — النقاط: ${qty * 6 + bonus} والهدية: ${getGift(qty)}.`;
     };
 
     showQuestion();
