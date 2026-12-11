@@ -181,4 +181,167 @@
               <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات لوس باودر" /> <span>عبوات لوس باودر</span></label>
               <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات الايشادو" /> <span>عبوات الايشادو</span></label>
               <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات هايلايتر باودر" /> <span>عبوات هايلايتر باودر</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات بلاشر" /> <span>عبوات بلاشر
+              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات بلاشر" /> <span>عبوات بلاشر</span></label>
+              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات برونزر" /> <span>عبوات برونزر</span></label>
+              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات مسكرا" /> <span>عبوات مسكرا</span></label>
+              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات هايلايتر ستيك" /> <span>عبوات هايلايتر ستيك</span></label>
+              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات قلوس" /> <span>عبوات قلوس</span></label>
+            </div>
+          </div>
+          <div>
+            <label>العدد</label>
+            <div class="qty-box">
+              <button type="button" class="qty-btn" id="minusBtn">-</button>
+              <span id="qtyVal" style="font-weight:700;">1</span>
+              <button type="button" class="qty-btn" id="plusBtn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="points-box">
+          <div class="row-line"><span>نقاط العبوات:</span><strong id="basePts">6 نقاط</strong></div>
+          <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="bonusPts">0 نقطة</strong></div>
+          <div class="row-line"><span>إجمالي النقاط:</span><strong id="totalPts">6 نقاط</strong></div>
+          <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="giftVal">باقي لك 4 عبوات لتيستر مجاني</strong></div>
+        </div>
+
+        <button type="submit" class="submit-btn">تأكيد الطلب</button>
+        <div class="msg" id="msg"></div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        title: 'عبوة فاونديشن',
+        desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.',
+        file: 'فاونديشن فاضي.jpeg',
+        ready: true,
+        why: 'العبوة جاهزة للتدوير لأنها نظيفة ومرتبة.'
+      },
+      {
+        title: 'عبوة بقايا منتج',
+        desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.',
+        file: 'تنت فاضي.jpg',
+        ready: false,
+        why: 'تحتاج تنظيف أولاً لأن فيها آثار منتج واضحة.'
+      },
+      {
+        title: 'كومباكت باودر',
+        desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.',
+        file: 'باودر فاضي.jpg',
+        ready: true,
+        why: 'جاهزة للتدوير لأنها نظيفة وخالية من البقايا.'
+      },
+      {
+        title: 'كونسيلر',
+        desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.',
+        file: 'كونسيلر فاضي.jpg',
+        ready: false,
+        why: 'تحتاج تنظيف أولاً بسبب وجود بقايا واضحة على العبوة والأداة.'
+      }
+    ];
+
+    let qty = 1, bonus = 0, rightCount = 0, idx = 0, answered = false;
+
+    const qtyVal = document.getElementById('qtyVal');
+    const barFill = document.getElementById('barFill');
+    const goalText = document.getElementById('goalText');
+    const countText = document.getElementById('countText');
+    const feedback = document.getElementById('feedback');
+
+    function getGift(n) {
+      if (n >= 15) return 'بكج تيستر مميز + ميني منتج هدية 🌟';
+      if (n >= 10) return 'هدية ميني منتج + تيستر عناية 🎁';
+      if (n >= 5) return 'تيستر منتج عناية مجاني ✨';
+      return `باقي لك ${5 - n} عبوات لتيستر مجاني`;
+    }
+
+    function updateUI() {
+      qtyVal.textContent = qty;
+      const base = qty * 6;
+      document.getElementById('basePts').textContent = `${base} نقاط`;
+      document.getElementById('bonusPts').textContent = `${bonus} نقطة`;
+      document.getElementById('totalPts').textContent = `${base + bonus} نقاط`;
+      document.getElementById('giftVal').textContent = getGift(qty);
+      document.getElementById('bonusBadge').textContent = `نقاط التحدي: ${bonus}`;
+
+      document.getElementById('t5').classList.toggle('active', qty >= 5);
+      document.getElementById('t10').classList.toggle('active', qty >= 10);
+      document.getElementById('t15').classList.toggle('active', qty >= 15);
+
+      const target = qty < 5 ? 5 : qty < 10 ? 10 : 15;
+      const pct = Math.min(100, (qty / target) * 100);
+      barFill.style.width = `${pct}%`;
+      barFill.classList.toggle('done', qty >= 5);
+      countText.textContent = `${qty} / ${target}`;
+      goalText.textContent = qty >= 15
+        ? 'وصلتِ لأعلى مستوى هدايا تيستر 🌟'
+        : `باقي لك ${Math.max(0, target - qty)} عبوة للوصول إلى مستوى ${target} عبوات`;
+    }
+
+    function showQuestion() {
+      answered = false;
+      const q = questions[idx];
+      document.getElementById('qCounter').textContent = `سؤال ${idx + 1} من ${questions.length}`;
+      document.getElementById('qImg').src = encodeURIComponent(q.file);
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qDesc').textContent = q.desc;
+      feedback.className = 'feedback';
+      feedback.style.display = 'none';
+      document.getElementById('nextBtn').textContent = idx === questions.length - 1 ? 'النتيجة والشارة' : 'التالي';
+    }
+
+    function answer(choice) {
+      if (answered) return;
+      answered = true;
+      const q = questions[idx];
+      const ok = choice === q.ready;
+      if (ok) { rightCount++; bonus += 5; }
+      feedback.style.display = 'block';
+      feedback.className = `feedback ${ok ? 'right' : 'wrong'}`;
+      document.getElementById('fbTitle').textContent = ok ? 'إجابة صحيحة (+5 نقاط)' : 'تحتاج مراجعة (0 نقطة)';
+      document.getElementById('fbText').textContent = q.why;
+      updateUI();
+    }
+
+    document.getElementById('minusBtn').onclick = () => { if (qty > 1) { qty--; updateUI(); } };
+    document.getElementById('plusBtn').onclick = () => { qty++; updateUI(); };
+    document.getElementById('readyBtn').onclick = () => answer(true);
+    document.getElementById('cleanBtn').onclick = () => answer(false);
+
+    document.getElementById('nextBtn').onclick = () => {
+      if (idx < questions.length - 1) { idx++; showQuestion(); }
+      else {
+        document.getElementById('arena').style.display = 'none';
+        document.getElementById('finishBox').style.display = 'block';
+        document.getElementById('medalBadge').textContent = rightCount === questions.length ? '👑 خبيرة التدوير' : '🌸 بطلة التدوير';
+        document.getElementById('finishScore').textContent = `أجبتِ صح على ${rightCount} من ${questions.length} — نقاط التحدي: ${bonus} نقطة`;
+      }
+    };
+
+    document.getElementById('restartBtn').onclick = () => {
+      idx = 0;
+      document.getElementById('finishBox').style.display = 'none';
+      document.getElementById('arena').style.display = 'block';
+      showQuestion();
+    };
+
+    document.getElementById('form').onsubmit = (e) => {
+      e.preventDefault();
+      const chosen = Array.from(document.querySelectorAll('.type-opt:checked')).map(el => el.value);
+      const msg = document.getElementById('msg');
+      msg.style.display = 'block';
+      if (!chosen.length) {
+        msg.textContent = 'اختاري نوع عبوة واحد على الأقل.';
+        return;
+      }
+      msg.textContent = `تم تأكيد طلب إرجاع (${qty}) عبوة من (${chosen.join('، ')}) — النقاط: ${qty * 6 + bonus} والهدية: ${getGift(qty)}.`;
+    };
+
+    showQuestion();
+    updateUI();
+  </script>
+</body>
+</html>
