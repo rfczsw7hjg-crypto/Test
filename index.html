@@ -66,9 +66,8 @@
     .feedback.wrong { display: block; background: #fff0f5; color: #96224c; border: 1px solid #f3c2d4; }
     .finish { display: none; text-align: center; padding: 18px; border: 1px solid #ecc6d7; border-radius: 14px; background: #fffbfd; }
 
-    .field { margin-bottom: 14px; }
     label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
-    input[type="text"], select { width: 100%; height: 44px; padding: 8px 12px; border: 1px solid #e3c2d0; border-radius: 11px; font-size: 0.92rem; }
+    select { width: 100%; height: 44px; padding: 8px 12px; border: 1px solid #e3c2d0; border-radius: 11px; font-size: 0.92rem; background: #fff; }
 
     .type-qty { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; align-items: end; margin-bottom: 14px; }
     @media (max-width: 600px) { .type-qty { grid-template-columns: 1fr; } }
@@ -77,8 +76,6 @@
     .qty-btn { width: 32px; height: 32px; padding: 0; background: #c93b76; color: #fff; border-radius: 8px; font-size: 1.1rem; }
 
     .points-box { background: #fff6fa; border: 1px dashed #e6b8cd; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
-    .radio-row { display: flex; gap: 16px; flex-wrap: wrap; }
-    .radio-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; }
     .submit-btn { width: 100%; padding: 12px; background: #c93b76; color: #fff; font-size: 1rem; }
     .msg { display: none; margin-top: 12px; padding: 12px; border-radius: 11px; background: #edf9f1; color: #1b6b3a; border: 1px solid #bce6cb; font-size: 0.9rem; }
   </style>
@@ -155,13 +152,8 @@
     </section>
 
     <section class="card">
-      <h2>نموذج طلب إرجاع عبوات</h2>
+      <h2>طلب إرجاع عبوات</h2>
       <form id="form">
-        <div class="field">
-          <label for="name">الاسم</label>
-          <input type="text" id="name" placeholder="اكتبي اسمك" required />
-        </div>
-
         <div class="type-qty">
           <div>
             <label for="type">نوع العبوة</label>
@@ -188,15 +180,7 @@
           <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="giftVal">باقي لك 4 عبوات لتيستر مجاني</strong></div>
         </div>
 
-        <div class="field">
-          <label>طريقة التسليم</label>
-          <div class="radio-row">
-            <label><input type="radio" name="delivery" value="تسليم مباشر" checked /> تسليم مباشر</label>
-            <label><input type="radio" name="delivery" value="جدولة استلام" /> جدولة استلام</label>
-          </div>
-        </div>
-
-        <button type="submit" class="submit-btn">إرسال وتأكيد الطلب</button>
+        <button type="submit" class="submit-btn">تأكيد الطلب</button>
         <div class="msg" id="msg"></div>
       </form>
     </section>
@@ -297,12 +281,10 @@
 
     document.getElementById('form').onsubmit = (e) => {
       e.preventDefault();
-      const name = document.getElementById('name').value.trim();
       const type = document.getElementById('type').value;
-      const delivery = document.querySelector('input[name="delivery"]:checked').value;
       const msg = document.getElementById('msg');
       msg.style.display = 'block';
-      msg.textContent = `تم تأكيد طلب إرجاع (${qty}) عبوة من (${type}) باسم ${name} عبر (${delivery}) — النقاط: ${qty * 6 + bonus} والهدية: ${getGift(qty)}.`;
+      msg.textContent = `تم تأكيد طلب إرجاع (${qty}) عبوة من (${type}) — النقاط: ${qty * 6 + bonus} والهدية: ${getGift(qty)}.`;
     };
 
     showQuestion();
