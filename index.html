@@ -41,7 +41,6 @@
     .box, .panel { background: #fff9fb; border: 1px solid #f4e2ea; border-radius: 14px; padding: 14px 16px; font-size: 0.98rem; }
     .box { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .box.active { background: #eefaf2; border-color: #9edcb5; }
-    .panel { width: 100%; }
 
     .row-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #f2dce6; font-size: 0.96rem; gap: 8px; }
     .row-line:last-child { border-bottom: none; }
@@ -56,16 +55,9 @@
       align-items: stretch;
       margin-bottom: 22px;
     }
-    .side-by-side > .card {
-      margin-bottom: 0;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
+    .side-by-side > .card { margin-bottom: 0; height: 100%; display: flex; flex-direction: column; }
     .side-by-side > .card .arena,
-    .side-by-side > .card .items-grid {
-      flex: 1;
-    }
+    .side-by-side > .card .items-grid { flex: 1; }
 
     .items-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: stretch; }
     .item-card {
@@ -79,9 +71,9 @@
       border: 1px solid #e7c9d7;
     }
     .item-check { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
-    .item-check input { width: 16px; height: 16px; accent-color: #c93b76; cursor: pointer; flex-shrink: 0; }
+    .item-check input { width: 16px; height: 16px; accent-color: #c93b76; cursor: pointer; }
 
-    .mini-qty { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mini-qty { display: flex; align-items: center; gap: 6px; }
     .mini-btn { width: 28px; height: 28px; padding: 0; border-radius: 8px; background: #c93b76; color: #fff; font-size: 1rem; line-height: 1; }
     .mini-val { min-width: 20px; text-align: center; font-weight: 700; font-size: 0.95rem; }
 
@@ -162,7 +154,7 @@
           <div class="game-head">
             <h2>تحدي فرز العبوات</h2>
             <div>
-              <span class="badge" id="qCounter">سؤال 1 من 7</span>
+              <span class="badge" id="qCounter">سؤال 1 من 4</span>
               <span class="badge" id="bonusBadge">نقاط التحدي: 0</span>
             </div>
           </div>
@@ -228,32 +220,24 @@
       { title: 'عبوة فاونديشن', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'فاونديشن فاضي.jpeg', ready: true, why: 'العبوة جاهزة للتدوير لأنها نظيفة ومرتبة.' },
       { title: 'عبوة بقايا منتج', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'تنت فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً لأن فيها آثار منتج واضحة.' },
       { title: 'كومباكت باودر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'باودر فاضي.jpg', ready: true, why: 'جاهزة للتدوير لأنها نظيفة وخالية من البقايا.' },
-      { title: 'كونسيلر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'كونسيلر فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً بسبب وجود بقايا واضحة على العبوة والأداة.' },
-      { title: 'عبوة بلاشر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'بلاشر فاضي.jpg', ready: true, why: 'جاهزة للتدوير لأنها خالية من البقايا ومجففة جيداً.' },
-      { title: 'عبوة مسكرا', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'مسكرا فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً لوجود آثار واضحة داخل الفوهة أو على الأداة.' },
-      { title: 'عبوة قلوس', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'قلوس فاضي.jpg', ready: true, why: 'جاهزة للتدوير بعد شطفها وتجفيفها وخلوها من البقايا.' }
+      { title: 'كونسيلر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'كونسيلر فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً بسبب وجود بقايا واضحة على العبوة والأداة.' }
     ];
 
     let bonus = 0, rightCount = 0, idx = 0, answered = false;
 
-    function getTotalQty() {
-      return state.reduce((sum, item) => sum + (item.checked ? item.qty : 0), 0);
-    }
+    const getTotalQty = () => state.reduce((sum, item) => sum + (item.checked ? item.qty : 0), 0);
 
-    function getGift(n) {
+    const getGift = (n) => {
       if (n >= 15) return 'بكج تيستر مميز + ميني منتج هدية 🌟';
       if (n >= 10) return 'هدية ميني منتج + تيستر عناية 🎁';
       if (n >= 5) return 'تيستر منتج عناية مجاني ✨';
       return `باقي لك ${5 - n} عبوات لتيستر مجاني`;
-    }
+    };
 
     function renderProducts() {
       const grid = document.getElementById('itemsGrid');
-      grid.innerHTML = '';
-      state.forEach((item, i) => {
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        card.innerHTML = `
+      grid.innerHTML = state.map((item, i) => `
+        <div class="item-card">
           <label class="item-check">
             <input type="checkbox" ${item.checked ? 'checked' : ''} data-i="${i}" />
             <span>${item.name}</span>
@@ -263,15 +247,14 @@
             <span class="mini-val">${item.qty}</span>
             <button type="button" class="mini-btn" data-plus="${i}">+</button>
           </div>
-        `;
-        grid.appendChild(card);
-      });
+        </div>
+      `).join('');
 
       grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.onchange = () => {
-          const i = Number(cb.dataset.i);
-          state[i].checked = cb.checked;
-          if (cb.checked && state[i].qty === 0) state[i].qty = 1;
+          const item = state[Number(cb.dataset.i)];
+          item.checked = cb.checked;
+          if (cb.checked && item.qty === 0) item.qty = 1;
           renderProducts();
           updateUI();
         };
@@ -279,10 +262,10 @@
 
       grid.querySelectorAll('[data-minus]').forEach(btn => {
         btn.onclick = () => {
-          const i = Number(btn.dataset.minus);
-          if (state[i].qty > 0) {
-            state[i].qty--;
-            state[i].checked = state[i].qty > 0;
+          const item = state[Number(btn.dataset.minus)];
+          if (item.qty > 0) {
+            item.qty--;
+            item.checked = item.qty > 0;
             renderProducts();
             updateUI();
           }
@@ -291,9 +274,9 @@
 
       grid.querySelectorAll('[data-plus]').forEach(btn => {
         btn.onclick = () => {
-          const i = Number(btn.dataset.plus);
-          state[i].qty++;
-          state[i].checked = true;
+          const item = state[Number(btn.dataset.plus)];
+          item.qty++;
+          item.checked = true;
           renderProducts();
           updateUI();
         };
@@ -315,9 +298,8 @@
       document.getElementById('t15').classList.toggle('active', totalQty >= 15);
 
       const target = totalQty < 5 ? 5 : totalQty < 10 ? 10 : 15;
-      const pct = Math.min(100, (totalQty / target) * 100);
       const barFill = document.getElementById('barFill');
-      barFill.style.width = `${pct}%`;
+      barFill.style.width = `${Math.min(100, (totalQty / target) * 100)}%`;
       barFill.classList.toggle('done', totalQty >= 5);
       document.getElementById('countText').textContent = `${totalQty} / ${target}`;
       document.getElementById('goalText').textContent = totalQty >= 15
