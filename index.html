@@ -6,102 +6,89 @@
   <title>إعادة تدوير منتجاتك</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; padding: 20px 14px; background: #fff7fa; color: #2d1e24; line-height: 1.7; }
-    .page { max-width: 900px; margin: 0 auto; }
+    body { margin: 0; padding: 28px 18px; background: #fff7fa; color: #2d1e24; line-height: 1.75; font-size: 16px; }
+    .page { max-width: 1040px; margin: 0 auto; }
 
     .card {
       background: #fff;
       border: 1px solid #f2dce6;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(158, 42, 91, 0.05);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(158, 42, 91, 0.05);
     }
     .hero { background: linear-gradient(135deg, #ffe6f0, #fff); }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; color: #9e2a5b; }
-    h2 { margin: 0 0 14px; font-size: 1.15rem; color: #8c2350; border-bottom: 1px solid #fae8f0; padding-bottom: 8px; }
-    h3 { margin: 0 0 8px; font-size: 0.98rem; color: #9e2a5b; }
+    h1 { margin: 0 0 10px; font-size: 1.95rem; color: #9e2a5b; }
+    h2 { margin: 0 0 16px; font-size: 1.35rem; color: #8c2350; border-bottom: 1px solid #fae8f0; padding-bottom: 10px; }
+    h3 { margin: 0 0 10px; font-size: 1.1rem; color: #9e2a5b; }
 
     .note {
       background: #fff2f7;
       border-right: 4px solid #c93b76;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      margin-top: 12px;
     }
 
-    .bar-wrap { background: #fff6fa; border: 1px solid #f3d2e1; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
-    .bar-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: #8c2350; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
-    .track { height: 12px; background: #f8dfe9; border-radius: 999px; overflow: hidden; }
-    .fill { height: 100%; width: 7%; background: #c93b76; transition: width 0.3s; }
+    .bar-wrap { background: #fff6fa; border: 1px solid #f3d2e1; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 1rem; font-weight: 700; color: #8c2350; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .track { height: 14px; background: #f8dfe9; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: #c93b76; transition: width 0.3s; }
     .fill.done { background: #279b5e; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    @media (max-width: 700px) { .grid-3 { grid-template-columns: 1fr; } }
-
-    .box, .panel { background: #fff9fb; border: 1px solid #f4e2ea; border-radius: 12px; padding: 12px; font-size: 0.9rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .box, .panel { background: #fff9fb; border: 1px solid #f4e2ea; border-radius: 14px; padding: 14px 16px; font-size: 0.98rem; }
     .box { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .box.active { background: #eefaf2; border-color: #9edcb5; }
     .panel { width: 100%; }
 
-    .row-line { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #f2dce6; font-size: 0.88rem; gap: 8px; }
+    .row-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #f2dce6; font-size: 0.98rem; gap: 8px; }
     .row-line:last-child { border-bottom: none; }
 
-    .badge { background: #ffe3ef; color: #9e2a5b; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
-    .ok { background: #eefaf2; color: #1f6d3f; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+    .badge { background: #ffe3ef; color: #9e2a5b; padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+    .ok { background: #eefaf2; color: #1f6d3f; padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
 
-    .game-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .arena { text-align: center; border: 1px dashed #e5b7cc; border-radius: 14px; padding: 16px; background: #fffbfd; }
-    .photo { width: 280px; max-width: 100%; height: 260px; object-fit: cover; border-radius: 14px; border: 2px solid #f5d6e4; background: #ffeef5; margin: 0 auto 12px; display: block; }
-    .actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff9fb;
+      border: 1px solid #e7c9d7;
+    }
+    .item-check { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; font-size: 0.98rem; cursor: pointer; }
+    .item-check input { width: 18px; height: 18px; accent-color: #c93b76; cursor: pointer; }
 
-    button { border: none; border-radius: 11px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+    .mini-qty { display: flex; align-items: center; gap: 8px; }
+    .mini-btn { width: 32px; height: 32px; padding: 0; border-radius: 9px; background: #c93b76; color: #fff; font-size: 1.05rem; }
+    .mini-val { min-width: 24px; text-align: center; font-weight: 700; font-size: 1rem; }
+
+    .points-box { background: #fff6fa; border: 1px dashed #e6b8cd; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    button { border: none; border-radius: 12px; padding: 11px 18px; font-weight: 700; cursor: pointer; font-size: 0.98rem; }
+    .submit-btn { width: 100%; padding: 14px; background: #c93b76; color: #fff; font-size: 1.05rem; }
+    .msg { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; background: #edf9f1; color: #1b6b3a; border: 1px solid #bce6cb; font-size: 0.98rem; }
+
+    .game-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .arena { text-align: center; border: 1px dashed #e5b7cc; border-radius: 16px; padding: 20px; background: #fffbfd; }
+    .photo { width: 340px; max-width: 100%; height: 300px; object-fit: cover; border-radius: 16px; border: 2px solid #f5d6e4; background: #ffeef5; margin: 0 auto 14px; display: block; }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
     .btn-green { background: #279b5e; color: #fff; }
     .btn-pink { background: #c93b76; color: #fff; }
     .btn-dark { background: #8c2350; color: #fff; }
 
-    .feedback { display: none; margin-top: 14px; padding: 12px; border-radius: 12px; text-align: right; font-size: 0.9rem; }
+    .feedback { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; text-align: right; font-size: 0.96rem; }
     .feedback.right { display: block; background: #edf9f1; color: #185c32; border: 1px solid #bce6cb; }
     .feedback.wrong { display: block; background: #fff0f5; color: #96224c; border: 1px solid #f3c2d4; }
-    .finish { display: none; text-align: center; padding: 18px; border: 1px solid #ecc6d7; border-radius: 14px; background: #fffbfd; }
+    .finish { display: none; text-align: center; padding: 20px; border: 1px solid #ecc6d7; border-radius: 14px; background: #fffbfd; }
 
-    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
-
-    .type-qty { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; align-items: start; margin-bottom: 14px; }
-    @media (max-width: 600px) { .type-qty { grid-template-columns: 1fr; } .photo { width: 220px; height: 210px; } }
-
-    .multi-box {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      background: #fff9fb;
-      border: 1px solid #e3c2d0;
-      border-radius: 11px;
-      padding: 10px;
+    @media (max-width: 750px) {
+      .grid-3, .items-grid { grid-template-columns: 1fr; }
+      .photo { width: 250px; height: 220px; }
     }
-    .multi-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin: 0;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid #f4e2ea;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .multi-item input { accent-color: #c93b76; cursor: pointer; }
-    @media (max-width: 600px) { .multi-box { grid-template-columns: 1fr; } }
-
-    .qty-box { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 4px 8px; background: #fff3f8; border: 1px solid #ecc6d7; border-radius: 11px; }
-    .qty-btn { width: 32px; height: 32px; padding: 0; background: #c93b76; color: #fff; border-radius: 8px; font-size: 1.1rem; }
-
-    .points-box { background: #fff6fa; border: 1px dashed #e6b8cd; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
-    .submit-btn { width: 100%; padding: 12px; background: #c93b76; color: #fff; font-size: 1rem; }
-    .msg { display: none; margin-top: 12px; padding: 12px; border-radius: 11px; background: #edf9f1; color: #1b6b3a; border: 1px solid #bce6cb; font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -116,8 +103,8 @@
       <h2>عبواتك لها قيمة</h2>
       <div class="bar-wrap">
         <div class="bar-top">
-          <span id="goalText">باقي لك 4 عبوات لربح تيستر مجاني ✨</span>
-          <span id="countText">1 / 5</span>
+          <span id="goalText">باقي لك 5 عبوات لربح تيستر مجاني ✨</span>
+          <span id="countText">0 / 5</span>
         </div>
         <div class="track"><div class="fill" id="barFill"></div></div>
       </div>
@@ -137,6 +124,24 @@
     </section>
 
     <section class="card">
+      <h2>طلب إرجاع عبوات</h2>
+      <form id="form">
+        <div class="items-grid" id="itemsGrid"></div>
+
+        <div class="points-box">
+          <div class="row-line"><span>إجمالي العبوات المختارة:</span><strong id="totalQtyVal">0 عبوة</strong></div>
+          <div class="row-line"><span>نقاط العبوات:</span><strong id="basePts">0 نقطة</strong></div>
+          <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="bonusPts">0 نقطة</strong></div>
+          <div class="row-line"><span>إجمالي النقاط:</span><strong id="totalPts">0 نقطة</strong></div>
+          <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="giftVal">باقي لك 5 عبوات لتيستر مجاني</strong></div>
+        </div>
+
+        <button type="submit" class="submit-btn">تأكيد الطلب</button>
+        <div class="msg" id="msg"></div>
+      </form>
+    </section>
+
+    <section class="card">
       <div class="game-head">
         <h2>تحدي فرز العبوات</h2>
         <div>
@@ -147,8 +152,8 @@
 
       <div class="arena" id="arena">
         <img class="photo" id="qImg" src="" alt="صورة العبوة" />
-        <div id="qTitle" style="font-weight:700; font-size:1.05rem;"></div>
-        <div id="qDesc" style="color:#6b525c; font-size:0.9rem;"></div>
+        <div id="qTitle" style="font-weight:700; font-size:1.15rem;"></div>
+        <div id="qDesc" style="color:#6b525c; font-size:0.98rem;"></div>
         <div class="actions">
           <button type="button" class="btn-green" id="readyBtn">جاهزة للتدوير</button>
           <button type="button" class="btn-pink" id="cleanBtn">تحتاج تنظيف أولاً</button>
@@ -162,94 +167,37 @@
 
       <div class="finish" id="finishBox">
         <div class="badge" id="medalBadge" style="font-size:1rem; padding:6px 14px;"></div>
-        <div id="finishScore" style="font-weight:700; margin:10px 0 6px;"></div>
+        <div id="finishScore" style="font-weight:700; margin:10px 0 8px;"></div>
         <button type="button" class="btn-pink" id="restartBtn">إعادة التحدي</button>
       </div>
-    </section>
-
-    <section class="card">
-      <h2>طلب إرجاع عبوات</h2>
-      <form id="form">
-        <div class="type-qty">
-          <div>
-            <label>نوع العبوة</label>
-            <div class="multi-box" id="typeBox">
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات فاونديشن" checked /> <span>عبوات فاونديشن</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات كونسيلر" /> <span>عبوات كونسيلر</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات تينت قلو ميلك" /> <span>عبوات تينت قلو ميلك</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات كومباكت باودر" /> <span>عبوات كومباكت باودر</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات لوس باودر" /> <span>عبوات لوس باودر</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات الايشادو" /> <span>عبوات الايشادو</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات هايلايتر باودر" /> <span>عبوات هايلايتر باودر</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات بلاشر" /> <span>عبوات بلاشر</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات برونزر" /> <span>عبوات برونزر</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات مسكرا" /> <span>عبوات مسكرا</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات هايلايتر ستيك" /> <span>عبوات هايلايتر ستيك</span></label>
-              <label class="multi-item"><input type="checkbox" class="type-opt" value="عبوات قلوس" /> <span>عبوات قلوس</span></label>
-            </div>
-          </div>
-          <div>
-            <label>العدد</label>
-            <div class="qty-box">
-              <button type="button" class="qty-btn" id="minusBtn">-</button>
-              <span id="qtyVal" style="font-weight:700;">1</span>
-              <button type="button" class="qty-btn" id="plusBtn">+</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="points-box">
-          <div class="row-line"><span>نقاط العبوات:</span><strong id="basePts">6 نقاط</strong></div>
-          <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="bonusPts">0 نقطة</strong></div>
-          <div class="row-line"><span>إجمالي النقاط:</span><strong id="totalPts">6 نقاط</strong></div>
-          <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="giftVal">باقي لك 4 عبوات لتيستر مجاني</strong></div>
-        </div>
-
-        <button type="submit" class="submit-btn">تأكيد الطلب</button>
-        <div class="msg" id="msg"></div>
-      </form>
     </section>
   </div>
 
   <script>
-    const questions = [
-      {
-        title: 'عبوة فاونديشن',
-        desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.',
-        file: 'فاونديشن فاضي.jpeg',
-        ready: true,
-        why: 'العبوة جاهزة للتدوير لأنها نظيفة ومرتبة.'
-      },
-      {
-        title: 'عبوة بقايا منتج',
-        desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.',
-        file: 'تنت فاضي.jpg',
-        ready: false,
-        why: 'تحتاج تنظيف أولاً لأن فيها آثار منتج واضحة.'
-      },
-      {
-        title: 'كومباكت باودر',
-        desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.',
-        file: 'باودر فاضي.jpg',
-        ready: true,
-        why: 'جاهزة للتدوير لأنها نظيفة وخالية من البقايا.'
-      },
-      {
-        title: 'كونسيلر',
-        desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.',
-        file: 'كونسيلر فاضي.jpg',
-        ready: false,
-        why: 'تحتاج تنظيف أولاً بسبب وجود بقايا واضحة على العبوة والأداة.'
-      }
+    const products = [
+      'عبوات فاونديشن', 'عبوات كونسيلر', 'عبوات تينت قلو ميلك', 'عبوات كومباكت باودر',
+      'عبوات لوس باودر', 'عبوات الايشادو', 'عبوات هايلايتر باودر', 'عبوات بلاشر',
+      'عبوات برونزر', 'عبوات مسكرا', 'عبوات هايلايتر ستيك', 'عبوات قلوس'
     ];
 
-    let qty = 1, bonus = 0, rightCount = 0, idx = 0, answered = false;
+    const state = products.map((name, i) => ({
+      name,
+      checked: i === 0,
+      qty: i === 0 ? 1 : 0
+    }));
 
-    const qtyVal = document.getElementById('qtyVal');
-    const barFill = document.getElementById('barFill');
-    const goalText = document.getElementById('goalText');
-    const countText = document.getElementById('countText');
-    const feedback = document.getElementById('feedback');
+    const questions = [
+      { title: 'عبوة فاونديشن', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'فاونديشن فاضي.jpeg', ready: true, why: 'العبوة جاهزة للتدوير لأنها نظيفة ومرتبة.' },
+      { title: 'عبوة بقايا منتج', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'تنت فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً لأن فيها آثار منتج واضحة.' },
+      { title: 'كومباكت باودر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'باودر فاضي.jpg', ready: true, why: 'جاهزة للتدوير لأنها نظيفة وخالية من البقايا.' },
+      { title: 'كونسيلر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'كونسيلر فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً بسبب وجود بقايا واضحة على العبوة والأداة.' }
+    ];
+
+    let bonus = 0, rightCount = 0, idx = 0, answered = false;
+
+    function getTotalQty() {
+      return state.reduce((sum, item) => sum + (item.checked ? item.qty : 0), 0);
+    }
 
     function getGift(n) {
       if (n >= 15) return 'بكج تيستر مميز + ميني منتج هدية 🌟';
@@ -258,27 +206,82 @@
       return `باقي لك ${5 - n} عبوات لتيستر مجاني`;
     }
 
+    function renderProducts() {
+      const grid = document.getElementById('itemsGrid');
+      grid.innerHTML = '';
+      state.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <label class="item-check">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} data-i="${i}" />
+            <span>${item.name}</span>
+          </label>
+          <div class="mini-qty">
+            <button type="button" class="mini-btn" data-minus="${i}">-</button>
+            <span class="mini-val">${item.qty}</span>
+            <button type="button" class="mini-btn" data-plus="${i}">+</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.onchange = () => {
+          const i = Number(cb.dataset.i);
+          state[i].checked = cb.checked;
+          if (cb.checked && state[i].qty === 0) state[i].qty = 1;
+          renderProducts();
+          updateUI();
+        };
+      });
+
+      grid.querySelectorAll('[data-minus]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.minus);
+          if (state[i].qty > 0) {
+            state[i].qty--;
+            state[i].checked = state[i].qty > 0;
+            renderProducts();
+            updateUI();
+          }
+        };
+      });
+
+      grid.querySelectorAll('[data-plus]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.plus);
+          state[i].qty++;
+          state[i].checked = true;
+          renderProducts();
+          updateUI();
+        };
+      });
+    }
+
     function updateUI() {
-      qtyVal.textContent = qty;
-      const base = qty * 6;
+      const totalQty = getTotalQty();
+      const base = totalQty * 6;
+      document.getElementById('totalQtyVal').textContent = `${totalQty} عبوة`;
       document.getElementById('basePts').textContent = `${base} نقاط`;
       document.getElementById('bonusPts').textContent = `${bonus} نقطة`;
       document.getElementById('totalPts').textContent = `${base + bonus} نقاط`;
-      document.getElementById('giftVal').textContent = getGift(qty);
+      document.getElementById('giftVal').textContent = getGift(totalQty);
       document.getElementById('bonusBadge').textContent = `نقاط التحدي: ${bonus}`;
 
-      document.getElementById('t5').classList.toggle('active', qty >= 5);
-      document.getElementById('t10').classList.toggle('active', qty >= 10);
-      document.getElementById('t15').classList.toggle('active', qty >= 15);
+      document.getElementById('t5').classList.toggle('active', totalQty >= 5);
+      document.getElementById('t10').classList.toggle('active', totalQty >= 10);
+      document.getElementById('t15').classList.toggle('active', totalQty >= 15);
 
-      const target = qty < 5 ? 5 : qty < 10 ? 10 : 15;
-      const pct = Math.min(100, (qty / target) * 100);
+      const target = totalQty < 5 ? 5 : totalQty < 10 ? 10 : 15;
+      const pct = Math.min(100, (totalQty / target) * 100);
+      const barFill = document.getElementById('barFill');
       barFill.style.width = `${pct}%`;
-      barFill.classList.toggle('done', qty >= 5);
-      countText.textContent = `${qty} / ${target}`;
-      goalText.textContent = qty >= 15
+      barFill.classList.toggle('done', totalQty >= 5);
+      document.getElementById('countText').textContent = `${totalQty} / ${target}`;
+      document.getElementById('goalText').textContent = totalQty >= 15
         ? 'وصلتِ لأعلى مستوى هدايا تيستر 🌟'
-        : `باقي لك ${Math.max(0, target - qty)} عبوة للوصول إلى مستوى ${target} عبوات`;
+        : `باقي لك ${Math.max(0, target - totalQty)} عبوة للوصول إلى مستوى ${target} عبوات`;
     }
 
     function showQuestion() {
@@ -288,8 +291,9 @@
       document.getElementById('qImg').src = encodeURIComponent(q.file);
       document.getElementById('qTitle').textContent = q.title;
       document.getElementById('qDesc').textContent = q.desc;
-      feedback.className = 'feedback';
-      feedback.style.display = 'none';
+      const fb = document.getElementById('feedback');
+      fb.className = 'feedback';
+      fb.style.display = 'none';
       document.getElementById('nextBtn').textContent = idx === questions.length - 1 ? 'النتيجة والشارة' : 'التالي';
     }
 
@@ -299,15 +303,14 @@
       const q = questions[idx];
       const ok = choice === q.ready;
       if (ok) { rightCount++; bonus += 5; }
-      feedback.style.display = 'block';
-      feedback.className = `feedback ${ok ? 'right' : 'wrong'}`;
+      const fb = document.getElementById('feedback');
+      fb.style.display = 'block';
+      fb.className = `feedback ${ok ? 'right' : 'wrong'}`;
       document.getElementById('fbTitle').textContent = ok ? 'إجابة صحيحة (+5 نقاط)' : 'تحتاج مراجعة (0 نقطة)';
       document.getElementById('fbText').textContent = q.why;
       updateUI();
     }
 
-    document.getElementById('minusBtn').onclick = () => { if (qty > 1) { qty--; updateUI(); } };
-    document.getElementById('plusBtn').onclick = () => { qty++; updateUI(); };
     document.getElementById('readyBtn').onclick = () => answer(true);
     document.getElementById('cleanBtn').onclick = () => answer(false);
 
@@ -330,16 +333,19 @@
 
     document.getElementById('form').onsubmit = (e) => {
       e.preventDefault();
-      const chosen = Array.from(document.querySelectorAll('.type-opt:checked')).map(el => el.value);
+      const chosen = state.filter(item => item.checked && item.qty > 0);
       const msg = document.getElementById('msg');
       msg.style.display = 'block';
       if (!chosen.length) {
-        msg.textContent = 'اختاري نوع عبوة واحد على الأقل.';
+        msg.textContent = 'اختاري نوع عبوة واحد على الأقل وحددي عدده.';
         return;
       }
-      msg.textContent = `تم تأكيد طلب إرجاع (${qty}) عبوة من (${chosen.join('، ')}) — النقاط: ${qty * 6 + bonus} والهدية: ${getGift(qty)}.`;
+      const totalQty = getTotalQty();
+      const summary = chosen.map(item => `${item.name} (${item.qty})`).join('، ');
+      msg.textContent = `تم تأكيد طلب إرجاع (${totalQty}) عبوة: ${summary} — النقاط: ${totalQty * 6 + bonus} والهدية: ${getGift(totalQty)}.`;
     };
 
+    renderProducts();
     showQuestion();
     updateUI();
   </script>
