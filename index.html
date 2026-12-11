@@ -188,10 +188,10 @@
 
   <script>
     const questions = [
-      { title: 'زجاجة فاونديشن نظيفة وجافة', desc: 'مفرغة ومشطوفة ومجففة بالكامل.', img: 'foundation-clean.jpg', ready: true, why: 'صحيح، العبوة النظيفة والجافة جاهزة للتدوير.' },
-      { title: 'عبوة كونسيلر فيها بقايا', desc: 'تحتوي على بقايا منتج لم تُنظف.', img: 'concealer-dirty.jpg', ready: false, why: 'صحيح، يجب تنظيف بقايا المنتج قبل الإرجاع.' },
-      { title: 'علبة بودرة فارغة ومرتبة', desc: 'فارغة وخالية من البقايا والملصقات.', img: 'powder-clean.jpg', ready: true, why: 'صحيح، علبة البودرة الفارغة والنظيفة مقبولة.' },
-      { title: 'برطمان مرطب مبلل', desc: 'تم غسله لكنه ما زال مبللاً من الداخل.', img: 'jar-wet.jpg', ready: false, why: 'صحيح، يُفضل تجفيف العبوة جيداً بعد الشطف.' }
+      { title: 'عبوة فاونديشن فاضية ونظيفة', desc: 'فارغة تماماً من الداخل وجاهزة لإعادة التدوير.', file: 'فاونديشن فاضي.jpeg', ready: true, why: 'صحيح، عبوة الفاونديشن الفاضية والنظيفة جاهزة للتدوير.' },
+      { title: 'عبوة باودر فاضية ومرتبة', desc: 'فارغة وخالية من البقايا وجاهزة للتسليم.', file: 'باودر فاضي.jpg', ready: true, why: 'صحيح، علبة الباودر الفاضية والنظيفة مقبولة للتدوير.' },
+      { title: 'عبوة كونسيلر فاضية فيها أثر يحتاج تنظيف', desc: 'رغم أنها فاضية لكن تحتاج شطف وتنظيف قبل الإرجاع.', file: 'كونسيلر فاضي.jpg', ready: false, why: 'صحيح، يُفضل تنظيف بقايا المنتج من الداخل قبل التدوير.' },
+      { title: 'عبوة تنت فاضية تحتاج تنظيف وتجفيف', desc: 'تحتاج تنظيف من آثار التنت وتجفيف قبل التسليم.', file: 'تنت فاضي.jpg', ready: false, why: 'صحيح، تنظيف وتجفيف العبوة يضمن قبولها بسهولة.' }
     ];
 
     let qty = 1, bonus = 0, rightCount = 0, idx = 0, answered = false;
@@ -236,7 +236,7 @@
       answered = false;
       const q = questions[idx];
       document.getElementById('qCounter').textContent = `سؤال ${idx + 1} من ${questions.length}`;
-      document.getElementById('qImg').src = q.img;
+      document.getElementById('qImg').src = encodeURIComponent(q.file);
       document.getElementById('qTitle').textContent = q.title;
       document.getElementById('qDesc').textContent = q.desc;
       feedback.className = 'feedback';
