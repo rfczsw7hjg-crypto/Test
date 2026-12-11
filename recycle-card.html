@@ -1,475 +1,353 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GLOWTHE | أعيدي تدوير منتجاتك</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إعادة تدوير منتجاتك</title>
   <style>
-    body {
-      font-family: Tahoma, sans-serif;
-      background: #fceef1;
-      color: #4a3538;
-      margin: 0;
-      padding: 0 20px 50px;
-    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; padding: 28px 18px; background: #fff7fa; color: #2d1e24; line-height: 1.75; font-size: 16px; }
+    .page { max-width: 1040px; margin: 0 auto; }
 
-    .recycle-section {
-      max-width: 1200px;
-      margin: 24px auto 0;
-    }
-
-    .recycle-hero {
-      background: #fff9fa;
-      border: 1px solid #f2ced6;
-      border-radius: 18px;
-      padding: 28px 24px;
-      text-align: center;
-      margin-bottom: 24px;
-      box-shadow: 0 3px 10px rgba(184, 107, 119, 0.05);
-    }
-
-    .recycle-tag {
-      display: inline-block;
-      background: #fdf0f3;
-      color: #b86b77;
-      border: 1px solid #e5b8c1;
-      padding: 4px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .recycle-hero h1 {
-      margin: 0 0 10px;
-      font-size: 26px;
-      color: #4a3538;
-    }
-
-    .recycle-hero p {
-      margin: 0 auto;
-      max-width: 680px;
-      font-size: 14px;
-      color: #7a5c61;
-      line-height: 1.6;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 1000px) {
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 600px) {
-      .steps-grid { grid-template-columns: 1fr; }
-    }
-
-    .step-card {
-      background: #fff9fa;
-      border: 1px solid #f2ced6;
-      border-radius: 14px;
-      padding: 18px 16px;
-    }
-
-    .step-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #d48b96;
-      color: #fff;
-      font-weight: bold;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .step-card h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      color: #4a3538;
-    }
-
-    .step-card p {
-      margin: 0;
-      font-size: 12.5px;
-      color: #7a5c61;
-      line-height: 1.5;
-    }
-
-    .box-card {
-      background: #fff9fa;
-      border: 1px solid #f2ced6;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
-      box-shadow: 0 3px 10px rgba(184, 107, 119, 0.05);
-    }
-
-    .box-card h2 {
-      margin: 0 0 14px;
-      font-size: 18px;
-      color: #4a3538;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: right;
-      border-bottom: 1px solid #f2ced6;
-    }
-
-    th {
-      background: #fdf0f3;
-      color: #8f4f5a;
-      font-weight: bold;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .status-badge {
-      display: inline-block;
-      background: #fceef1;
-      color: #9e4b59;
-      border: 1px solid #e5b8c1;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    @media (max-width: 850px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 6px;
-      color: #4a3538;
-    }
-
-    .field-group input,
-    .field-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #e5b8c1;
+    .card {
       background: #fff;
-      color: #4a3538;
-      font-size: 13.5px;
-      box-sizing: border-box;
+      border: 1px solid #f2dce6;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(158, 42, 91, 0.05);
     }
+    .hero { background: linear-gradient(135deg, #ffe6f0, #fff); }
+    h1 { margin: 0 0 10px; font-size: 1.95rem; color: #9e2a5b; }
+    h2 { margin: 0 0 16px; font-size: 1.35rem; color: #8c2350; border-bottom: 1px solid #fae8f0; padding-bottom: 10px; }
+    h3 { margin: 0 0 10px; font-size: 1.1rem; color: #9e2a5b; }
 
-    .radio-row {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .radio-option {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: #5c4649;
-      cursor: pointer;
-    }
-
-    .radio-option input {
-      width: auto;
-      margin: 0;
-    }
-
-    .calc-result {
-      background: #fdf0f3;
-      border-right: 4px solid #d48b96;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 12px;
-    }
-
-    .calc-result-item {
-      margin: 0 0 8px;
-      font-size: 13.5px;
-      color: #4a3538;
-    }
-
-    .calc-result-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .calc-result span {
-      font-weight: bold;
-      color: #b86b77;
-    }
-
-    .submit-btn {
-      width: 100%;
-      height: 40px;
-      border: none;
-      border-radius: 8px;
-      background: #d48b96;
-      color: #fff;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .submit-btn:hover {
-      background: #c27581;
-    }
-
-    .confirm-msg {
-      display: none;
-      margin-top: 12px;
+    .note {
+      background: #fff2f7;
+      border-right: 4px solid #c93b76;
       padding: 12px 14px;
-      border-radius: 10px;
-      background: #fdf0f3;
-      border: 1px solid #e5b8c1;
-      color: #7c3f4a;
-      font-size: 13px;
-      line-height: 1.5;
+      border-radius: 12px;
+      font-size: 1rem;
+      margin-top: 12px;
+    }
+
+    .bar-wrap { background: #fff6fa; border: 1px solid #f3d2e1; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 1rem; font-weight: 700; color: #8c2350; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .track { height: 14px; background: #f8dfe9; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: #c93b76; transition: width 0.3s; }
+    .fill.done { background: #279b5e; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .box, .panel { background: #fff9fb; border: 1px solid #f4e2ea; border-radius: 14px; padding: 14px 16px; font-size: 0.98rem; }
+    .box { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .box.active { background: #eefaf2; border-color: #9edcb5; }
+    .panel { width: 100%; }
+
+    .row-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #f2dce6; font-size: 0.98rem; gap: 8px; }
+    .row-line:last-child { border-bottom: none; }
+
+    .badge { background: #ffe3ef; color: #9e2a5b; padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+    .ok { background: #eefaf2; color: #1f6d3f; padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+
+    .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff9fb;
+      border: 1px solid #e7c9d7;
+    }
+    .item-check { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; font-size: 0.98rem; cursor: pointer; }
+    .item-check input { width: 18px; height: 18px; accent-color: #c93b76; cursor: pointer; }
+
+    .mini-qty { display: flex; align-items: center; gap: 8px; }
+    .mini-btn { width: 32px; height: 32px; padding: 0; border-radius: 9px; background: #c93b76; color: #fff; font-size: 1.05rem; }
+    .mini-val { min-width: 24px; text-align: center; font-weight: 700; font-size: 1rem; }
+
+    .points-box { background: #fff6fa; border: 1px dashed #e6b8cd; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    button { border: none; border-radius: 12px; padding: 11px 18px; font-weight: 700; cursor: pointer; font-size: 0.98rem; }
+    .submit-btn { width: 100%; padding: 14px; background: #c93b76; color: #fff; font-size: 1.05rem; }
+    .msg { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; background: #edf9f1; color: #1b6b3a; border: 1px solid #bce6cb; font-size: 0.98rem; }
+
+    .game-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .arena { text-align: center; border: 1px dashed #e5b7cc; border-radius: 16px; padding: 20px; background: #fffbfd; }
+    .photo { width: 340px; max-width: 100%; height: 300px; object-fit: cover; border-radius: 16px; border: 2px solid #f5d6e4; background: #ffeef5; margin: 0 auto 14px; display: block; }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-green { background: #279b5e; color: #fff; }
+    .btn-pink { background: #c93b76; color: #fff; }
+    .btn-dark { background: #8c2350; color: #fff; }
+
+    .feedback { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; text-align: right; font-size: 0.96rem; }
+    .feedback.right { display: block; background: #edf9f1; color: #185c32; border: 1px solid #bce6cb; }
+    .feedback.wrong { display: block; background: #fff0f5; color: #96224c; border: 1px solid #f3c2d4; }
+    .finish { display: none; text-align: center; padding: 20px; border: 1px solid #ecc6d7; border-radius: 14px; background: #fffbfd; }
+
+    @media (max-width: 750px) {
+      .grid-3, .items-grid { grid-template-columns: 1fr; }
+      .photo { width: 250px; height: 220px; }
     }
   </style>
 </head>
 <body>
-
-  <section class="recycle-section" id="recycleSection">
-    <div class="recycle-hero">
-      <div class="recycle-tag">GLOWTHE RECYCLE</div>
+  <div class="page">
+    <section class="card hero">
       <h1>من عبوة فارغة إلى إشراقة جديدة</h1>
-      <p>نمنح عبواتكِ الفارغة حياة ثانية بعناية ومسؤولية؛ رجّعي عبوات منتجاتكِ لتكسبي نقاط ومكافآت خصم لطلبكِ القادم وتشاركي في تقليل الأثر البيئي.</p>
-    </div>
+      <p>نمنح عبواتك الفارغة حياة ثانية بعناية ومسؤولية، رجعي عبوات منتجاتك لتكسبين نقاط وهدايا تيستر لطلبك القادم وتشاركي في تقليل الأثر البيئي.</p>
+      <div class="note"><strong>تنظيف العبوة:</strong> شطفي العبوة من الداخل، وجففيها جيداً، وأزيلي أي بقايا أو ملصقات قبل التسليم.</div>
+    </section>
 
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>تنظيف العبوة</h3>
-        <p>اشطفي العبوة أو امسحي بقايا المنتج برفق وتأكدي من تفريغها بالكامل.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>اختيار طريقة التسليم</h3>
-        <p>حددي بين التسليم المباشر أو جدولة استلام العبوات مع طلبكِ القادم.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>فرز وإعادة تدوير</h3>
-        <p>نفرز العبوات حسب خامتها ونعالجها وفق معايير آمنة ومستدامة.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">4</div>
-        <h3>استلام المكافأة</h3>
-        <p>احصلي على نقاط ومكافأة خصم فورية تُحتسب لصالح مشترياتكِ القادمة.</p>
-      </div>
-    </div>
-
-    <div class="box-card">
-      <h2>فئات العبوات وقيمة المكافآت</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>نوع العبوة</th>
-              <th>حالة القبول</th>
-              <th>النقاط والخصم المستحق لكل عبوة</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>عبوات فاونديشن زجاجية</td>
-              <td><span class="status-badge">مقبولة ونظيفة</span></td>
-              <td>30 نقطة — خصم 15 ر.س</td>
-            </tr>
-            <tr>
-              <td>أنابيب قلوس / محدد شفاه</td>
-              <td><span class="status-badge">مقبولة ومفرغة</span></td>
-              <td>20 نقطة — خصم 10 ر.س</td>
-            </tr>
-            <tr>
-              <td>باليتات ظلال / باودر</td>
-              <td><span class="status-badge">مقبولة سليمة المفصلة</span></td>
-              <td>25 نقطة — خصم 12 ر.س</td>
-            </tr>
-            <tr>
-              <td>عبوات عناية وتنت / ماسك</td>
-              <td><span class="status-badge">مقبولة ومشطوفة</span></td>
-              <td>20 نقطة — خصم 10 ر.س</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="two-col">
-      <div class="box-card">
-        <h2>حاسبة مكافآت وتأثير إعادة التدوير</h2>
-
-        <div class="field-group">
-          <label for="calcType">اختاري نوع العبوة الفارغة:</label>
-          <select id="calcType" onchange="calculateRecycling()">
-            <option value="foundation">عبوات فاونديشن زجاجية</option>
-            <option value="lip">أنابيب قلوس / محدد شفاه</option>
-            <option value="palette">باليتات ظلال / باودر</option>
-            <option value="care">عبوات عناية وتنت / ماسك</option>
-          </select>
+    <section class="card">
+      <h2>عبواتك لها قيمة</h2>
+      <div class="bar-wrap">
+        <div class="bar-top">
+          <span id="goalText">باقي لك 5 عبوات لربح تيستر مجاني ✨</span>
+          <span id="countText">0 / 5</span>
         </div>
+        <div class="track"><div class="fill" id="barFill"></div></div>
+      </div>
 
-        <div class="field-group">
-          <label for="calcQty">عدد العبوات:</label>
-          <input type="number" id="calcQty" min="1" max="100" value="1" oninput="calculateRecycling()">
-        </div>
+      <div class="grid-3">
+        <div class="box" id="t5"><span>5 عبوات</span><span class="badge">تيستر عناية مجاني ✨</span></div>
+        <div class="box" id="t10"><span>10 عبوات</span><span class="badge">ميني منتج + تيستر 🎁</span></div>
+        <div class="box" id="t15"><span>15 عبوة</span><span class="badge">بكج تيستر مميز + نقاط 🌟</span></div>
+      </div>
 
-        <div class="calc-result" id="calcResult">
-          <p class="calc-result-item">إجمالي نقاط المكافأة: <span id="totalPoints">30 نقطة</span></p>
-          <p class="calc-result-item">قيمة الخصم للطلب القادم: <span id="totalDiscount">15 ر.س</span></p>
-          <p class="calc-result-item">الأثر البيئي: <span id="ecoImpact">إعادة تدوير عبوة زجاجية واحدة وتقليل نفايات التغليف.</span></p>
+      <div class="panel">
+        <h3>قيمة المكافآت</h3>
+        <div class="row-line"><span>لكل عبوة</span><span class="badge">6 نقاط</span></div>
+        <div class="row-line"><span>نظام الهدايا</span><span class="badge">تيستر / ميني منتج</span></div>
+        <div class="row-line"><span>حالة الطلب</span><span class="ok">تُحتسب فور التأكيد</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="game-head">
+        <h2>تحدي فرز العبوات</h2>
+        <div>
+          <span class="badge" id="qCounter">سؤال 1 من 4</span>
+          <span class="badge" id="bonusBadge">نقاط التحدي: 0</span>
         </div>
       </div>
 
-      <div class="box-card">
-        <h2>نموذج طلب إرجاع عبوات</h2>
-
-        <form id="recycleForm" onsubmit="submitRecycleForm(event)">
-          <div class="field-group">
-            <label for="userName">الاسم:</label>
-            <input type="text" id="userName" required placeholder="اكتبي اسمكِ">
-          </div>
-
-          <div class="field-group">
-            <label for="userEmail">البريد الإلكتروني:</label>
-            <input type="email" id="userEmail" required placeholder="name@example.com">
-          </div>
-
-          <div class="field-group">
-            <label for="formType">نوع العبوة:</label>
-            <select id="formType">
-              <option value="عبوات فاونديشن زجاجية">عبوات فاونديشن زجاجية</option>
-              <option value="أنابيب قلوس / محدد شفاه">أنابيب قلوس / محدد شفاه</option>
-              <option value="باليتات ظلال / باودر">باليتات ظلال / باودر</option>
-              <option value="عبوات عناية وتنت / ماسك">عبوات عناية وتنت / ماسك</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label for="formQty">العدد:</label>
-            <input type="number" id="formQty" min="1" max="100" value="1" required>
-          </div>
-
-          <div class="field-group">
-            <label>طريقة التسليم:</label>
-            <div class="radio-row">
-              <label class="radio-option">
-                <input type="radio" name="deliveryMethod" value="تسليم مباشر" checked>
-                <span>تسليم مباشر</span>
-              </label>
-              <label class="radio-option">
-                <input type="radio" name="deliveryMethod" value="جدولة استلام">
-                <span>جدولة استلام</span>
-              </label>
-            </div>
-          </div>
-
-          <button type="submit" class="submit-btn">إرسال طلب الإرجاع</button>
-          <div class="confirm-msg" id="confirmMsg"></div>
-        </form>
+      <div class="arena" id="arena">
+        <img class="photo" id="qImg" src="" alt="صورة العبوة" />
+        <div id="qTitle" style="font-weight:700; font-size:1.15rem;"></div>
+        <div id="qDesc" style="color:#6b525c; font-size:0.98rem;"></div>
+        <div class="actions">
+          <button type="button" class="btn-green" id="readyBtn">جاهزة للتدوير</button>
+          <button type="button" class="btn-pink" id="cleanBtn">تحتاج تنظيف أولاً</button>
+        </div>
+        <div class="feedback" id="feedback">
+          <div id="fbTitle" style="font-weight:700;"></div>
+          <div id="fbText" style="margin-top:4px;"></div>
+          <button type="button" class="btn-dark" id="nextBtn" style="margin-top:10px;">التالي</button>
+        </div>
       </div>
-    </div>
-  </section>
+
+      <div class="finish" id="finishBox">
+        <div class="badge" id="medalBadge" style="font-size:1rem; padding:6px 14px;"></div>
+        <div id="finishScore" style="font-weight:700; margin:10px 0 8px;"></div>
+        <button type="button" class="btn-pink" id="restartBtn">إعادة التحدي</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>طلب إرجاع عبوات</h2>
+      <form id="form">
+        <div class="items-grid" id="itemsGrid"></div>
+
+        <div class="points-box">
+          <div class="row-line"><span>إجمالي العبوات المختارة:</span><strong id="totalQtyVal">0 عبوة</strong></div>
+          <div class="row-line"><span>نقاط العبوات:</span><strong id="basePts">0 نقطة</strong></div>
+          <div class="row-line"><span>نقاط تحدي الفرز:</span><strong id="bonusPts">0 نقطة</strong></div>
+          <div class="row-line"><span>إجمالي النقاط:</span><strong id="totalPts">0 نقطة</strong></div>
+          <div class="row-line"><span>الهدية / التيستر المستحق:</span><strong id="giftVal">باقي لك 5 عبوات لتيستر مجاني</strong></div>
+        </div>
+
+        <button type="submit" class="submit-btn">تأكيد الطلب</button>
+        <div class="msg" id="msg"></div>
+      </form>
+    </section>
+  </div>
 
   <script>
-    const recycleRates = {
-      foundation: {
-        points: 30,
-        discount: 15,
-        material: "عبوات زجاجية"
-      },
-      lip: {
-        points: 20,
-        discount: 10,
-        material: "أنابيب بلاستيكية"
-      },
-      palette: {
-        points: 25,
-        discount: 12,
-        material: "عبوات بودرة وباليتات"
-      },
-      care: {
-        points: 20,
-        discount: 10,
-        material: "عبوات عناية"
+    const products = [
+      'عبوات فاونديشن', 'عبوات كونسيلر', 'عبوات تينت قلو ميلك', 'عبوات كومباكت باودر',
+      'عبوات لوس باودر', 'عبوات الايشادو', 'عبوات هايلايتر باودر', 'عبوات بلاشر',
+      'عبوات برونزر', 'عبوات مسكرا', 'عبوات هايلايتر ستيك', 'عبوات قلوس'
+    ];
+
+    const state = products.map((name, i) => ({
+      name,
+      checked: i === 0,
+      qty: i === 0 ? 1 : 0
+    }));
+
+    const questions = [
+      { title: 'عبوة فاونديشن', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'فاونديشن فاضي.jpeg', ready: true, why: 'العبوة جاهزة للتدوير لأنها نظيفة ومرتبة.' },
+      { title: 'عبوة بقايا منتج', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'تنت فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً لأن فيها آثار منتج واضحة.' },
+      { title: 'كومباكت باودر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'باودر فاضي.jpg', ready: true, why: 'جاهزة للتدوير لأنها نظيفة وخالية من البقايا.' },
+      { title: 'كونسيلر', desc: 'انظري إلى العبوة وحددي حالتها قبل التسليم.', file: 'كونسيلر فاضي.jpg', ready: false, why: 'تحتاج تنظيف أولاً بسبب وجود بقايا واضحة على العبوة والأداة.' }
+    ];
+
+    let bonus = 0, rightCount = 0, idx = 0, answered = false;
+
+    function getTotalQty() {
+      return state.reduce((sum, item) => sum + (item.checked ? item.qty : 0), 0);
+    }
+
+    function getGift(n) {
+      if (n >= 15) return 'بكج تيستر مميز + ميني منتج هدية 🌟';
+      if (n >= 10) return 'هدية ميني منتج + تيستر عناية 🎁';
+      if (n >= 5) return 'تيستر منتج عناية مجاني ✨';
+      return `باقي لك ${5 - n} عبوات لتيستر مجاني`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('itemsGrid');
+      grid.innerHTML = '';
+      state.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <label class="item-check">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} data-i="${i}" />
+            <span>${item.name}</span>
+          </label>
+          <div class="mini-qty">
+            <button type="button" class="mini-btn" data-minus="${i}">-</button>
+            <span class="mini-val">${item.qty}</span>
+            <button type="button" class="mini-btn" data-plus="${i}">+</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.onchange = () => {
+          const i = Number(cb.dataset.i);
+          state[i].checked = cb.checked;
+          if (cb.checked && state[i].qty === 0) state[i].qty = 1;
+          renderProducts();
+          updateUI();
+        };
+      });
+
+      grid.querySelectorAll('[data-minus]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.minus);
+          if (state[i].qty > 0) {
+            state[i].qty--;
+            state[i].checked = state[i].qty > 0;
+            renderProducts();
+            updateUI();
+          }
+        };
+      });
+
+      grid.querySelectorAll('[data-plus]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.plus);
+          state[i].qty++;
+          state[i].checked = true;
+          renderProducts();
+          updateUI();
+        };
+      });
+    }
+
+    function updateUI() {
+      const totalQty = getTotalQty();
+      const base = totalQty * 6;
+      document.getElementById('totalQtyVal').textContent = `${totalQty} عبوة`;
+      document.getElementById('basePts').textContent = `${base} نقاط`;
+      document.getElementById('bonusPts').textContent = `${bonus} نقطة`;
+      document.getElementById('totalPts').textContent = `${base + bonus} نقاط`;
+      document.getElementById('giftVal').textContent = getGift(totalQty);
+      document.getElementById('bonusBadge').textContent = `نقاط التحدي: ${bonus}`;
+
+      document.getElementById('t5').classList.toggle('active', totalQty >= 5);
+      document.getElementById('t10').classList.toggle('active', totalQty >= 10);
+      document.getElementById('t15').classList.toggle('active', totalQty >= 15);
+
+      const target = totalQty < 5 ? 5 : totalQty < 10 ? 10 : 15;
+      const pct = Math.min(100, (totalQty / target) * 100);
+      const barFill = document.getElementById('barFill');
+      barFill.style.width = `${pct}%`;
+      barFill.classList.toggle('done', totalQty >= 5);
+      document.getElementById('countText').textContent = `${totalQty} / ${target}`;
+      document.getElementById('goalText').textContent = totalQty >= 15
+        ? 'وصلتِ لأعلى مستوى هدايا تيستر 🌟'
+        : `باقي لك ${Math.max(0, target - totalQty)} عبوة للوصول إلى مستوى ${target} عبوات`;
+    }
+
+    function showQuestion() {
+      answered = false;
+      const q = questions[idx];
+      document.getElementById('qCounter').textContent = `سؤال ${idx + 1} من ${questions.length}`;
+      document.getElementById('qImg').src = encodeURIComponent(q.file);
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qDesc').textContent = q.desc;
+      const fb = document.getElementById('feedback');
+      fb.className = 'feedback';
+      fb.style.display = 'none';
+      document.getElementById('nextBtn').textContent = idx === questions.length - 1 ? 'النتيجة والشارة' : 'التالي';
+    }
+
+    function answer(choice) {
+      if (answered) return;
+      answered = true;
+      const q = questions[idx];
+      const ok = choice === q.ready;
+      if (ok) { rightCount++; bonus += 5; }
+      const fb = document.getElementById('feedback');
+      fb.style.display = 'block';
+      fb.className = `feedback ${ok ? 'right' : 'wrong'}`;
+      document.getElementById('fbTitle').textContent = ok ? 'إجابة صحيحة (+5 نقاط)' : 'تحتاج مراجعة (0 نقطة)';
+      document.getElementById('fbText').textContent = q.why;
+      updateUI();
+    }
+
+    document.getElementById('readyBtn').onclick = () => answer(true);
+    document.getElementById('cleanBtn').onclick = () => answer(false);
+
+    document.getElementById('nextBtn').onclick = () => {
+      if (idx < questions.length - 1) { idx++; showQuestion(); }
+      else {
+        document.getElementById('arena').style.display = 'none';
+        document.getElementById('finishBox').style.display = 'block';
+        document.getElementById('medalBadge').textContent = rightCount === questions.length ? '👑 خبيرة التدوير' : '🌸 بطلة التدوير';
+        document.getElementById('finishScore').textContent = `أجبتِ صح على ${rightCount} من ${questions.length} — نقاط التحدي: ${bonus} نقطة`;
       }
     };
 
-    function calculateRecycling() {
-      const typeSelect = document.getElementById("calcType");
-      const qtyInput = document.getElementById("calcQty");
-      if (!typeSelect || !qtyInput) return;
+    document.getElementById('restartBtn').onclick = () => {
+      idx = 0;
+      document.getElementById('finishBox').style.display = 'none';
+      document.getElementById('arena').style.display = 'block';
+      showQuestion();
+    };
 
-      const rate = recycleRates[typeSelect.value] || recycleRates.foundation;
-      let qty = parseInt(qtyInput.value, 10);
-      if (isNaN(qty) || qty < 1) {
-        qty = 1;
+    document.getElementById('form').onsubmit = (e) => {
+      e.preventDefault();
+      const chosen = state.filter(item => item.checked && item.qty > 0);
+      const msg = document.getElementById('msg');
+      msg.style.display = 'block';
+      if (!chosen.length) {
+        msg.textContent = 'اختاري نوع عبوة واحد على الأقل وحددي عدده.';
+        return;
       }
+      const totalQty = getTotalQty();
+      const summary = chosen.map(item => `${item.name} (${item.qty})`).join('، ');
+      msg.textContent = `تم تأكيد طلب إرجاع (${totalQty}) عبوة: ${summary} — النقاط: ${totalQty * 6 + bonus} والهدية: ${getGift(totalQty)}.`;
+    };
 
-      const totalPts = rate.points * qty;
-      const totalDisc = rate.discount * qty;
-
-      document.getElementById("totalPoints").textContent = `${totalPts} نقطة`;
-      document.getElementById("totalDiscount").textContent = `${totalDisc} ر.س`;
-      document.getElementById("ecoImpact").textContent =
-        `إعادة تدوير ${qty} من (${rate.material}) وتقليل نفايات التغليف التجميلي.`;
-    }
-
-    function submitRecycleForm(event) {
-      event.preventDefault();
-
-      const name = document.getElementById("userName").value.trim();
-      const email = document.getElementById("userEmail").value.trim();
-      const type = document.getElementById("formType").value;
-      const qty = parseInt(document.getElementById("formQty").value, 10) || 1;
-      const methodEl = document.querySelector('input[name="deliveryMethod"]:checked');
-      const method = methodEl ? methodEl.value : "تسليم مباشر";
-
-      const confirmBox = document.getElementById("confirmMsg");
-      confirmBox.style.display = "block";
-      confirmBox.innerHTML =
-        `تم استلام طلب إرجاع <strong>${qty}</strong> عبوة من نوع <strong>${type}</strong> عبر خيار <strong>${method}</strong> باسم <strong>${name}</strong> (${email}). شكرًا لمساهمتكِ في رحلة "من عبوة فارغة إلى إشراقة جديدة"!`;
-    }
-
-    window.addEventListener("DOMContentLoaded", calculateRecycling);
+    renderProducts();
+    showQuestion();
+    updateUI();
   </script>
-
 </body>
 </html>
