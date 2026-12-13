@@ -1,176 +1,309 @@
-<style>
-  .boxes-wrapper {
-    max-width: 1050px;
-    margin: 0 auto;
-    background: #ffffff;
-    border: 1px solid #efd1d9;
-    border-radius: 24px;
-    padding: 28px 22px;
-    box-shadow: 0 10px 30px rgba(201, 109, 136, 0.08);
-  }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صندوق مفاجآت GLOWTHE</title>
+  <style>
+    :root {
+      --bg-pink: #f8dce4;
+      --card-white: #ffffff;
+      --accent-rose: #b85d79;
+      --accent-dark: #96445e;
+      --text-dark: #3b262d;
+      --text-muted: #7a5c65;
+      --border-soft: #edd0d9;
+    }
 
-  .section-header {
-    text-align: center;
-    margin-bottom: 26px;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+    }
 
-  .section-header h2 {
-    margin: 0 0 8px;
-    font-size: 1.6rem;
-    color: #3b2b30;
-  }
+    body {
+      background-color: var(--bg-pink);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
 
-  .section-header p {
-    margin: 0;
-    font-size: 1.05rem;
-    color: #7a6269;
-    font-weight: 600;
-  }
+    .mystery-box-container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card-white);
+      border-radius: 28px;
+      padding: 28px 24px 34px;
+      box-shadow: 0 14px 36px rgba(150, 68, 94, 0.12);
+      text-align: center;
+    }
 
-  .boxes-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 22px;
-  }
+    .hero-image-box {
+      width: 100%;
+      max-width: 440px;
+      height: 240px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #f5e6eb;
+      border: 1px solid var(--border-soft);
+    }
 
-  .box-card {
-    background: #fffaf9;
-    border: 1.5px solid #efd1d9;
-    border-radius: 20px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
+    .hero-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-  .box-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(201, 109, 136, 0.12);
-  }
+    .mystery-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
 
-  .box-image-wrap {
-    width: 100%;
-    height: 205px;
-    background: #f7dce3;
-    overflow: hidden;
-  }
+    .mystery-instruction {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
 
-  .box-image-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+    .price-control-panel {
+      background: #fff8fa;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
 
-  .box-content {
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-  }
+    .preset-prices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
 
-  .box-title {
-    margin: 0;
-    font-size: 1.2rem;
-    color: #3b2b30;
-  }
+    .price-chip {
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-  .box-desc {
-    margin: 0;
-    font-size: 0.94rem;
-    line-height: 1.6;
-    color: #7a6269;
-  }
+    .price-chip.active,
+    .price-chip:hover {
+      background: var(--accent-rose);
+      color: #ffffff;
+      border-color: var(--accent-rose);
+    }
 
-  .fixed-price {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #c96d88;
-    margin: 6px 0;
-  }
+    .custom-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
 
-  .add-btn {
-    width: 100%;
-    border: none;
-    border-radius: 12px;
-    padding: 11px 14px;
-    background: #c96d88;
-    color: #ffffff;
-    font-size: 0.96rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
+    .custom-price-row label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
 
-  .add-btn:hover {
-    background: #b35873;
-  }
+    .custom-price-row input {
+      width: 165px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      text-align: center;
+      outline: none;
+    }
 
-  .status-msg {
-    margin-top: 18px;
-    text-align: center;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #c96d88;
-    min-height: 24px;
-  }
-</style>
+    .custom-price-row input:focus {
+      border-color: var(--accent-rose);
+    }
 
-<section class="boxes-wrapper" id="custom-boxes-section">
-  <div class="section-header">
-    <h2>صناديق GLOWTHE</h2>
-    <p>اختاري الصندوق المنسّق بعناية.</p>
-  </div>
+    .boxes-three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
 
-  <div class="boxes-grid">
-    <!-- بوكس الإشراقة -->
-    <article class="box-card" data-box-name="بوكس الإشراقة">
-      <div class="box-image-wrap">
-        <img src="images/radiance-box.jpg" alt="بوكس الإشراقة" onerror="this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&auto=format&fit=crop&q=80';" />
+    @media (max-width: 700px) {
+      .boxes-three-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-card {
+      background: #fffafb;
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-rose);
+    }
+
+    .choice-card.selected {
+      border-color: var(--accent-rose);
+      background: #fff2f6;
+      box-shadow: 0 8px 20px rgba(184, 93, 121, 0.16);
+    }
+
+    .choice-thumb {
+      width: 100%;
+      height: 150px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f5e6eb;
+    }
+
+    .choice-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .choice-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .choice-tag {
+      font-size: 0.85rem;
+      color: var(--accent-rose);
+      font-weight: 600;
+    }
+
+    .confirm-add-btn {
+      background: var(--accent-rose);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .confirm-add-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .selection-feedback {
+      margin-top: 16px;
+      min-height: 24px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+  </style>
+</head>
+<body>
+  <main class="mystery-box-container">
+    <div class="hero-image-box">
+      <img
+        src="images/glowthe-mystery-hero.jpg"
+        alt="صندوق مفاجآت GLOWTHE"
+        onerror="this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&auto=format&fit=crop&q=80';"
+      />
+    </div>
+
+    <h1 class="mystery-title">صندوق مفاجآت GLOWTHE</h1>
+    <p class="mystery-instruction">اختاري الصندوق الذي يناسبك وحددي السعر الذي تفضلينه لتصميم مفاجأتك.</p>
+
+    <div class="price-control-panel">
+      <div class="preset-prices" id="presetPrices">
+        <button type="button" class="price-chip active" data-price="200">200 ر.س</button>
+        <button type="button" class="price-chip" data-price="350">350 ر.س</button>
+        <button type="button" class="price-chip" data-price="420">420 ر.س</button>
+        <button type="button" class="price-chip" data-price="500">500 ر.س</button>
       </div>
-      <div class="box-content">
-        <h3 class="box-title">بوكس الإشراقة</h3>
-        <p class="box-desc">مجموعة عناية مختارة لإضفاء نضارة وإشراقة يومية على البشرة.</p>
-        <div class="fixed-price">200 ر.س</div>
-        <button type="button" class="add-btn" onclick="addFixedBoxToCart('بوكس الإشراقة', 200)">أضيفي إلى السلة</button>
-      </div>
-    </article>
 
-    <!-- بوكس التوهج -->
-    <article class="box-card" data-box-name="بوكس التوهج">
-      <div class="box-image-wrap">
-        <img src="images/glow-box.jpg" alt="بوكس التوهج" onerror="this.src='https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&auto=format&fit=crop&q=80';" />
+      <div class="custom-price-row">
+        <label for="customBoxPrice">أو اكتبي السعر الذي تريدينه (ر.س):</label>
+        <input
+          type="number"
+          id="customBoxPrice"
+          min="50"
+          step="10"
+          value="200"
+          placeholder="مثال: 250"
+        />
       </div>
-      <div class="box-content">
-        <h3 class="box-title">بوكس التوهج</h3>
-        <p class="box-desc">تشكيلة متكاملة من منتجات الجمال والعناية لمنحكِ لمسة توهج ناعمة.</p>
-        <div class="fixed-price">350 ر.س</div>
-        <button type="button" class="add-btn" onclick="addFixedBoxToCart('بوكس التوهج', 350)">أضيفي إلى السلة</button>
-      </div>
-    </article>
+    </div>
 
-    <!-- حقيبة الشفاة -->
-    <article class="box-card" data-box-name="حقيبة الشفاة">
-      <div class="box-image-wrap">
-        <img src="images/lip-bag.jpg" alt="حقيبة الشفاة" onerror="this.src='https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&auto=format&fit=crop&q=80';" />
-      </div>
-      <div class="box-content">
-        <h3 class="box-title">حقيبة الشفاة</h3>
-        <p class="box-desc">حقيبة تضم أساسيات ترطيب وتجميل الشفاة بألوان ناعمة تناسب كل يوم.</p>
-        <div class="fixed-price">420 ر.س</div>
-        <button type="button" class="add-btn" onclick="addFixedBoxToCart('حقيبة الشفاة', 420)">أضيفي إلى السلة</button>
-      </div>
-    </article>
-  </div>
+    <div class="boxes-three-grid" id="boxesGrid">
+      <article class="choice-card selected" data-box="بوكس الإشراقة">
+        <div class="choice-thumb">
+          <img
+            src="images/radiance-box.jpg"
+            alt="بوكس الإشراقة"
+            onerror="this.src='https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&auto=format&fit=crop&q=80';"
+          />
+        </div>
+        <div class="choice-name">بوكس الإشراقة</div>
+        <div class="choice-tag">اختيار حسب السعر المحدد</div>
+      </article>
 
-  <div class="status-msg" id="cart-status"></div>
-</section>
+      <article class="choice-card" data-box="بوكس التوهج">
+        <div class="choice-thumb">
+          <img
+            src="images/glow-box.jpg"
+            alt="بوكس التوهج"
+            onerror="this.src='https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600&auto=format&fit=crop&q=80';"
+          />
+        </div>
+        <div class="choice-name">بوكس التوهج</div>
+        <div class="choice-tag">اختيار حسب السعر المحدد</div>
+      </article>
 
-<script>
-  function addFixedBoxToCart(boxName, price) {
-    const statusEl = document.getElementById("cart-status");
-    statusEl.textContent = `تمت إضافة "${boxName}" بسعر ${price} ر.س إلى السلة.`;
-  }
-</script>
+      <article class="choice-card" data-box="حقيبة الشفاة">
+        <div class="choice-thumb">
+          <img
+            src="images/lip-bag.jpg"
+            alt="حقيبة الشفاة"
+            onerror="this.src='https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&auto=format&fit=crop&q=80';"
+          />
+        </div>
+        <div class="choice-name">حقيبة الشفاة</div>
+        <div class="choice-tag">اختيار حسب السعر المحدد</div>
+      </article>
+    </div>
+
+    <button type="button" class="confirm-add-btn" id="addSelectedBoxBtn">أضيفي الصندوق إلى السلة</button>
+    <div class="selection-feedback" id="selectionFeedback"></div>
+  </main>
+
+  <script>
+    const priceInput = document.getElementById("customBoxPrice");
+    const chips = document.querySelectorAll(".price-chip");
+    const cards = document.querySelectorAll(".choice-card");
+    const addBtn = document.getElementById("addSelectedBoxBtn");
